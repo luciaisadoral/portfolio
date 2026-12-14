@@ -62,7 +62,7 @@ npm run build      # genera la carpeta dist
    - Framework preset: **Astro**
    - Build command: `npm run build`
    - Build output directory: `dist`
-   - Variable de entorno: `SITE_URL` = la dirección final, por ejemplo `https://lucialemos.pages.dev` o tu dominio.
+   - La dirección pública está en `astro.config.mjs` (`site`). Cámbiala ahí si conectas un dominio propio.
 4. Cada cambio que se suba a GitHub se publica solo en uno o dos minutos.
 
 `SITE_URL` hace que los enlaces canónicos, hreflang y Open Graph sean absolutos y activa el sitemap (`/sitemap-index.xml`). Si conectas un dominio propio, actualiza esa variable.

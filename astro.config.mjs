@@ -2,10 +2,9 @@ import { defineConfig } from 'astro/config';
 
 import sitemap from '@astrojs/sitemap';
 
-// The site's public address. Set SITE_URL when deploying (e.g. https://lucialemos.com),
-// or write it here once the domain is final. It makes canonical, hreflang and Open Graph links absolute
+// The site's public address. Change it here (or set SITE_URL) when you connect your own domain. It makes canonical, hreflang and Open Graph links absolute
 // and turns on the sitemap.
-const site = process.env.SITE_URL || undefined;
+const site = process.env.SITE_URL || 'https://portfolio.luciaisadora-lemos.workers.dev';
 
 export default defineConfig({
   site,
