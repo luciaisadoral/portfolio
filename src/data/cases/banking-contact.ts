@@ -1,0 +1,335 @@
+import type { CaseStudy } from '../types';
+
+const c: CaseStudy = {
+  slug: 'banking-contact',
+  order: 1,
+  group: 'featured',
+  cover: 'contact-before-after',
+  anonymized: true,
+  en: {
+    short: 'Contact experience',
+    cat: 'Banking',
+    title: 'Redesigning the contact experience for banking',
+    subtitle: 'One contact entry point across app and branch, cutting appointment booking from 9+ clicks to 4.',
+    card: 'A single, mobile-first contact experience that routes customers by task complexity, from messages to branch visits.',
+    tags: ['Banking', 'Omnichannel', 'Service design', 'AI'],
+    meta: [
+      ['role', 'Senior Product Designer'],
+      ['client', 'Tier 1 Bank'],
+      ['year', '2025'],
+      ['platform', 'Mobile app and branch (kiosk, ticket, queue screen)'],
+      ['status', 'Rolling out in production'],
+    ],
+    summary: {
+      problem:
+        'Contact was one of the most visited areas of the app, yet more than a quarter of conversations went unanswered for a week and one in four appointment bookings was abandoned.',
+      role: 'Senior Product Designer leading end-to-end design across app and branch, partnering with Research, Data, Content, UI and Accessibility teams and four directors.',
+      decision:
+        'A single contact entry point that routes customers by task complexity: messages for simple tasks, appointments for complex ones, and AI-assisted triage as the next phase.',
+      result: 'Booking an appointment went from 9+ clicks to 4. The new experience is rolling out in production.',
+    },
+    metrics: [
+      { v: '9+ → 4', l: 'clicks to book an appointment' },
+      { v: '1 in 4', l: 'bookings abandoned before the redesign' },
+      { v: '>½', l: 'of queries are operational and can be automated' },
+    ],
+    sections: [
+      {
+        k: 'Context',
+        h: 'A fragmented journey pushed customers into high-effort channels',
+        p: [
+          'Contact options were scattered and hidden one level deep. Messages were slow and attachments got lost in chats. Booking a branch visit took so long that many customers gave up.',
+          'The result was frustrated customers, overloaded relationship managers and a rising cost-to-serve.',
+        ],
+        visual: 'contact-before-after',
+        cap: 'Before: scattered options and no clear hierarchy. After: one entry point with the next action in the first scroll.',
+      },
+      {
+        k: 'Goal and constraints',
+        h: 'Help customers self-serve without losing the human relationship',
+        p: [
+          'Create a clear, intelligent contact experience that helps customers self-serve, speeds up resolution and reduces the load on relationship managers.',
+        ],
+        list: [
+          'Legacy systems with no support for deep links.',
+          'Gaps in data collection across channels.',
+          'Strict regulatory and accessibility requirements.',
+          'One solution for retail and business customers, in the app and in the branch.',
+        ],
+      },
+      {
+        k: 'Role and collaboration',
+        h: 'Leading design end-to-end across four directors and five teams',
+        p: [
+          'I led design end-to-end: research, strategy, UX flows, wireframes, prototyping, usability testing, UI iteration, accessibility, service design, handoff and QA.',
+          'I worked with a PM, backend and frontend leads and a Lead Product Designer, and aligned the Experience Design, Business Digital, Customer Experience and Branch Experience directors through early requirement sessions and weekly checkpoints.',
+        ],
+      },
+      {
+        k: 'Discovery',
+        h: 'Five lenses on one problem',
+        visual: 'discovery-flow',
+        cards: [
+          { t: 'Desk research', d: 'Customers choose a channel based on task complexity and struggle to find the right contact option.' },
+          { t: 'Benchmark', d: '10 direct and 5 indirect competitors from financial services, telco and hospitality. Most banks offer about three contact options, often hidden one level deep.' },
+          { t: 'As-is audit', d: 'Outdated design, no way to send deep links, and booking flows so long that customers dropped off.' },
+          { t: 'Analytics', d: 'Funnel and behavioral analysis to find where customers converted and where they abandoned.' },
+          { t: 'Branch shadowing', d: 'Customers act instinctively, don’t read, and still look for reassurance from staff. Long queues raised frustration.' },
+        ],
+      },
+      {
+        k: 'Key insights',
+        h: 'Most contact is simple, and most of it happens in the app',
+        stats: [
+          { v: '>1 in 10', l: 'app users visit Contact every month' },
+          { v: '>½', l: 'of queries are repetitive and operational' },
+          { v: '>¼', l: 'of conversations unanswered after a week' },
+          { v: '1 in 4', l: 'appointment bookings abandoned' },
+        ],
+        p: ['Most interactions came from the app, which confirmed a mobile-first approach. The opportunity: clarity, automation and a unified journey for a better experience and a lower cost-to-serve.'],
+      },
+      {
+        k: 'Principles',
+        h: 'Six principles to decide between options',
+        cards: [
+          { t: 'Clarity first', d: 'Centralize contact options in a clear, transparent layout.' },
+          { t: 'Simplify to accelerate', d: 'Shorten the appointment flow to improve completion and availability.' },
+          { t: 'Empower self-service', d: 'Use FAQs and AI to resolve operational queries.' },
+          { t: 'Add value to communication', d: 'Documents, voice notes and direct links inside conversations.' },
+          { t: 'Mobile first', d: 'Consistent patterns for retail and business customers on every device.' },
+          { t: 'Bridge digital and physical', d: 'Digital flows that ease the workload in branches.' },
+        ],
+      },
+      {
+        k: 'Decision 1',
+        h: 'One entry point, routed by complexity',
+        p: [
+          'Customers didn’t know which channel to use, so they jumped between them. I centralized messages, calls and appointments in one section, with recent conversations and upcoming appointments in the first scroll and self-service always visible.',
+        ],
+        visual: 'contact-hub',
+        cap: 'Contact section: quick actions, the next appointment and ongoing conversations in one place.',
+      },
+      {
+        k: 'Decision 2',
+        h: 'Messages that solve, not just collect',
+        p: [
+          'Simple tasks were stuck in slow chats. A topic selector suggests FAQs before the message is sent, deep links take customers straight to the task, and conversations support documents and voice notes, with a documents section in each chat.',
+        ],
+        visual: 'messages',
+      },
+      {
+        k: 'Decision 3',
+        h: 'Appointments in 4 clicks',
+        p: [
+          'The old flow took 9+ clicks and lost one in four customers. The new flow lets customers book with their own manager or any available one, choose phone, video or branch, and get confirmations and reminders.',
+        ],
+        visual: 'appointment',
+      },
+      {
+        k: 'In the branch',
+        h: 'Fewer queues for customers who arrive without an appointment',
+        p: [
+          'I designed the in-branch flow: a kiosk with keyword highlights and accessible input, two ticket types (appointment and walk-in) and a queue screen, all in three languages.',
+        ],
+        visual: 'branch',
+      },
+      {
+        k: 'Process',
+        h: 'Iterating from low fidelity to a developer-ready spec',
+        steps: [
+          { t: 'Flows and low fidelity', d: 'Content strategy from the first wireframes.' },
+          { t: 'Usability testing', d: 'Qualitative and quantitative tests on each iteration.' },
+          { t: 'High fidelity', d: 'Accessible components, built on the design system.' },
+          { t: 'Unmoderated think-aloud', d: 'A final round of remote testing before handoff.' },
+          { t: 'Handoff and QA', d: 'Behaviours, states and logic for every message type, specified in Figma.' },
+        ],
+      },
+      {
+        k: 'Next phase',
+        h: 'AI-assisted contact, designed to keep people in control',
+        p: ['With most queries being operational, the next phase introduces an AI assistant built on three principles.'],
+        cards: [
+          { t: 'High confidence only', d: 'The assistant proposes an answer only when it is confident.' },
+          { t: 'Always optional', d: 'Customers can always reach their relationship manager instead.' },
+          { t: 'Immediate escalation', d: 'Urgent cases go to a person straight away.' },
+        ],
+      },
+      {
+        k: 'Impact',
+        h: 'Measuring what matters after launch',
+        p: ['The new experience is rolling out in production. Success is tracked on three fronts.'],
+        cards: [
+          { t: 'Customers', d: 'Task completion, first-contact resolution and satisfaction.' },
+          { t: 'Operations', d: 'Fewer simple messages to managers, less channel hopping and lower cost per interaction.' },
+          { t: 'Future readiness', d: 'Share of queries solved through self-service.' },
+        ],
+      },
+    ],
+    reflection:
+      'Data is the beginning, not the end. Analytics told us where customers dropped off; shadowing in branches told us why: they needed human reassurance. Designing the bridge between digital and physical was the most complex and rewarding part of the project.',
+  },
+  es: {
+    short: 'Experiencia de contacto',
+    cat: 'Banca',
+    title: 'Rediseño de la experiencia de contacto bancaria',
+    subtitle: 'Un único punto de contacto entre app y oficina que redujo la reserva de citas de más de 9 clics a 4.',
+    card: 'Una experiencia de contacto única y mobile-first que dirige a cada cliente según la complejidad de su gestión, del mensaje a la visita a oficina.',
+    tags: ['Banca', 'Omnicanal', 'Diseño de servicio', 'IA'],
+    meta: [
+      ['role', 'Senior Product Designer'],
+      ['client', 'Banco Tier 1'],
+      ['year', '2025'],
+      ['platform', 'App móvil y oficina (quiosco, ticket, pantalla de turnos)'],
+      ['status', 'En despliegue en producción'],
+    ],
+    summary: {
+      problem:
+        'Contacto era una de las secciones más visitadas de la app, pero más de una cuarta parte de las conversaciones seguía sin respuesta tras una semana y una de cada cuatro reservas de cita se abandonaba.',
+      role: 'Senior Product Designer al frente del diseño de principio a fin, en app y oficina, junto a los equipos de Research, Datos, Contenido, UI y Accesibilidad y cuatro directores.',
+      decision:
+        'Un único punto de contacto que dirige al cliente según la complejidad de la gestión: mensajes para lo sencillo, citas para lo complejo y triaje asistido por IA como siguiente fase.',
+      result: 'Reservar una cita pasó de más de 9 clics a 4. La nueva experiencia está en despliegue en producción.',
+    },
+    metrics: [
+      { v: '9+ → 4', l: 'clics para reservar una cita' },
+      { v: '1 de 4', l: 'reservas se abandonaban antes del rediseño' },
+      { v: '>½', l: 'de las consultas son operativas y automatizables' },
+    ],
+    sections: [
+      {
+        k: 'Contexto',
+        h: 'Un recorrido fragmentado empujaba a los clientes a los canales más costosos',
+        p: [
+          'Las opciones de contacto estaban dispersas y escondidas en un segundo nivel. Los mensajes eran lentos y los adjuntos se perdían en los chats. Reservar una visita a la oficina costaba tanto que muchos clientes lo dejaban a medias.',
+          'El resultado: clientes frustrados, gestores saturados y un coste de atención cada vez mayor.',
+        ],
+        visual: 'contact-before-after',
+        cap: 'Antes: opciones dispersas y sin jerarquía clara. Después: un único punto de entrada con la siguiente acción en el primer scroll.',
+      },
+      {
+        k: 'Objetivo y restricciones',
+        h: 'Ayudar al cliente a resolver por sí mismo sin perder la relación humana',
+        p: [
+          'Crear una experiencia de contacto clara e inteligente que ayude al cliente a autogestionarse, acelere la resolución y reduzca la carga de los gestores.',
+        ],
+        list: [
+          'Sistemas legacy sin soporte para deep links.',
+          'Carencias en la recogida de datos entre canales.',
+          'Requisitos regulatorios y de accesibilidad estrictos.',
+          'Una sola solución para particulares y empresas, en la app y en la oficina.',
+        ],
+      },
+      {
+        k: 'Rol y colaboración',
+        h: 'Diseño de principio a fin con cuatro directores y cinco equipos',
+        p: [
+          'Lideré el diseño de principio a fin: research, estrategia, flujos, wireframes, prototipado, test de usabilidad, iteración de UI, accesibilidad, diseño de servicio, handoff y QA.',
+          'Trabajé con un PM, los leads de backend y frontend y un Lead Product Designer, y alineé a los directores de Experience Design, Negocio Digital, Experiencia de Cliente y Experiencia en Oficina mediante sesiones iniciales de requisitos y seguimientos semanales.',
+        ],
+      },
+      {
+        k: 'Discovery',
+        h: 'Cinco miradas sobre un mismo problema',
+        visual: 'discovery-flow',
+        cards: [
+          { t: 'Desk research', d: 'El cliente elige canal según la complejidad de la gestión y le cuesta encontrar la opción de contacto adecuada.' },
+          { t: 'Benchmark', d: '10 competidores directos y 5 indirectos de servicios financieros, telco y hostelería. La mayoría de bancos ofrece unas tres opciones de contacto, a menudo en un segundo nivel.' },
+          { t: 'Análisis as-is', d: 'Diseño desactualizado, sin posibilidad de enviar deep links y flujos de reserva tan largos que el cliente abandonaba.' },
+          { t: 'Analítica', d: 'Análisis de embudo y comportamiento para ver dónde convertía el cliente y dónde abandonaba.' },
+          { t: 'Shadowing en oficina', d: 'El cliente actúa por instinto, no lee y sigue buscando la tranquilidad que da el personal. Las colas largas disparaban la frustración.' },
+        ],
+      },
+      {
+        k: 'Insights clave',
+        h: 'La mayor parte del contacto es sencillo, y casi todo ocurre en la app',
+        stats: [
+          { v: '>1 de 10', l: 'usuarios de la app visitan Contacto cada mes' },
+          { v: '>½', l: 'de las consultas son repetitivas y operativas' },
+          { v: '>¼', l: 'de las conversaciones seguían sin respuesta tras una semana' },
+          { v: '1 de 4', l: 'reservas de cita abandonadas' },
+        ],
+        p: ['La mayoría de las interacciones llegaba desde la app, lo que confirmó el enfoque mobile-first. La oportunidad: claridad, automatización y un recorrido unificado para mejorar la experiencia y reducir el coste de atención.'],
+      },
+      {
+        k: 'Principios',
+        h: 'Seis principios para decidir entre opciones',
+        cards: [
+          { t: 'Claridad ante todo', d: 'Centralizar las opciones de contacto en una estructura clara y transparente.' },
+          { t: 'Simplificar para acelerar', d: 'Acortar el flujo de citas para mejorar la finalización y la disponibilidad.' },
+          { t: 'Impulsar la autogestión', d: 'Usar FAQs e IA para resolver las consultas operativas.' },
+          { t: 'Aportar valor a la conversación', d: 'Documentos, notas de voz y enlaces directos dentro de cada conversación.' },
+          { t: 'Mobile first', d: 'Patrones coherentes para particulares y empresas en cualquier dispositivo.' },
+          { t: 'Unir lo digital y lo físico', d: 'Flujos digitales que alivian la carga de trabajo en oficina.' },
+        ],
+      },
+      {
+        k: 'Decisión 1',
+        h: 'Un único punto de entrada, según la complejidad',
+        p: [
+          'El cliente no sabía qué canal usar y saltaba de uno a otro. Centralicé mensajes, llamadas y citas en una sola sección, con las conversaciones recientes y la próxima cita en el primer scroll y la autogestión siempre visible.',
+        ],
+        visual: 'contact-hub',
+        cap: 'Sección de contacto: acciones rápidas, la próxima cita y las conversaciones abiertas en un mismo lugar.',
+      },
+      {
+        k: 'Decisión 2',
+        h: 'Mensajes que resuelven, no que solo recogen',
+        p: [
+          'Las gestiones sencillas se atascaban en chats lentos. Un selector de tema sugiere FAQs antes de enviar el mensaje, los deep links llevan directamente a la gestión y las conversaciones admiten documentos y notas de voz, con una sección de documentos en cada chat.',
+        ],
+        visual: 'messages',
+      },
+      {
+        k: 'Decisión 3',
+        h: 'Citas en 4 clics',
+        p: [
+          'El flujo anterior necesitaba más de 9 clics y perdía a uno de cada cuatro clientes. El nuevo permite reservar con tu gestor o con cualquiera disponible, elegir teléfono, vídeo u oficina, y recibir confirmación y recordatorios.',
+        ],
+        visual: 'appointment',
+      },
+      {
+        k: 'En la oficina',
+        h: 'Menos colas para quien llega sin cita',
+        p: [
+          'Diseñé el flujo en oficina: un quiosco con palabras clave destacadas y entrada accesible, dos tipos de ticket (cita y sin cita) y una pantalla de turnos, todo en tres idiomas.',
+        ],
+        visual: 'branch',
+      },
+      {
+        k: 'Proceso',
+        h: 'Iterar desde baja fidelidad hasta un spec listo para desarrollo',
+        steps: [
+          { t: 'Flujos y baja fidelidad', d: 'Estrategia de contenido desde los primeros wireframes.' },
+          { t: 'Test de usabilidad', d: 'Pruebas cualitativas y cuantitativas en cada iteración.' },
+          { t: 'Alta fidelidad', d: 'Componentes accesibles, sobre el sistema de diseño.' },
+          { t: 'Think-aloud no moderado', d: 'Una última ronda de test en remoto antes del handoff.' },
+          { t: 'Handoff y QA', d: 'Comportamientos, estados y lógica de cada tipo de mensaje, especificados en Figma.' },
+        ],
+      },
+      {
+        k: 'Siguiente fase',
+        h: 'Contacto asistido por IA, diseñado para que la persona tenga el control',
+        p: ['Como la mayoría de las consultas son operativas, la siguiente fase incorpora un asistente de IA basado en tres principios.'],
+        cards: [
+          { t: 'Solo con alta confianza', d: 'El asistente propone una respuesta solo cuando tiene suficiente confianza.' },
+          { t: 'Siempre opcional', d: 'El cliente puede ir directamente a su gestor cuando quiera.' },
+          { t: 'Escalado inmediato', d: 'Los casos urgentes pasan a una persona al momento.' },
+        ],
+      },
+      {
+        k: 'Impacto',
+        h: 'Medir lo que importa tras el lanzamiento',
+        p: ['La nueva experiencia está en despliegue en producción. El éxito se mide en tres frentes.'],
+        cards: [
+          { t: 'Clientes', d: 'Finalización de tareas, resolución en el primer contacto y satisfacción.' },
+          { t: 'Operación', d: 'Menos mensajes sencillos a los gestores, menos saltos entre canales y menor coste por interacción.' },
+          { t: 'Preparación para el futuro', d: 'Porcentaje de consultas resueltas por autogestión.' },
+        ],
+      },
+    ],
+    reflection:
+      'Los datos son el principio, no el final. La analítica nos dijo dónde abandonaban los clientes; el shadowing en oficina nos dijo por qué: necesitaban la tranquilidad de una persona. Diseñar el puente entre lo digital y lo físico fue lo más complejo y lo más gratificante del proyecto.',
+  },
+};
+
+export default c;

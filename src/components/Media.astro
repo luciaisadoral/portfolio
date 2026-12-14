@@ -1,0 +1,74 @@
+---
+/**
+ * Shows an image or a video from src/assets/work/.
+ * Images are optimized at build time (AVIF + WebP, several sizes, lazy-loaded).
+ * Videos (.mp4 / .webm) play muted, looped and inline, like a GIF; with reduced motion they don't autoplay.
+ *
+ * Usage in a case file:  { src: 'banking-contact/cover.png', alt: 'Contact section, before and after' }
+ */
+import { Picture } from 'astro:assets';
+import type { MediaItem } from '../data/types';
+
+interface Props { item: MediaItem; sizes?: string; eager?: boolean }
+const { item, sizes = '(max-width: 720px) 100vw, 1040px', eager = false } = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/work/**/*.{jpg,jpeg,png,webp,avif,gif}', { eager: true });
+const videos = import.meta.glob<string>('/src/assets/work/**/*.{mp4,webm}', { eager: true, query: '?url', import: 'default' });
+
+const key = `/src/assets/work/${item.src}`;
+const isVideo = /\.(mp4|webm)$/i.test(item.src);
+const image = images[key]?.default;
+const video = videos[key];
+const poster = item.poster ? images[`/src/assets/work/${item.poster}`]?.default : undefined;
+
+if (!image && !video) {
+  throw new Error(`Media not found: src/assets/work/${item.src}. Check the file name and folder.`);
+}
+---
+{isVideo ? (
+  <video
+    class="media-video"
+    src={video}
+    poster={poster?.src}
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    aria-label={item.alt}
+    data-autoplay
+  ></video>
+) : (
+  <Picture
+    src={image!}
+    alt={item.alt}
+    formats={['avif', 'webp']}
+    widths={[480, 800, 1200, 1600, 2080]}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    class="media-img"
+  />
+)}
+
+<style>
+  .media-img, .media-video { display: block; width: 100%; height: auto; }
+  :global(picture) { display: contents; }
+</style>
+
+<script>
+  // Autoplay videos only when visible and when the visitor hasn't asked for reduced motion.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vids = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]');
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      }
+    }, { threshold: 0.25 });
+    vids.forEach((v) => io.observe(v));
+  } else {
+    vids.forEach((v) => v.setAttribute('controls', ''));
+  }
+</script>

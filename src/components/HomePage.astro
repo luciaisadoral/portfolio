@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import CaseCard from './CaseCard.astro';
+import { cases } from '../data/cases';
+import { email, linkedin } from '../data/about';
+import { t, localize, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+---
+<Base lang={lang} path="/" title={s.siteTitle} description={s.introSentence} ogType="profile" schema={{
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Lucía Isadora Lemos Badenas',
+  alternateName: 'Lucía Lemos',
+  jobTitle: 'Senior Product Designer',
+  address: { '@type': 'PostalAddress', addressLocality: 'Barcelona', addressCountry: 'ES' },
+  email: `mailto:${email}`,
+  sameAs: linkedin ? [linkedin] : [],
+  knowsLanguage: ['es', 'en', 'ca'],
+}}>
+  <section class="intro wrap">
+    <img src="/photo-portrait.jpg" alt="Lucía Lemos" width="56" height="56" />
+    <h1 class="say">{s.introSentence}</h1>
+    <p class="links">
+      <a class="u" href={localize('/about', lang)}>{s.navAbout}</a>
+      {linkedin && <a class="u" href={linkedin} rel="me">LinkedIn</a>}
+      <a class="u" href={`mailto:${email}`}>{email}</a>
+    </p>
+  </section>
+
+  <section class="wrap grid" aria-label={s.navWork}>
+    {cases.map((c, i) => <CaseCard c={c} lang={lang} wide={i === 0} tint={(i % 4) + 1} />)}
+  </section>
+</Base>
+
+<style>
+  .intro { display: grid; justify-items: center; text-align: center; padding-block: clamp(56px, 9vw, 112px) clamp(48px, 7vw, 88px); }
+  .intro img { width: 56px; height: 56px; object-fit: cover; object-position: 55% 35%; border-radius: 6px; margin-bottom: 22px; }
+  .say { font-weight: 400; font-family: var(--serif); font-size: clamp(18px, 1.7vw, 21px); line-height: 1.35; letter-spacing: -0.005em; max-width: 48ch; margin: 0; text-wrap: balance; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin: 16px 0 0; font-size: 13px; }
+  .links a { color: var(--muted); }
+  .links a:hover { color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 16px; padding-bottom: 24px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; gap: 36px; } }
+</style>

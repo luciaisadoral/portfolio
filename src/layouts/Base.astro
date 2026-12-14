@@ -1,0 +1,109 @@
+---
+import '../styles/global.css';
+import { t, localize, type Lang } from '../i18n/ui';
+import { email, linkedin } from '../data/about';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Path without the language prefix, e.g. "/work/banking-contact". */
+  path: string;
+  /** Link-preview image in /public (1200×630). */
+  ogImage?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  /** Structured data for search engines. */
+  schema?: Record<string, unknown>;
+}
+const { lang, title, description, path, ogImage, ogType = 'website', schema } = Astro.props;
+const s = t(lang);
+const other: Lang = lang === 'en' ? 'es' : 'en';
+const enPath = localize(path, 'en');
+const esPath = localize(path, 'es');
+const site = Astro.site;
+const abs = (p: string) => (site ? new URL(p, site).href : p);
+const here = localize(path, lang);
+const home = localize('/', lang);
+const image = abs(ogImage ?? `/og-${lang}.png`);
+const section = path.startsWith('/about') ? 'about' : 'work';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="claude:search" content="Bilingual portfolio website of a senior product designer: a short centred introduction with a small portrait, a grid of case studies with soft tinted tiles, and simple editorial case pages. Minimal white layout with Inter and a serif for accents." />
+    <meta name="description" content={description} />
+    <meta name="author" content="Lucía Isadora Lemos Badenas" />
+    <meta name="theme-color" content="#ffffff" />
+    {site && <link rel="canonical" href={abs(here)} />}
+    <link rel="alternate" hreflang="en" href={abs(enPath)} />
+    <link rel="alternate" hreflang="es" href={abs(esPath)} />
+    <link rel="alternate" hreflang="x-default" href={abs(enPath)} />
+    {site && <link rel="sitemap" href={abs('/sitemap-index.xml')} />}
+
+    <meta property="og:site_name" content="Lucía Lemos" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    {site && <meta property="og:url" content={abs(here)} />}
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={description} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'es_ES'} />
+    <meta property="og:locale:alternate" content={lang === 'en' ? 'es_ES' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{lang === 'en' ? 'Skip to content' : 'Saltar al contenido'}</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href={home}>Lucía Lemos</a>
+        <nav aria-label={lang === 'en' ? 'Main' : 'Principal'}>
+          <a href={home} aria-current={section === 'work' ? 'page' : undefined}>{s.navWork}</a>
+          <a href={localize('/about', lang)} aria-current={section === 'about' ? 'page' : undefined}>{s.navAbout}</a>
+          <a href={`mailto:${email}`}>{s.navContact}</a>
+          <a class="lang" href={localize(path, other)} hreflang={other} lang={other} aria-label={`${s.switchShort}, ${s.switchLabel}`}>{s.switchShort}</a>
+        </nav>
+      </div>
+    </header>
+    <style>
+      .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); }
+      .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+      .brand { font-family: var(--serif); font-size: 19px; text-decoration: none; white-space: nowrap; }
+      nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); }
+      nav a { text-decoration: none; color: var(--muted); padding-block: 12px; white-space: nowrap; transition: color .15s; }
+      nav a:hover, nav a[aria-current] { color: var(--ink); }
+      .lang { color: var(--ink) !important; }
+      @media (max-width: 520px) { nav a:first-child { display: none; } }
+    </style>
+
+    <main id="main"><slot /></main>
+
+    <footer id="contact" class="foot">
+      <div class="wrap row">
+        <span>Lucía Lemos</span>
+        <a class="u" href={`mailto:${email}`}>{email}</a>
+        {linkedin && <a class="u" href={linkedin} rel="me">LinkedIn</a>}
+        <span>Barcelona</span>
+        <span class="note">{s.footerNote}</span>
+      </div>
+    </footer>
+    <style>
+      .foot { padding-block: 72px 40px; }
+      .row { display: flex; flex-wrap: wrap; gap: 6px 24px; color: var(--muted); font-size: 13.5px; }
+      .row a { text-decoration: none; }
+      .row a:hover { color: var(--ink); }
+      .note { flex-basis: 100%; }
+    </style>
+  </body>
+</html>

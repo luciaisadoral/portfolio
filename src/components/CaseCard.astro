@@ -1,0 +1,34 @@
+---
+import Visual from './Visual.astro';
+import Media from './Media.astro';
+import { localize, type Lang } from '../i18n/ui';
+import type { CaseStudy } from '../data/types';
+interface Props { c: CaseStudy; lang: Lang; wide?: boolean; tint?: number }
+const { c, lang, wide = false, tint = 1 } = Astro.props;
+const x = c[lang];
+const href = localize(`/work/${c.slug}`, lang);
+---
+<a class:list={["card", { wide }]} href={href}>
+  <p class="label">{x.short} <span>{x.cat}</span></p>
+  <div class:list={["media", { real: !!c.coverMedia }]} aria-hidden="true" style={`background: var(--mist-${tint})`}>
+    {c.coverMedia ? <Media item={c.coverMedia} sizes={wide ? "(max-width: 720px) 100vw, 1040px" : "(max-width: 720px) 100vw, 520px"} /> : <Visual name={c.cover} lang={lang} compact />}
+  </div>
+</a>
+<style>
+  .card { display: grid; gap: 10px; text-decoration: none; }
+  .label { margin: 0; font-size: 14px; }
+  .wide { grid-column: 1 / -1; }
+  .wide .media { aspect-ratio: 2 / 1; }
+  .wide .media > :global(figure) { zoom: .78; }
+  @media (max-width: 720px) { .wide .media { aspect-ratio: 5 / 4; } .wide .media > :global(figure) { zoom: .44; } }
+  .label span { color: var(--muted); margin-left: 6px; }
+  .media { display: grid; place-items: center; background: var(--tile); aspect-ratio: 5 / 4; overflow: hidden; padding: 24px 16px; border-radius: 6px; transition: filter .3s; }
+  .card:hover .media { filter: brightness(.975); }
+  .media.real { padding: 0; }
+  .media.real :global(img), .media.real :global(video) { width: 100%; height: 100%; object-fit: cover; }
+  .media > :global(figure) { zoom: .6; transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+  .media > :global(figure.recovery-errors), .media > :global(figure.analytics-chart), .media > :global(figure.justice-search), .media > :global(figure.session-modal) { zoom: .78; width: 100%; }
+  .card:hover .media > :global(figure) { transform: translateY(-4px); }
+  .media > :global(figure.recovery-errors) { zoom: .62; }
+  @media (max-width: 720px) { .media > :global(figure), .media > :global(figure.recovery-errors), .media > :global(figure.analytics-chart), .media > :global(figure.justice-search), .media > :global(figure.session-modal) { zoom: .5; } .media > :global(figure.recovery-errors) { zoom: .42; } }
+</style>

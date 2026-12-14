@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import Visual from './Visual.astro';
+import Media from './Media.astro';
+import { nextCase } from '../data/cases';
+import { t, localize, type Lang } from '../i18n/ui';
+import type { CaseStudy } from '../data/types';
+interface Props { c: CaseStudy; lang: Lang }
+const { c, lang } = Astro.props;
+const x = c[lang];
+const s = t(lang);
+const n = nextCase(c.slug);
+const path = `/work/${c.slug}`;
+---
+<Base lang={lang} path={path} title={`${x.title} · Lucía Lemos`} description={x.subtitle} ogType="article" ogImage={c.ogImage}>
+  <article>
+    <header class="wrap head">
+      <a class="back" href={localize('/', lang)}>← {s.back}</a>
+      <h1>{x.title}</h1>
+      <p class="sub">{x.subtitle}</p>
+      <dl class="meta">
+        {x.meta.map(([k, v]) => <div><dt>{s[k]}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </header>
+
+    <div class="wrap">
+      {c.coverMedia
+        ? <div class="tile cover real"><Media item={c.coverMedia} eager /></div>
+        : <div class="tile cover"><Visual name={c.cover} lang={lang} /></div>}
+      {c.anonymized && <p class="note">{s.reskinned}</p>}
+    </div>
+
+    {x.summary && (
+      <section class="wrap narrow sum">
+        {[[s.problem, x.summary.problem], [s.myRole, x.summary.role], [s.keyDecision, x.summary.decision], [s.result, x.summary.result]].map(([k, v]) => (
+          <div class="row"><h2 class="lab">{k}</h2><p>{v}</p></div>
+        ))}
+      </section>
+    )}
+
+    {x.metrics && (
+      <section class="wrap narrow">
+        <div class="mets">{x.metrics.map((m) => <div><b>{m.v}</b><span>{m.l}</span></div>)}</div>
+      </section>
+    )}
+
+    {x.sections.map((sec) => (
+      <section class="sec">
+        <div class="wrap narrow">
+          {sec.k && <p class="lab">{sec.k}</p>}
+          <h2>{sec.h}</h2>
+          {sec.p?.map((p) => <p>{p}</p>)}
+          {sec.list && <ul class="ls">{sec.list.map((li) => <li>{li}</li>)}</ul>}
+          {sec.stats && <div class="mets">{sec.stats.map((m) => <div><b>{m.v}</b><span>{m.l}</span></div>)}</div>}
+          {sec.steps && <ol class="steps">{sec.steps.map((st) => <li><b>{st.t}</b> <span>{st.d}</span></li>)}</ol>}
+          {sec.cards && <dl class="cards">{sec.cards.map((cd) => <div><dt>{cd.t}</dt><dd>{cd.d}</dd></div>)}</dl>}
+        </div>
+        {sec.media ? sec.media.map((m) => (
+          <figure class="wrap fig">
+            <div class="tile real"><Media item={m} /></div>
+            {m.caption && <figcaption>{m.caption}</figcaption>}
+          </figure>
+        )) : sec.visual && sec.visual !== c.cover && (
+          <figure class="wrap fig">
+            <div class="tile"><Visual name={sec.visual} lang={lang} /></div>
+            {sec.cap && <figcaption>{sec.cap}</figcaption>}
+          </figure>
+        )}
+      </section>
+    ))}
+
+    {x.reflection && (
+      <section class="sec">
+        <div class="wrap narrow"><p class="lab">{s.reflection}</p><p class="refl">{x.reflection}</p></div>
+      </section>
+    )}
+
+    <nav class="wrap narrow next" aria-label={s.nextCase}>
+      <p class="lab">{s.nextCase}</p>
+      <a href={localize(`/work/${n.slug}`, lang)}>{n[lang].short} <span>{n[lang].cat}</span> →</a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .head { padding-block: clamp(32px, 6vw, 72px) 32px; }
+  .back { display: inline-block; color: var(--muted); text-decoration: none; font-size: 14px; margin-bottom: 40px; }
+  .back:hover { color: var(--ink); }
+  h1 { max-width: 22ch; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.12; letter-spacing: -0.015em; }
+  .sub { color: var(--muted); font-size: 16px; max-width: 56ch; margin: 12px 0 32px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 0; font-size: 14px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+  .tile { background: var(--mist-1); border-radius: 6px; display: grid; place-items: center; padding: clamp(32px, 6vw, 72px) 16px; }
+  .tile.real { padding: 0; overflow: hidden; }
+  .note { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+  .narrow { max-width: calc(640px + 2 * max(4vw, 20px)); }
+  .sum { padding-top: clamp(56px, 8vw, 96px); display: grid; gap: 24px; }
+  .row { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; }
+  .row p { margin: 0; }
+  .lab { font-size: 14px; font-weight: 400; color: var(--muted); letter-spacing: 0; margin: 0 0 6px; }
+  .mets { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; margin-top: 48px; }
+  .mets b { display: block; font-size: 30px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
+  .mets span { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .sec { padding-top: clamp(64px, 9vw, 112px); }
+  .sec h2 { margin-bottom: 16px; max-width: 32ch; }
+  .ls { padding-left: 1.1em; margin: 0; display: grid; gap: 4px; }
+  .steps { padding-left: 1.3em; margin: 20px 0 0; display: grid; gap: 10px; }
+  .steps span, .cards dd { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; margin: 28px 0 0; }
+  .cards dt { color: var(--ink); font-weight: 500; }
+  .cards dd { margin: 2px 0 0; }
+  .fig { margin-top: 40px; }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  .refl { font-family: var(--serif); font-size: 24px; letter-spacing: -0.01em; line-height: 1.35; }
+  .next { padding-block: clamp(72px, 10vw, 128px) 0; }
+  .next a { font-family: var(--serif); font-size: 26px; font-weight: 400; letter-spacing: -0.02em; text-decoration: none; }
+  .next a span { color: var(--muted); font-weight: 400; }
+  .next a:hover span { color: var(--ink); }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; gap: 2px; } .cards { grid-template-columns: 1fr; } }
+</style>
