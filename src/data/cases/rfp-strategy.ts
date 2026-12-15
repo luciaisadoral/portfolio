@@ -44,6 +44,21 @@ const c: CaseStudy = {
         ],
       },
       {
+        k: 'Proposal 1 · Solution',
+        h: 'AI prepares the work, the manager decides',
+        p: [
+          'We planned 12 weeks of research and design with seven roles: surveys with 50 to 100 managers, 8 to 12 interviews and three focus groups, then guerrilla tests on the navigation before high fidelity.',
+          'The concept centred on financing products: an assistant that suggests products from the client’s profile, pre-fills and sorts documents for the manager to review, and an eight-step contracting flow that shows the contract’s risk before anyone signs.',
+        ],
+        cards: [
+          { t: 'Smart categorization', d: 'Documents from earlier processes are reused and sorted by AI, and the manager can correct any of them.' },
+          { t: 'Risk before signature', d: 'A plain-language risk summary with the conditions behind it and a recommendation to review.' },
+          { t: 'Accessible internal tools', d: 'Components and screens documented against WCAG 2.1, for desktop and tablet.' },
+        ],
+        visual: 'contract-risk',
+        cap: 'Contract summary in the contracting flow, recreated and anonymized.',
+      },
+      {
         k: 'Proposal 2',
         h: 'A financial literacy ecosystem for millions of customers',
         p: [
@@ -105,6 +120,21 @@ const c: CaseStudy = {
           { t: 'El diseño como estrategia', d: 'Un business case que proyectaba una reducción del 30% de los costes operativos a largo plazo gracias a un sistema de diseño sólido y a la accesibilidad AAA.' },
           { t: 'Entregables', d: 'Roadmap estratégico a 10 años, marco de integración de IA y un sistema de diseño universal.' },
         ],
+      },
+      {
+        k: 'Propuesta 1 · Solución',
+        h: 'La IA prepara el trabajo, el gestor decide',
+        p: [
+          'Planteamos 12 semanas de investigación y diseño con siete perfiles: encuestas a entre 50 y 100 gestores, de 8 a 12 entrevistas y tres focus groups, y después tests de guerrilla sobre la navegación antes de la alta fidelidad.',
+          'El concepto se centró en los productos de financiación: un asistente que sugiere productos según el perfil del cliente, precarga y ordena los documentos para que el gestor los revise, y un flujo de contratación en ocho pasos que muestra el riesgo del contrato antes de la firma.',
+        ],
+        cards: [
+          { t: 'Categorización inteligente', d: 'Los documentos de procesos anteriores se reutilizan y la IA los ordena; el gestor puede corregir cualquiera.' },
+          { t: 'El riesgo antes de firmar', d: 'Un resumen de riesgo en lenguaje claro, con las condiciones que lo explican y una recomendación de revisión.' },
+          { t: 'Herramientas internas accesibles', d: 'Componentes y pantallas documentados según WCAG 2.1, para escritorio y tablet.' },
+        ],
+        visual: 'contract-risk',
+        cap: 'Resumen de contrato dentro del flujo de contratación, recreado y anonimizado.',
       },
       {
         k: 'Propuesta 2',

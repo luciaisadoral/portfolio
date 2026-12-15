@@ -305,6 +305,31 @@ const area = `${line} L${px(chartPts.length - 1)},${H - 24} L${px(0)},${H - 24} 
   </div>
 )}
 
+{name === 'contract-risk' && (
+  <div class="stage">
+    <div class="term" aria-hidden="true">
+      <div class="thead"><b>◆ {L('FINANCIAL TERMINAL', 'TERMINAL FINANCIERO')}</b><span class="srch">⌕ {L('What are you looking for?', '¿Qué estás buscando?')}</span><span class="usr"><i>AP</i>Álvaro P. ⌄</span></div>
+      <div class="pbar"><b>{L('Home renovation loan', 'Préstamo hogar renovación')}</b><span>{L('Cancel', 'Cancelar')}</span></div>
+      <div class="tbody">
+        <div class="stp8">{[L('Simulation', 'Simulación'), L('Details', 'Datos'), L('Contract', 'Contratación'), L('Documents', 'Documentación'), L('Specs', 'Especificaciones'), L('Summary', 'Resumen'), L('Approval', 'Aprobación'), L('Signature', 'Firma')].map((t, i) => <span class:list={{ done: i < 5, on: i === 5 }}><i>{i < 5 ? '✓' : i + 1}</i>{t}</span>)}</div>
+        <b class="rsk-t">{L('Contract summary', 'Resumen de contrato')}</b>
+        <div class="rsk">
+          <div class="meter"><div class="bar8"></div><b>8/10</b></div>
+          <div class="rtxt">
+            <div class="warn"><b>8</b><span>{L('Risk warning', 'Advertencia de riesgo')}<br /><strong>{L('High', 'Alto')}</strong></span></div>
+            <ul>
+              <li><strong>{L('High chance of default.', 'Alta probabilidad de incumplimiento.')}</strong> {L('Obligations may not be met on time.', 'Las obligaciones podrían no cumplirse en plazo.')}</li>
+              <li><strong>{L('High financial impact.', 'Impacto financiero elevado.')}</strong> {L('Penalties could be substantial.', 'Las penalizaciones podrían ser importantes.')}</li>
+              <li><strong>{L('Little flexibility.', 'Poca flexibilidad.')}</strong> {L('No adjustments if conditions change.', 'Sin ajustes si cambian las condiciones.')}</li>
+            </ul>
+            <div class="note2">ⓘ {L('We recommend reviewing the terms with the client before signing.', 'Recomendamos revisar las condiciones con el cliente antes de firmar.')}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+
 {name === 'rfp-roadmap' && (
   <div class="road">
     {[
@@ -689,6 +714,25 @@ const area = `${line} L${px(chartPts.length - 1)},${H - 24} L${px(0)},${H - 24} 
   .li { display: flex; justify-content: space-between; border-bottom: 1px solid #eceef3; padding-bottom: 6px; color: var(--bk-acc) !important; }
   .li span { color: var(--bk-ink); }
   .assist { justify-self: end; background: var(--bk-acc); color: #fff; border-radius: 8px; padding: 8px 14px; font-weight: 600; }
+
+  .pbar { display: flex; justify-content: space-between; align-items: center; background: var(--bk-acc); color: #fff; padding: 10px 16px; }
+  .pbar span { border: 1px solid #fff; border-radius: 999px; padding: 3px 12px; font-size: 11px; }
+  .stp8 { display: grid; grid-template-columns: repeat(8, 1fr); font-size: 9.5px; text-align: center; color: #5c6479; position: relative; }
+  .stp8::before { content: ''; position: absolute; left: 6%; right: 6%; top: 11px; height: 2px; background: linear-gradient(90deg, var(--bk-acc) 68%, #d9dce4 68%); }
+  .stp8 span { position: relative; display: grid; justify-items: center; gap: 4px; }
+  .stp8 i { width: 22px; height: 22px; border-radius: 50%; font-style: normal; display: grid; place-items: center; background: #fff; border: 2px solid #d9dce4; font-size: 10px; }
+  .stp8 .done i { background: var(--bk-acc); border-color: var(--bk-acc); color: #fff; }
+  .stp8 .on { color: var(--bk-ink); font-weight: 700; }
+  .stp8 .on i { border-color: var(--bk-acc); }
+  .rsk-t { font-size: 15px; text-align: center; margin-top: 4px; }
+  .rsk { display: grid; grid-template-columns: 150px 1fr; gap: 18px; background: #fff; border-radius: 8px; padding: 16px; }
+  .meter { display: flex; align-items: flex-start; gap: 8px; border-left: 1px solid #c9cdd8; border-bottom: 1px solid #c9cdd8; height: 140px; padding-left: 10px; }
+  .bar8 { width: 60px; height: 112px; margin-top: auto; background: linear-gradient(180deg, #d9532b, #e9a93a 55%, #2f9e57); }
+  .meter b { font-size: 18px; margin-top: 22px; }
+  .warn { display: inline-flex; gap: 10px; align-items: center; border: 1.5px solid #d9532b; border-radius: 6px; padding: 6px 12px; background: #fdf3f0; }
+  .warn > b { font-size: 26px; color: #c4332b; line-height: 1; }
+  .rtxt ul { margin: 10px 0; padding-left: 1.1em; display: grid; gap: 4px; }
+  .note2 { background: var(--bk-soft); border-radius: 6px; padding: 8px 10px; font-size: 11px; }
 
   @media (max-width: 560px) {
     .road { grid-template-columns: 1fr; gap: 18px; }
