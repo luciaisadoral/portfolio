@@ -106,8 +106,9 @@ const es = lang === 'es';
   .who span { color: var(--muted); }
   .what { margin: 0; }
 
-  .skills { margin: 0; display: grid; gap: 10px; }
-  .grp { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 24px; font-size: 15px; line-height: 1.55; }
+  .skills { margin: 0; }
+  .grp { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 24px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
+  .grp:last-child { border-bottom: 1px solid var(--line); }
   .grp dt { font-weight: 500; }
   .grp dd { margin: 0; color: var(--muted); }
   .grp dd span { white-space: nowrap; }
@@ -127,8 +128,7 @@ const es = lang === 'es';
   @media (max-width: 760px) {
     .hero { grid-template-columns: 1fr; gap: 28px; align-items: start; }
     .exp li { grid-template-columns: 1fr; gap: 4px; }
-    .skills { gap: 14px; }
-    .grp { grid-template-columns: 1fr; gap: 2px; }
+    .grp { grid-template-columns: 1fr; gap: 4px; }
     .what { color: var(--muted); }
   }
   @media (max-width: 520px) {
