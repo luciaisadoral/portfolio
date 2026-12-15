@@ -8,7 +8,7 @@ const c: CaseStudy = {
   anonymized: false,
   en: {
     short: 'Access to justice',
-    cat: 'GovTech',
+    cat: 'Public services',
     title: 'Transforming access to justice',
     subtitle: 'Six years leading product and design for the digital services of a public ministry serving a province of 16 million people.',
     card: 'Product ownership, team leadership and plain-language, accessible design for citizens facing the justice system.',
@@ -58,7 +58,7 @@ const c: CaseStudy = {
   },
   es: {
     short: 'Acceso a la justicia',
-    cat: 'GovTech',
+    cat: 'Servicios públicos',
     title: 'Transformar el acceso a la justicia',
     subtitle: 'Seis años liderando producto y diseño de los servicios digitales de un ministerio público que atiende a una provincia de 16 millones de habitantes.',
     card: 'Product ownership, liderazgo de equipo y un diseño accesible y en lenguaje claro para la ciudadanía que se enfrenta al sistema judicial.',

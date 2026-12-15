@@ -8,57 +8,60 @@ const a = about[lang];
 const s = t(lang);
 ---
 <Base lang={lang} path="/about" title={`${s.navAbout} · Lucía Lemos`} description={a.bio[0]} ogType="profile">
-  <div class="wrap narrow page">
+  <header class="wrap cols head">
     <img src="/photo-portrait.jpg" alt={a.photoAlt} width="96" height="96" />
-    <h1>{a.title}</h1>
-    {a.bio.map((p) => <p>{p}</p>)}
-    <p class="links"><a href={`mailto:${email}`}>{email}</a>{linkedin && <a href={linkedin} rel="me">LinkedIn</a>}</p>
+    <div class="c2">
+      <h1 class="display">{a.title}</h1>
+      <div class="bio">{a.bio.map((p) => <p>{p}</p>)}</div>
+      <p class="links"><a class="u" href={`mailto:${email}`}>{email}</a>{linkedin && <a class="u" href={linkedin} rel="me">LinkedIn</a>}</p>
+    </div>
+  </header>
 
-    <section>
-      <h2>{a.expTitle}</h2>
-      <ol class="list">
-        {a.exp.map((e) => <li><span class="y">{e.y}</span><div><b>{e.r}</b><p>{e.o}</p></div></li>)}
-      </ol>
-    </section>
+  <section class="wrap cols">
+    <h2 class="eyebrow">{a.expTitle}</h2>
+    <ol class="c2 list">
+      {a.exp.map((e) => <li><span class="y">{e.y}</span><div><b>{e.r}</b><p>{e.o}</p></div></li>)}
+    </ol>
+  </section>
 
-    <section>
-      <h2>{a.howTitle}</h2>
-      <ol class="list">{a.how.map((h) => <li><span class="y">{h.t}</span><p>{h.d}</p></li>)}</ol>
-    </section>
+  <section class="wrap cols">
+    <h2 class="eyebrow">{a.howTitle}</h2>
+    <ol class="c2 list">{a.how.map((h) => <li><b class="y">{h.t}</b><p>{h.d}</p></li>)}</ol>
+  </section>
 
-    <section>
-      <h2>{a.teachTitle}</h2>
-      <p>{a.teach}</p>
-    </section>
+  <section class="wrap cols">
+    <h2 class="eyebrow">{a.teachTitle}</h2>
+    <p class="c2">{a.teach}</p>
+  </section>
 
-    <section>
-      <h2>{a.eduTitle}</h2>
-      <ul class="plain">{a.edu.map((e) => <li>{e}</li>)}</ul>
-    </section>
+  <section class="wrap cols">
+    <h2 class="eyebrow">{a.eduTitle}</h2>
+    <ul class="c2 plain">{a.edu.map((e) => <li>{e}</li>)}</ul>
+  </section>
 
-    <section>
-      <h2>{a.langTitle}</h2>
-      <p>{a.langs}</p>
-    </section>
-  </div>
+  <section class="wrap cols">
+    <h2 class="eyebrow">{a.langTitle}</h2>
+    <p class="c2">{a.langs}</p>
+  </section>
 </Base>
 
 <style>
-  .narrow { max-width: calc(640px + 2 * max(4vw, 20px)); }
-  .page { padding-block: clamp(48px, 8vw, 96px) 0; }
-  img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; margin-bottom: 28px; }
-  h1 { margin-bottom: 20px; max-width: 24ch; font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.15; letter-spacing: -0.015em; }
-  .page > p { color: var(--ink); }
-  .links { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 8px; }
-  .links a { color: var(--muted); text-decoration: none; }
+  .head { padding-block: clamp(40px, 7vw, 88px) 0; align-items: start; }
+  img { width: 88px; height: 88px; object-fit: cover; object-position: 55% 35%; border-radius: 6px; margin-bottom: 20px; }
+  h1 { max-width: 18ch; margin-bottom: 24px; }
+  .bio p { font-size: var(--fs-lead); line-height: 1.55; }
+  .links { display: flex; gap: 6px 24px; flex-wrap: wrap; margin: 8px 0 0; font-size: var(--fs-small); }
+  .links a { color: var(--muted); }
   .links a:hover { color: var(--ink); }
-  section { margin-top: clamp(48px, 7vw, 80px); }
-  h2 { font-size: 14px; font-weight: 400; color: var(--muted); letter-spacing: 0; margin-bottom: 14px; }
+  section { margin-top: clamp(56px, 8vw, 96px); font-size: var(--fs-body); }
+  section .eyebrow { margin-bottom: 4px; }
+  section p { margin: 0; }
   .list { list-style: none; padding: 0; margin: 0; }
-  .list li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
-  .list p { margin: 0; color: var(--muted); }
+  .list li { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .list li:first-child { border-top: 0; padding-top: 0; }
+  .list p { margin: 2px 0 0; color: var(--muted); }
   .list b { font-weight: 500; }
-  .y { color: var(--ink); }
-  .plain { padding-left: 1.1em; margin: 0; display: grid; gap: 4px; }
+  .y { color: var(--ink); font-weight: 400; }
+  .plain { padding-left: 1.1em; margin: 0; display: grid; gap: 6px; }
   @media (max-width: 600px) { .list li { grid-template-columns: 1fr; gap: 2px; } }
 </style>

@@ -4,7 +4,7 @@ export const linkedin = 'https://www.linkedin.com/in/luciaisadoralemosproductdes
 
 export const about = {
   en: {
-    title: 'I design for the moments where business, technology and people collide.',
+    title: 'I design where business, technology and people meet.',
     bio: [
       'I’m a Senior Product Designer based in Barcelona with 10 years of experience in banking, the public sector and data products.',
       'I work best in ambiguity: framing the right problem before designing the solution, challenging assumptions with research and data, and aligning Product, Engineering, Security and Compliance around decisions that hold up.',
@@ -39,7 +39,7 @@ export const about = {
     photoAlt: 'Lucía Lemos',
   },
   es: {
-    title: 'Diseño para los momentos en que chocan negocio, tecnología y personas.',
+    title: 'Diseño en el punto donde se cruzan negocio, tecnología y personas.',
     bio: [
       'Soy Senior Product Designer en Barcelona, con 10 años de experiencia en banca, sector público y productos de datos.',
       'Donde mejor trabajo es en la ambigüedad: definiendo el problema correcto antes de diseñar la solución, cuestionando suposiciones con research y datos, y alineando a Producto, Ingeniería, Seguridad y Compliance en torno a decisiones sólidas.',

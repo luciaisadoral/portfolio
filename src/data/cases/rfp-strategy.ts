@@ -8,7 +8,7 @@ const c: CaseStudy = {
   anonymized: true,
   en: {
     short: 'Enterprise proposals',
-    cat: 'Strategy',
+    cat: 'Product strategy',
     title: 'Winning enterprise proposals with design strategy',
     subtitle: 'Two winning RFPs for Tier 1 banks, including a 10-year design partnership.',
     card: 'Not every impactful project ships an interface. Product vision, roadmaps and business cases that won long-term work.',
@@ -71,7 +71,7 @@ const c: CaseStudy = {
   },
   es: {
     short: 'Propuestas enterprise',
-    cat: 'Estrategia',
+    cat: 'Estrategia de producto',
     title: 'Ganar propuestas enterprise con estrategia de diseño',
     subtitle: 'Dos RFP ganadas para bancos Tier 1, entre ellas una colaboración de diseño a 10 años.',
     card: 'No todo proyecto con impacto termina en una interfaz. Visión de producto, roadmaps y business cases que ganaron trabajo a largo plazo.',

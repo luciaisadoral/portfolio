@@ -29,18 +29,23 @@ const s = t(lang);
     </p>
   </section>
 
-  <section class="wrap grid" aria-label={s.navWork}>
+  <section class="wrap work" aria-labelledby="work-title">
+    <p id="work-title" class="eyebrow">{s.work}</p>
+    <div class="grid">
     {cases.map((c, i) => <CaseCard c={c} lang={lang} wide={i === 0} tint={(i % 4) + 1} />)}
+    </div>
   </section>
 </Base>
 
 <style>
   .intro { display: grid; justify-items: center; text-align: center; padding-block: clamp(56px, 9vw, 112px) clamp(48px, 7vw, 88px); }
   .intro img { width: 56px; height: 56px; object-fit: cover; object-position: 55% 35%; border-radius: 6px; margin-bottom: 22px; }
-  .say { font-weight: 400; font-family: var(--serif); font-size: clamp(18px, 1.7vw, 21px); line-height: 1.35; letter-spacing: -0.005em; max-width: 48ch; margin: 0; text-wrap: balance; }
-  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin: 16px 0 0; font-size: 13px; }
+  .say { font-weight: 400; font-family: var(--serif); font-size: clamp(19px, 1.8vw, 22px); line-height: 1.38; letter-spacing: -0.005em; max-width: 48ch; margin: 0; text-wrap: balance; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin: 20px 0 0; font-size: var(--fs-small); }
   .links a { color: var(--muted); }
   .links a:hover { color: var(--ink); }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 16px; padding-bottom: 24px; }
-  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; gap: 36px; } }
+  .work { display: grid; gap: 20px; padding-bottom: 24px; }
+  .work .eyebrow { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 20px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; gap: 40px; } }
 </style>

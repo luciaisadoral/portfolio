@@ -7,28 +7,31 @@ interface Props { c: CaseStudy; lang: Lang; wide?: boolean; tint?: number }
 const { c, lang, wide = false, tint = 1 } = Astro.props;
 const x = c[lang];
 const href = localize(`/work/${c.slug}`, lang);
+/* Design width of each mock-up; it is scaled to fit the tile like an image. */
+const widths: Record<string, number> = { 'recovery-errors': 660, 'analytics-chart': 620, 'justice-search': 600, 'session-modal': 560, 'literacy-app': 520, 'oncue-phone': 280, 'contact-before-after': 540 };
+const W = widths[c.cover] ?? 560;
 ---
 <a class:list={["card", { wide }]} href={href}>
-  <p class="label">{x.short} <span>{x.cat}</span></p>
-  <div class:list={["media", { real: !!c.coverMedia }]} aria-hidden="true" style={`background: var(--mist-${tint})`}>
-    {c.coverMedia ? <Media item={c.coverMedia} sizes={wide ? "(max-width: 720px) 100vw, 1040px" : "(max-width: 720px) 100vw, 520px"} /> : <Visual name={c.cover} lang={lang} compact />}
-  </div>
+  <h2 class="label">{x.short}<span>{x.cat}</span></h2>
+  {c.coverMedia
+    ? <div class="media real" aria-hidden="true" style={`background: var(--mist-${tint})`}><Media item={c.coverMedia} sizes={wide ? "(max-width: 720px) 100vw, 1040px" : "(max-width: 720px) 100vw, 520px"} /></div>
+    : <div class="media" aria-hidden="true" style={`background: var(--mist-${tint})`} data-fit={W} data-mode="contain" data-max={wide ? 0.95 : 0.9} data-inset={wide ? 0.07 : 0.09}>
+        <div class="art"><Visual name={c.cover} lang={lang} compact /></div>
+      </div>}
 </a>
 <style>
-  .card { display: grid; gap: 10px; text-decoration: none; }
-  .label { margin: 0; font-size: 14px; }
+  .card { display: grid; gap: 12px; text-decoration: none; }
+  .label { margin: 0; font-size: var(--fs-small); font-weight: 500; letter-spacing: -0.005em; line-height: 1.4; display: flex; flex-wrap: wrap; column-gap: 8px; }
+  .label span { color: var(--muted); font-weight: 400; }
   .wide { grid-column: 1 / -1; }
+  .media { position: relative; background: var(--tile); aspect-ratio: 5 / 4; overflow: hidden; border-radius: 6px; transition: filter .3s; }
   .wide .media { aspect-ratio: 2 / 1; }
-  .wide .media > :global(figure) { zoom: .78; }
-  @media (max-width: 720px) { .wide .media { aspect-ratio: 5 / 4; } .wide .media > :global(figure) { zoom: .44; } }
-  .label span { color: var(--muted); margin-left: 6px; }
-  .media { display: grid; place-items: center; background: var(--tile); aspect-ratio: 5 / 4; overflow: hidden; padding: 24px 16px; border-radius: 6px; transition: filter .3s; }
+  @media (max-width: 720px) { .wide .media { aspect-ratio: 5 / 4; } }
   .card:hover .media { filter: brightness(.975); }
+  /* Before the script runs the mock-up sits centred at half size, so nothing jumps much. */
+  .art { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.5); transform-origin: 50% 50%; }
+  .art > :global(figure) { transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+  .card:hover .art > :global(figure) { transform: translateY(-6px); }
   .media.real { padding: 0; }
   .media.real :global(img), .media.real :global(video) { width: 100%; height: 100%; object-fit: cover; }
-  .media > :global(figure) { zoom: .6; transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
-  .media > :global(figure.recovery-errors), .media > :global(figure.analytics-chart), .media > :global(figure.justice-search), .media > :global(figure.session-modal) { zoom: .78; width: 100%; }
-  .card:hover .media > :global(figure) { transform: translateY(-4px); }
-  .media > :global(figure.recovery-errors) { zoom: .62; }
-  @media (max-width: 720px) { .media > :global(figure), .media > :global(figure.recovery-errors), .media > :global(figure.analytics-chart), .media > :global(figure.justice-search), .media > :global(figure.session-modal) { zoom: .5; } .media > :global(figure.recovery-errors) { zoom: .42; } }
 </style>

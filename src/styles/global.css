@@ -54,11 +54,34 @@ body {
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+/* Type scale: one serif for display levels, Inter for everything you read or scan */
+:root {
+  --fs-display: clamp(32px, 4.2vw, 48px);
+  --fs-h2: clamp(24px, 2.5vw, 30px);
+  --fs-h3: 16px;
+  --fs-lead: clamp(17px, 1.5vw, 19px);
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-eyebrow: 12px;
+  --col-gap: clamp(32px, 5vw, 72px);
+}
 h1, h2, h3 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; margin: 0; text-wrap: balance; }
 p { text-wrap: pretty; }
-h1 { font-size: clamp(24px, 2.6vw, 30px); }
-h2 { font-size: 20px; }
-h3 { font-size: 15px; letter-spacing: -0.01em; }
+h1 { font-size: var(--fs-display); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); letter-spacing: -0.01em; }
+.display { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; line-height: 1.08; }
+.h2 { font-family: var(--serif); font-weight: 400; font-size: var(--fs-h2); letter-spacing: -0.015em; line-height: 1.18; }
+.eyebrow { font-size: var(--fs-eyebrow); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; line-height: 1.4; }
+/* Two-column editorial grid used by case and about pages:
+   labels sit on the page's left edge, reading text in the second column. */
+.cols { display: grid; gap: 10px; }
+.cols > .c2 { max-width: 640px; }
+@media (min-width: 860px) {
+  .cols { grid-template-columns: minmax(150px, 1fr) minmax(0, 3fr); column-gap: var(--col-gap); }
+  .cols > .c2 { grid-column: 2; }
+  .cols > .eyebrow { padding-top: .5em; }
+}
 p { margin: 0 0 1em; }
 .u { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .25s, color .15s; }
 .u:hover { background-size: 100% 1px; }

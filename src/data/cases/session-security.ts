@@ -8,8 +8,8 @@ const c: CaseStudy = {
   anonymized: true,
   en: {
     short: 'Session security',
-    cat: 'Banking, accessibility',
-    title: 'Seamless session security',
+    cat: 'Accessibility',
+    title: 'Session timeouts that don’t break the work',
     subtitle: 'An accessible session-timeout warning that works the same across three legacy banking architectures.',
     card: 'Balancing strict security with uninterrupted work: an accessible 60-second warning with controlled extensions, for millions of users.',
     tags: ['Banking', 'Accessibility', 'Security'],
@@ -100,8 +100,8 @@ const c: CaseStudy = {
   },
   es: {
     short: 'Seguridad de sesión',
-    cat: 'Banca, accesibilidad',
-    title: 'Seguridad de sesión sin interrupciones',
+    cat: 'Accesibilidad',
+    title: 'Cierres de sesión que no interrumpen el trabajo',
     subtitle: 'Un aviso de fin de sesión accesible que funciona igual en tres arquitecturas bancarias legacy.',
     card: 'Seguridad estricta sin cortar el trabajo: un aviso accesible de 60 segundos con extensiones controladas, para millones de usuarios.',
     tags: ['Banca', 'Accesibilidad', 'Seguridad'],
@@ -110,7 +110,7 @@ const c: CaseStudy = {
       ['client', 'Banco Tier 1'],
       ['duration', '6 meses'],
       ['team', 'PM, Product Owner de IT, desarrolladores'],
-      ['platform', 'Web app'],
+      ['platform', 'Aplicación web'],
     ],
     summary: {
       problem:

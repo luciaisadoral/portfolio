@@ -11,12 +11,15 @@ const x = c[lang];
 const s = t(lang);
 const n = nextCase(c.slug);
 const path = `/work/${c.slug}`;
+/* Screen mock-ups shrink like an image on small screens; diagrams stay fluid. */
+const uiW: Record<string, number> = { 'contact-before-after': 560, 'contact-hub': 420, messages: 560, appointment: 600, 'session-modal': 560, 'session-extend': 560, 'recovery-errors': 640, 'literacy-app': 560, 'oncue-phone': 460, 'justice-search': 600, 'analytics-chart': 600, 'atlas-cards': 600 };
 ---
 <Base lang={lang} path={path} title={`${x.title} · Lucía Lemos`} description={x.subtitle} ogType="article" ogImage={c.ogImage}>
   <article>
     <header class="wrap head">
       <a class="back" href={localize('/', lang)}>← {s.back}</a>
-      <h1>{x.title}</h1>
+      <p class="eyebrow">{x.cat}</p>
+      <h1 class="display">{x.title}</h1>
       <p class="sub">{x.subtitle}</p>
       <dl class="meta">
         {x.meta.map(([k, v]) => <div><dt>{s[k]}</dt><dd>{v}</dd></div>)}
@@ -26,34 +29,33 @@ const path = `/work/${c.slug}`;
     <div class="wrap">
       {c.coverMedia
         ? <div class="tile cover real"><Media item={c.coverMedia} eager /></div>
-        : <div class="tile cover"><Visual name={c.cover} lang={lang} /></div>}
+        : <div class="tile cover" data-fit={uiW[c.cover]}><div><Visual name={c.cover} lang={lang} /></div></div>}
       {c.anonymized && <p class="note">{s.reskinned}</p>}
     </div>
 
     {x.summary && (
-      <section class="wrap narrow sum">
+      <section class="wrap blk" aria-label={s.overview}>
         {[[s.problem, x.summary.problem], [s.myRole, x.summary.role], [s.keyDecision, x.summary.decision], [s.result, x.summary.result]].map(([k, v]) => (
-          <div class="row"><h2 class="lab">{k}</h2><p>{v}</p></div>
+          <div class="cols row"><h2 class="eyebrow">{k}</h2><p class="c2">{v}</p></div>
         ))}
-      </section>
-    )}
-
-    {x.metrics && (
-      <section class="wrap narrow">
-        <div class="mets">{x.metrics.map((m) => <div><b>{m.v}</b><span>{m.l}</span></div>)}</div>
+        {x.metrics && (
+          <div class="cols row"><h2 class="eyebrow">{s.inNumbers}</h2><div class="c2 mets">{x.metrics.map((m) => <div><b>{m.v}</b><span>{m.l}</span></div>)}</div></div>
+        )}
       </section>
     )}
 
     {x.sections.map((sec) => (
       <section class="sec">
-        <div class="wrap narrow">
-          {sec.k && <p class="lab">{sec.k}</p>}
-          <h2>{sec.h}</h2>
-          {sec.p?.map((p) => <p>{p}</p>)}
-          {sec.list && <ul class="ls">{sec.list.map((li) => <li>{li}</li>)}</ul>}
-          {sec.stats && <div class="mets">{sec.stats.map((m) => <div><b>{m.v}</b><span>{m.l}</span></div>)}</div>}
-          {sec.steps && <ol class="steps">{sec.steps.map((st) => <li><b>{st.t}</b> <span>{st.d}</span></li>)}</ol>}
-          {sec.cards && <dl class="cards">{sec.cards.map((cd) => <div><dt>{cd.t}</dt><dd>{cd.d}</dd></div>)}</dl>}
+        <div class="wrap cols">
+          {sec.k ? <p class="eyebrow">{sec.k}</p> : <span aria-hidden="true"></span>}
+          <div class="c2 txt">
+            <h2 class="h2">{sec.h}</h2>
+            {sec.p?.map((p) => <p>{p}</p>)}
+            {sec.list && <ul class="ls">{sec.list.map((li) => <li>{li}</li>)}</ul>}
+            {sec.stats && <div class="mets">{sec.stats.map((m) => <div><b>{m.v}</b><span>{m.l}</span></div>)}</div>}
+            {sec.steps && <ol class="steps">{sec.steps.map((st) => <li><b>{st.t}</b> <span>{st.d}</span></li>)}</ol>}
+            {sec.cards && <dl class="cards">{sec.cards.map((cd) => <div><dt>{cd.t}</dt><dd>{cd.d}</dd></div>)}</dl>}
+          </div>
         </div>
         {sec.media ? sec.media.map((m) => (
           <figure class="wrap fig">
@@ -62,7 +64,7 @@ const path = `/work/${c.slug}`;
           </figure>
         )) : sec.visual && sec.visual !== c.cover && (
           <figure class="wrap fig">
-            <div class="tile"><Visual name={sec.visual} lang={lang} /></div>
+            <div class="tile" data-fit={uiW[sec.visual]}><div><Visual name={sec.visual} lang={lang} /></div></div>
             {sec.cap && <figcaption>{sec.cap}</figcaption>}
           </figure>
         )}
@@ -71,51 +73,60 @@ const path = `/work/${c.slug}`;
 
     {x.reflection && (
       <section class="sec">
-        <div class="wrap narrow"><p class="lab">{s.reflection}</p><p class="refl">{x.reflection}</p></div>
+        <div class="wrap cols"><p class="eyebrow">{s.reflection}</p><p class="c2 refl">{x.reflection}</p></div>
       </section>
     )}
 
-    <nav class="wrap narrow next" aria-label={s.nextCase}>
-      <p class="lab">{s.nextCase}</p>
-      <a href={localize(`/work/${n.slug}`, lang)}>{n[lang].short} <span>{n[lang].cat}</span> →</a>
+    <nav class="wrap next" aria-label={s.nextCase}>
+      <p class="eyebrow">{s.nextCase}</p>
+      <a href={localize(`/work/${n.slug}`, lang)}><span class="t">{n[lang].short}</span> <span class="c">{n[lang].cat}</span> <span aria-hidden="true">→</span></a>
     </nav>
   </article>
 </Base>
 
 <style>
-  .head { padding-block: clamp(32px, 6vw, 72px) 32px; }
-  .back { display: inline-block; color: var(--muted); text-decoration: none; font-size: 14px; margin-bottom: 40px; }
+  .head { padding-block: clamp(28px, 5vw, 56px) clamp(32px, 4vw, 48px); }
+  .back { display: inline-block; color: var(--muted); text-decoration: none; font-size: var(--fs-small); margin-bottom: clamp(32px, 5vw, 56px); padding-block: 6px; }
   .back:hover { color: var(--ink); }
-  h1 { max-width: 22ch; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.12; letter-spacing: -0.015em; }
-  .sub { color: var(--muted); font-size: 16px; max-width: 56ch; margin: 12px 0 32px; }
-  .meta { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 0; font-size: 14px; }
-  dt { color: var(--muted); }
+  .head .eyebrow { margin-bottom: 14px; }
+  h1 { max-width: 20ch; font-size: var(--fs-display); }
+  .sub { color: var(--muted); font-size: var(--fs-lead); line-height: 1.5; max-width: 52ch; margin: 18px 0 0; }
+  .meta { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px 24px; margin: clamp(32px, 4vw, 44px) 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: var(--fs-small); }
+  dt { color: var(--muted); margin-bottom: 2px; }
   dd { margin: 0; }
-  .tile { background: var(--mist-1); border-radius: 6px; display: grid; place-items: center; padding: clamp(32px, 6vw, 72px) 16px; }
-  .tile.real { padding: 0; overflow: hidden; }
-  .note { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
-  .narrow { max-width: calc(640px + 2 * max(4vw, 20px)); }
-  .sum { padding-top: clamp(56px, 8vw, 96px); display: grid; gap: 24px; }
-  .row { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; }
-  .row p { margin: 0; }
-  .lab { font-size: 14px; font-weight: 400; color: var(--muted); letter-spacing: 0; margin: 0 0 6px; }
-  .mets { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; margin-top: 48px; }
-  .mets b { display: block; font-size: 30px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
-  .mets span { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
-  .sec { padding-top: clamp(64px, 9vw, 112px); }
-  .sec h2 { margin-bottom: 16px; max-width: 32ch; }
-  .ls { padding-left: 1.1em; margin: 0; display: grid; gap: 4px; }
-  .steps { padding-left: 1.3em; margin: 20px 0 0; display: grid; gap: 10px; }
+  .tile { position: relative; background: var(--mist-1); border-radius: 6px; display: grid; place-items: center; padding: clamp(28px, 6vw, 72px) clamp(16px, 4vw, 48px); overflow: hidden; }
+  .tile[data-fit] { display: block; }
+  .tile[data-fit] > div { margin-inline: auto; width: fit-content; max-width: 100%; }
+  .tile.real { padding: 0; }
+  .note { color: var(--muted); font-size: 13px; margin: 12px 0 0; }
+
+  .blk { display: grid; gap: clamp(20px, 2.5vw, 28px); padding-top: clamp(56px, 8vw, 96px); }
+  .row p { margin: 0; font-size: var(--fs-body); line-height: 1.6; }
+  .mets { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 20px 24px; }
+  .txt .mets { margin-top: 32px; }
+  .mets b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.2vw, 38px); letter-spacing: -0.02em; line-height: 1.05; }
+  .mets span { display: block; color: var(--muted); font-size: var(--fs-small); line-height: 1.45; margin-top: 6px; }
+
+  .sec { padding-top: clamp(64px, 9vw, 120px); }
+  .txt { font-size: var(--fs-body); line-height: 1.65; }
+  .txt .h2 { margin-bottom: 16px; max-width: 28ch; }
+  .txt p:last-child { margin-bottom: 0; }
+  .ls { padding-left: 1.1em; margin: 0; display: grid; gap: 6px; }
+  .ls li::marker { color: var(--muted); }
+  .steps { padding-left: 1.3em; margin: 20px 0 0; display: grid; gap: 12px; }
+  .steps b { font-weight: 500; }
   .steps span, .cards dd { color: var(--muted); }
-  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; margin: 28px 0 0; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; margin: 28px 0 0; }
+  .cards div { padding-top: 14px; border-top: 1px solid var(--line); }
   .cards dt { color: var(--ink); font-weight: 500; }
-  .cards dd { margin: 2px 0 0; }
-  .fig { margin-top: 40px; }
-  figcaption { color: var(--muted); font-size: 13px; margin-top: 10px; }
-  .refl { font-family: var(--serif); font-size: 24px; letter-spacing: -0.01em; line-height: 1.35; }
-  .next { padding-block: clamp(72px, 10vw, 128px) 0; }
-  .next a { font-family: var(--serif); font-size: 26px; font-weight: 400; letter-spacing: -0.02em; text-decoration: none; }
-  .next a span { color: var(--muted); font-weight: 400; }
-  .next a:hover span { color: var(--ink); }
-  @media (max-width: 640px) { .row { grid-template-columns: 1fr; gap: 2px; } .cards { grid-template-columns: 1fr; } }
+  .cards dd { margin: 4px 0 0; font-size: 15px; line-height: 1.55; }
+  .fig { margin: clamp(32px, 4vw, 48px) auto 0; }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 12px; }
+  .refl { font-family: var(--serif); font-size: clamp(21px, 2.2vw, 26px); letter-spacing: -0.01em; line-height: 1.38; margin: 0; }
+  .next { padding-block: clamp(80px, 11vw, 140px) 0; display: grid; gap: 12px; }
+  .next p { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .next a { font-family: var(--serif); font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.02em; line-height: 1.2; text-decoration: none; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
+  .next .c { color: var(--muted); font-family: var(--sans); font-size: var(--fs-small); letter-spacing: 0; }
+  .next a:hover .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  @media (max-width: 640px) { .cards { grid-template-columns: 1fr; gap: 16px; } .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>

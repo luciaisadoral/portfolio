@@ -8,8 +8,8 @@ const c: CaseStudy = {
   anonymized: true,
   en: {
     short: 'Password recovery',
-    cat: 'Banking',
-    title: 'Password recovery optimization',
+    cat: 'Conversion',
+    title: 'Password recovery in 3 steps instead of 9',
     subtitle: 'From a 9-step legacy flow to 3 steps, raising online recovery success by more than 25%.',
     card: 'A data-driven redesign of a high-friction flow that pushed customers to the call centre and the branch.',
     tags: ['Banking', 'Security', 'Conversion'],
@@ -86,8 +86,8 @@ const c: CaseStudy = {
   },
   es: {
     short: 'Recuperación de contraseña',
-    cat: 'Banca',
-    title: 'Optimización de la recuperación de contraseña',
+    cat: 'Conversión',
+    title: 'Recuperar la contraseña en 3 pasos en lugar de 9',
     subtitle: 'De un flujo legacy de 9 pasos a 3, con un aumento de más del 25% en la recuperación online.',
     card: 'Un rediseño basado en datos de un flujo con mucha fricción que empujaba al cliente al call center y a la oficina.',
     tags: ['Banca', 'Seguridad', 'Conversión'],
@@ -96,7 +96,7 @@ const c: CaseStudy = {
       ['client', 'Banco Tier 1'],
       ['duration', '3 meses'],
       ['team', 'PM, desarrolladores, atención al cliente'],
-      ['platform', 'Web app y móvil'],
+      ['platform', 'Web y app móvil'],
     ],
     summary: {
       problem:

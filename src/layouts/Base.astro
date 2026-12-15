@@ -84,7 +84,7 @@ const section = path.startsWith('/about') ? 'about' : 'work';
       nav a { text-decoration: none; color: var(--muted); padding-block: 12px; white-space: nowrap; transition: color .15s; }
       nav a:hover, nav a[aria-current] { color: var(--ink); }
       .lang { color: var(--ink) !important; }
-      @media (max-width: 520px) { nav a:first-child { display: none; } }
+      @media (max-width: 400px) { .brand { font-size: 18px; } nav { gap: 14px; } nav a { font-size: 14px; } }
     </style>
 
     <main id="main"><slot /></main>
@@ -105,5 +105,38 @@ const section = path.startsWith('/about') ? 'about' : 'work';
       .row a:hover { color: var(--ink); }
       .note { flex-basis: 100%; }
     </style>
+    <script is:inline>
+      /* Scales the coded mock-ups like an image so they keep their composition on any screen.
+         data-fit = design width in px. data-mode="contain" fits inside a fixed-ratio tile (cards);
+         otherwise the mock-up only shrinks when the column is narrower than its design width. */
+      (() => {
+        const els = document.querySelectorAll('[data-fit]');
+        if (!els.length) return;
+        const px = (v) => parseFloat(v) || 0;
+        const fit = (el) => {
+          const inner = el.firstElementChild; if (!inner) return;
+          const W = +el.dataset.fit, cs = getComputedStyle(el);
+          const pw = el.clientWidth - px(cs.paddingLeft) - px(cs.paddingRight);
+          inner.style.width = W + 'px'; inner.style.maxWidth = 'none';
+          const H = inner.offsetHeight;
+          if (el.dataset.mode === 'contain') {
+            const k = 1 - 2 * +(el.dataset.inset || 0);
+            const sc = Math.min((el.clientWidth * k) / W, (el.clientHeight * k) / H, +(el.dataset.max || 1));
+            inner.style.transform = `translate(-50%, -50%) scale(${sc})`;
+          } else if (pw < W) {
+            const sc = pw / W;
+            inner.style.position = 'absolute'; inner.style.left = '50%'; inner.style.top = cs.paddingTop;
+            inner.style.transformOrigin = '50% 0'; inner.style.transform = `translateX(-50%) scale(${sc})`;
+            el.style.height = (H * sc + px(cs.paddingTop) + px(cs.paddingBottom)) + 'px';
+          } else {
+            inner.style.cssText = ''; el.style.height = '';
+          }
+          el.classList.add('fitted');
+        };
+        const ro = new ResizeObserver((entries) => { for (const e of entries) fit(e.target.closest('[data-fit]')); });
+        els.forEach((el) => { fit(el); ro.observe(el); });
+        document.fonts && document.fonts.ready.then(() => els.forEach(fit));
+      })();
+    </script>
   </body>
 </html>

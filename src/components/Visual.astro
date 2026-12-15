@@ -30,16 +30,16 @@ const area = `${line} L${px(chartPts.length - 1)},${H - 24} L${px(0)},${H - 24} 
       <div class="scr">
         <div class="mgr">
           <div class="av">MS</div>
-          <b>Marta Soler</b><small>Relationship manager</small><u>Branch details</u>
+          <b>Marta Soler</b><small>{L('Relationship manager', 'Gestora personal')}</small><u>{L('Branch details', 'Datos de la oficina')}</u>
         </div>
         <div class="qa">
-          <span><i>✉</i>New message</span><span><i>▦</i>Book</span><span><i>☏</i>Call</span>
+          <span><i>✉</i>{L('New message', 'Nuevo mensaje')}</span><span><i>▦</i>{L('Book', 'Cita')}</span><span><i>☏</i>{L('Call', 'Llamar')}</span>
         </div>
-        <div class="appt"><i>▦</i><div><b>Mon 29 Dec · 10:30</b><small>Meeting with Marta Soler · Branch 24</small></div></div>
-        <p class="lbl">Conversations</p>
-        <div class="conv"><i class="y">★</i><div><b>Loans</b><small>Has your query been resolved? This conversation will close soon.</small></div></div>
-        <div class="conv"><i>✉</i><div><b>Cards</b><small><strong>5 new messages</strong> · Now</small></div></div>
-        <div class="help">Can’t find what you need? <u>Help centre</u></div>
+        <div class="appt"><i>▦</i><div><b>{L('Mon 29 Dec · 10:30', 'Lun 29 dic · 10:30')}</b><small>{L('Meeting with Marta Soler · Branch 24', 'Reunión con Marta Soler · Oficina 24')}</small></div></div>
+        <p class="lbl">{L('Conversations', 'Conversaciones')}</p>
+        <div class="conv"><i class="y">★</i><div><b>{L('Loans', 'Préstamos')}</b><small>{L('Has your query been resolved? This conversation will close soon.', '¿Se ha resuelto tu consulta? Esta conversación se cerrará pronto.')}</small></div></div>
+        <div class="conv"><i>✉</i><div><b>{L('Cards', 'Tarjetas')}</b><small><strong>{L('5 new messages', '5 mensajes nuevos')}</strong> · {L('Now', 'Ahora')}</small></div></div>
+        <div class="help">{L('Can’t find what you need? ', '¿No encuentras lo que buscas? ')}<u>{L('Help centre', 'Centro de ayuda')}</u></div>
       </div>
     </div>
   </div>
@@ -50,12 +50,12 @@ const area = `${line} L${px(chartPts.length - 1)},${H - 24} L${px(0)},${H - 24} 
     <div>
       <div class="phone old" aria-hidden="true">
         <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
-        <div class="oldbar">‹ Manager</div>
+        <div class="oldbar">{L('‹ Manager', '‹ Gestor')}</div>
         <div class="scr">
-          <div class="oldcard"><small>Personal manager</small><b>Marta Soler</b><span>☏ 555 010 2030</span><span>✆ Chat app</span><span>⌂ Branch 24</span><span class="c">Contact details ˄</span></div>
-          <div class="oldcard row">⊕ New conversation</div>
-          <div class="oldcard row">Insurance · “Just two documents”</div>
-          <div class="oldbtn">Book appointment</div>
+          <div class="oldcard"><small>{L('Personal manager', 'Gestor personal')}</small><b>Marta Soler</b><span>☏ 555 010 2030</span><span>{L('✆ Chat app', '✆ App de chat')}</span><span>{L('⌂ Branch 24', '⌂ Oficina 24')}</span><span class="c">{L('Contact details ˄', 'Datos de contacto ˄')}</span></div>
+          <div class="oldcard row">{L('⊕ New conversation', '⊕ Nueva conversación')}</div>
+          <div class="oldcard row">{L('Insurance · “Just two documents”', 'Seguros · «Solo dos documentos»')}</div>
+          <div class="oldbtn">{L('Book appointment', 'Pedir cita')}</div>
         </div>
       </div>
       <p class="tag"><b>{L('Before', 'Antes')}</b> {L('Scattered options, no hierarchy.', 'Opciones dispersas, sin jerarquía.')}</p>
@@ -64,10 +64,10 @@ const area = `${line} L${px(chartPts.length - 1)},${H - 24} L${px(0)},${H - 24} 
       <div class="phone" aria-hidden="true">
         <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
         <div class="scr">
-          <div class="mgr"><div class="av">MS</div><b>Marta Soler</b><small>Relationship manager</small></div>
-          <div class="qa"><span><i>✉</i>Message</span><span><i>▦</i>Book</span><span><i>☏</i>Call</span></div>
-          <div class="appt"><i>▦</i><div><b>Mon 29 Dec · 10:30</b><small>Branch 24</small></div></div>
-          <div class="conv"><i>✉</i><div><b>Cards</b><small><strong>5 new messages</strong></small></div></div>
+          <div class="mgr"><div class="av">MS</div><b>Marta Soler</b><small>{L('Relationship manager', 'Gestora personal')}</small></div>
+          <div class="qa"><span><i>✉</i>{L('Message', 'Mensaje')}</span><span><i>▦</i>{L('Book', 'Cita')}</span><span><i>☏</i>{L('Call', 'Llamar')}</span></div>
+          <div class="appt"><i>▦</i><div><b>{L('Mon 29 Dec · 10:30', 'Lun 29 dic · 10:30')}</b><small>{L('Branch 24', 'Oficina 24')}</small></div></div>
+          <div class="conv"><i>✉</i><div><b>{L('Cards', 'Tarjetas')}</b><small><strong>{L('5 new messages', '5 mensajes nuevos')}</strong></small></div></div>
         </div>
       </div>
       <p class="tag"><b>{L('After', 'Después')}</b> {L('One entry point, next action first.', 'Un punto de entrada, la siguiente acción primero.')}</p>
@@ -79,22 +79,22 @@ const area = `${line} L${px(chartPts.length - 1)},${H - 24} L${px(0)},${H - 24} 
   <div class="stage two">
     <div class="phone" aria-hidden="true">
       <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
-      <div class="chathead">‹ <div><b>Fee enquiry</b><small>Marta Soler · Relationship manager</small></div></div>
+      <div class="chathead">‹ <div><b>{L('Fee enquiry', 'Consulta de comisiones')}</b><small>{L('Marta Soler · Relationship manager', 'Marta Soler · Gestora personal')}</small></div></div>
       <div class="scr chat">
-        <div class="bub in">Hi Ana, I’ve reviewed your account. The fee was applied because…<small>10:10</small></div>
-        <div class="bub out">Thanks! Here is the statement you asked for.<span class="doc">▤ Statement_Nov.pdf</span><small>10:11 ✓</small></div>
+        <div class="bub in">{L('Hi Ana, I’ve reviewed your account. The fee was applied because…', 'Hola Ana, he revisado tu cuenta. La comisión se aplicó porque…')}<small>10:10</small></div>
+        <div class="bub out">{L('Thanks! Here is the statement you asked for.', '¡Gracias! Aquí tienes el extracto que pediste.')}<span class="doc">▤ Statement_Nov.pdf</span><small>10:11 ✓</small></div>
         <div class="bub out voice"><span>▶</span><span class="wave">▂▅▃▇▂▆▃▅▂▄▆▃</span><span>0:19</span></div>
-        <div class="bub in">Perfect, it’s sorted. <u>Go to your fees</u><small>10:24</small></div>
+        <div class="bub in">{L('Perfect, it’s sorted. ', 'Perfecto, ya está resuelto. ')}<u>{L('Go to your fees', 'Ver tus comisiones')}</u><small>10:24</small></div>
       </div>
-      <div class="compose"><span>⌁</span><em>Write a message</em><span class="mic">●</span></div>
+      <div class="compose"><span>⌁</span><em>{L('Write a message', 'Escribe un mensaje')}</em><span class="mic">●</span></div>
     </div>
     <div class="phone" aria-hidden="true">
       <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
       <div class="scr sheet">
-        <b class="st">Select a topic <span>✕</span></b>
-        <span class="radio">Accounts</span><span class="radio on">Cards</span><span class="radio">Loans</span><span class="radio">Mortgages</span><span class="radio">Insurance</span><span class="radio">Other</span>
-        <div class="faq"><b>Is it about cards?</b><small>Block a card, check operations or request a refund in the FAQs.</small><u>See FAQs →</u></div>
-        <div class="cta">Continue</div>
+        <b class="st">{L('Select a topic ', 'Elige un tema ')}<span>✕</span></b>
+        <span class="radio">{L('Accounts', 'Cuentas')}</span><span class="radio on">{L('Cards', 'Tarjetas')}</span><span class="radio">{L('Loans', 'Préstamos')}</span><span class="radio">{L('Mortgages', 'Hipotecas')}</span><span class="radio">{L('Insurance', 'Seguros')}</span><span class="radio">{L('Other', 'Otro')}</span>
+        <div class="faq"><b>{L('Is it about cards?', '¿Es sobre tarjetas?')}</b><small>{L('Block a card, check operations or request a refund in the FAQs.', 'Bloquea una tarjeta, consulta operaciones o pide un reembolso en las FAQs.')}</small><u>{L('See FAQs →', 'Ver FAQs →')}</u></div>
+        <div class="cta">{L('Continue', 'Continuar')}</div>
       </div>
     </div>
   </div>
@@ -105,16 +105,16 @@ const area = `${line} L${px(chartPts.length - 1)},${H - 24} L${px(0)},${H - 24} 
     <div class="phone" aria-hidden="true">
       <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
       <div class="scr">
-        <b class="h">Book an appointment</b>
-        <small class="lbl">New branch appointment with</small>
-        <span class="radio">Marta Soler (my manager)</span><span class="radio on">Any available manager</span>
-        <div class="weekbar"><span>‹</span><b>28 – 30 Apr</b><span>›</span></div>
+        <b class="h">{L('Book an appointment', 'Pedir cita')}</b>
+        <small class="lbl">{L('New branch appointment with', 'Nueva cita en oficina con')}</small>
+        <span class="radio">{L('Marta Soler (my manager)', 'Marta Soler (mi gestora)')}</span><span class="radio on">{L('Any available manager', 'Cualquier gestor disponible')}</span>
+        <div class="weekbar"><span>‹</span><b>{L('28 – 30 Apr', '28 – 30 abr')}</b><span>›</span></div>
         <div class="slots">
           {slots.map(([d, hs]) => (
-            <div><small>{d}</small>{hs.map((h, i) => <span class:list={{ sel: d === 'Tue 29' && i === 1 }}>{h}</span>)}</div>
+            <div><small>{es ? d.replace('Mon', 'Lun').replace('Tue', 'Mar').replace('Wed', 'Mié') : d}</small>{hs.map((h, i) => <span class:list={{ sel: d === 'Tue 29' && i === 1 }}>{h}</span>)}</div>
           ))}
         </div>
-        <div class="cta">Continue</div>
+        <div class="cta">{L('Continue', 'Continuar')}</div>
       </div>
     </div>
     <div class="clicks">
@@ -129,15 +129,15 @@ const area = `${line} L${px(chartPts.length - 1)},${H - 24} L${px(0)},${H - 24} 
 {name === 'branch' && (
   <div class="stage three" aria-hidden="true">
     <div class="tile">
-      <div class="kiosk"><div class="ks"><small>Welcome · Select an option</small><div><span>Appointment</span><span>Walk-in</span></div><em>EN · ES · CA</em></div><div class="kp"></div></div>
+      <div class="kiosk"><div class="ks"><small>{L('Welcome · Select an option', 'Bienvenida · Elige una opción')}</small><div><span>{L('Appointment', 'Cita')}</span><span>{L('Walk-in', 'Sin cita')}</span></div><em>EN · ES · CA</em></div><div class="kp"></div></div>
       <p><b>{L('Kiosk', 'Quiosco')}</b> {L('Keyword highlights, accessible input, three languages.', 'Palabras clave destacadas, entrada accesible, tres idiomas.')}</p>
     </div>
     <div class="tile">
-      <div class="tickets"><div class="tk"><small>Your appointment</small><b>APPT</b><small>Please let our welcome staff know you’ve arrived.</small></div><div class="tk"><small>Your number</small><b>C09</b><small>Branch 24 · 22/10</small></div></div>
+      <div class="tickets"><div class="tk"><small>{L('Your appointment', 'Tu cita')}</small><b>APPT</b><small>{L('Please let our welcome staff know you’ve arrived.', 'Avisa al personal de acogida de que has llegado.')}</small></div><div class="tk"><small>{L('Your number', 'Tu número')}</small><b>C09</b><small>{L('Branch 24 · 22/10', 'Oficina 24 · 22/10')}</small></div></div>
       <p><b>{L('Tickets', 'Tickets')}</b> {L('Two types: with and without appointment.', 'Dos tipos: con y sin cita.')}</p>
     </div>
     <div class="tile">
-      <div class="tv"><div class="now"><small>Now serving</small><b>A02</b></div><div class="wait"><small>Waiting</small><span>W09 B42 C23 D64 E45 F36 G07 H18 K61 L42</span></div></div>
+      <div class="tv"><div class="now"><small>{L('Now serving', 'Atendiendo')}</small><b>A02</b></div><div class="wait"><small>{L('Waiting', 'En espera')}</small><span>W09 B42 C23 D64 E45 F36 G07 H18 K61 L42</span></div></div>
       <p><b>{L('Queue screen', 'Pantalla de turnos')}</b> {L('Waiting numbers, in three languages.', 'Números en espera, en tres idiomas.')}</p>
     </div>
   </div>
@@ -163,9 +163,9 @@ const area = `${line} L${px(chartPts.length - 1)},${H - 24} L${px(0)},${H - 24} 
         <div class="ghost"><span></span><span></span><span></span><span></span></div>
         <div class="modal">
           <div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" /><circle class="p" cx="32" cy="32" r="28" /></svg><b>58s</b></div>
-          <b class="mt">Are you still there?</b>
-          <p>For your security, we will log you out automatically in 58 seconds.</p>
-          <div class="acts"><span class="ghostbtn">Log out</span><span class="cta">Stay online</span></div>
+          <b class="mt">{L('Are you still there?', '¿Sigues ahí?')}</b>
+          <p>{L('For your security, we will log you out automatically in 58 seconds.', 'Por tu seguridad, cerraremos la sesión automáticamente en 58 segundos.')}</p>
+          <div class="acts"><span class="ghostbtn">{L('Log out', 'Cerrar sesión')}</span><span class="cta">{L('Stay online', 'Seguir conectado')}</span></div>
         </div>
       </div>
     </div>
@@ -175,12 +175,12 @@ const area = `${line} L${px(chartPts.length - 1)},${H - 24} L${px(0)},${H - 24} 
 {name === 'session-extend' && (
   <div class="stage">
     <div class="modal solo" aria-hidden="true">
-      <small class="eyebrow">⛨ Session secure</small>
-      <b class="mt">Need more time?</b>
-      <p>Your session will expire soon to protect your data. You can extend it up to 10 times.</p>
-      <div class="ext"><span>Extensions used</span><b>3/10</b></div>
+      <small class="eyebrow">{L('⛨ Session secure', '⛨ Sesión segura')}</small>
+      <b class="mt">{L('Need more time?', '¿Necesitas más tiempo?')}</b>
+      <p>{L('Your session will expire soon to protect your data. You can extend it up to 10 times.', 'Tu sesión caducará pronto para proteger tus datos. Puedes ampliarla hasta 10 veces.')}</p>
+      <div class="ext"><span>{L('Extensions used', 'Ampliaciones usadas')}</span><b>3/10</b></div>
       <div class="meter">{Array.from({ length: 10 }, (_, i) => <i class:list={{ on: i < 3 }}></i>)}</div>
-      <div class="acts"><span class="cta">Extend session</span></div>
+      <div class="acts"><span class="cta">{L('Extend session', 'Ampliar sesión')}</span></div>
     </div>
   </div>
 )}
@@ -189,15 +189,15 @@ const area = `${line} L${px(chartPts.length - 1)},${H - 24} L${px(0)},${H - 24} 
   <div class="stage two errs" aria-hidden="true">
     <div class="form">
       <small class="tagline">{L('Generic', 'Genérico')}</small>
-      <label>New password</label><div class="inp bad">••••••••</div>
-      <p class="err g">Validation error: Code 504. Try again.</p>
-      <div class="cta grey">Save password</div>
+      <label>{L('New password', 'Nueva contraseña')}</label><div class="inp bad">••••••••</div>
+      <p class="err g">{L('Validation error: Code 504. Try again.', 'Error de validación: código 504. Inténtalo de nuevo.')}</p>
+      <div class="cta grey">{L('Save password', 'Guardar contraseña')}</div>
     </div>
     <div class="form">
       <small class="tagline ok">{L('Contextual', 'Contextual')}</small>
-      <label>New password</label><div class="inp bad">••••••••</div>
-      <p class="err">Your new password can’t match any of your last 3 passwords. Try a different one.</p>
-      <div class="cta">Save password</div>
+      <label>{L('New password', 'Nueva contraseña')}</label><div class="inp bad">••••••••</div>
+      <p class="err">{L('Your new password can’t match any of your last 3 passwords. Try a different one.', 'La nueva contraseña no puede coincidir con las 3 últimas. Prueba con otra.')}</p>
+      <div class="cta">{L('Save password', 'Guardar contraseña')}</div>
     </div>
   </div>
 )}
@@ -226,24 +226,24 @@ const area = `${line} L${px(chartPts.length - 1)},${H - 24} L${px(0)},${H - 24} 
     <div class="phone" aria-hidden="true">
       <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
       <div class="scr">
-        <small class="lbl">Total balance</small>
+        <small class="lbl">{L('Total balance', 'Saldo total')}</small>
         <b class="big">€42,500.00</b>
-        <span class="pos">+2.5% this month</span>
-        <p class="lbl">Assets</p>
-        <div class="asset"><span>Equities</span><b>€24,200</b></div>
-        <div class="asset"><span>Fixed income</span><b>€12,100</b></div>
-        <div class="asset"><span>Cash</span><b>€6,200</b></div>
+        <span class="pos">{L('+2.5% this month', '+2,5% este mes')}</span>
+        <p class="lbl">{L('Assets', 'Activos')}</p>
+        <div class="asset"><span>{L('Equities', 'Renta variable')}</span><b>€24,200</b></div>
+        <div class="asset"><span>{L('Fixed income', 'Renta fija')}</span><b>€12,100</b></div>
+        <div class="asset"><span>{L('Cash', 'Efectivo')}</span><b>€6,200</b></div>
       </div>
     </div>
     <div class="phone" aria-hidden="true">
       <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
       <div class="scr">
-        <b class="h">Learn</b>
-        <div class="streak"><b>6-day streak</b><small>Keep going: 2 min left today</small></div>
-        <p class="lbl">Latest briefs</p>
-        <div class="art"><b>How bond yields work</b><small>3 min read</small></div>
-        <div class="art"><b>Building an emergency fund</b><small>4 min read</small></div>
-        <div class="art"><b>What ESG means for your savings</b><small>5 min read</small></div>
+        <b class="h">{L('Learn', 'Aprende')}</b>
+        <div class="streak"><b>{L('6-day streak', 'Racha de 6 días')}</b><small>{L('Keep going: 2 min left today', 'Sigue así: te quedan 2 min hoy')}</small></div>
+        <p class="lbl">{L('Latest briefs', 'Últimas lecturas')}</p>
+        <div class="art"><b>{L('How bond yields work', 'Cómo funciona la rentabilidad de los bonos')}</b><small>{L('3 min read', '3 min de lectura')}</small></div>
+        <div class="art"><b>{L('Building an emergency fund', 'Crear un fondo de emergencia')}</b><small>{L('4 min read', '4 min de lectura')}</small></div>
+        <div class="art"><b>{L('What ESG means for your savings', 'Qué significa ESG para tus ahorros')}</b><small>{L('5 min read', '5 min de lectura')}</small></div>
       </div>
     </div>
   </div>
@@ -271,20 +271,20 @@ const area = `${line} L${px(chartPts.length - 1)},${H - 24} L${px(0)},${H - 24} 
       ['RK', 'Rookie Kai', '@rookiekai', 'Tactical shooter', '25–30 · ES', '860K', '88%'],
       ['LM', 'Luma', '@lumalive', 'Just chatting', '25–30 · PT', '1.4M', '91%'],
     ].map(([i, n, h, g, d, f, m]) => (
-      <div class="cr"><div class="crh"><span class="av">{i}</span><div><b>{n}</b><small>{h}</small></div><em>{m} match</em></div><small>{g}</small><small>{d}</small><b class="f">{f} <small>followers</small></b><span class="add">Add to campaign</span></div>
+      <div class="cr"><div class="crh"><span class="av">{i}</span><div><b>{n}</b><small>{h}</small></div><em>{m} match</em></div><small>{g}</small><small>{es ? d.replace('Mon', 'Lun').replace('Tue', 'Mar').replace('Wed', 'Mié') : d}</small><b class="f">{f} <small>followers</small></b><span class="add">Add to campaign</span></div>
     ))}
   </div>
 )}
 
 {name === 'justice-search' && (
   <div class="portal" aria-hidden="true">
-    <div class="ptop"><b>⚖ Public Ministry</b><span>Services · Guides · Contact</span></div>
+    <div class="ptop"><b>{L('⚖ Public Ministry', '⚖ Ministerio Público')}</b><span>{L('Services · Guides · Contact', 'Servicios · Guías · Contacto')}</span></div>
     <div class="phero">
-      <b>What are you looking for today?</b>
-      <div class="search">⌕ <em>Tell us what happened, in your own words</em></div>
-      <div class="qs"><span>I want to report a crime</span><span>How do I follow my case?</span><span>I need free legal advice</span><span>Where is my nearest office?</span></div>
+      <b>{L('What are you looking for today?', '¿Qué estás buscando hoy?')}</b>
+      <div class="search">⌕ <em>{L('Tell us what happened, in your own words', 'Cuéntanos qué pasó, con tus palabras')}</em></div>
+      <div class="qs"><span>{L('I want to report a crime', 'Quiero denunciar un delito')}</span><span>{L('How do I follow my case?', '¿Cómo sigo mi caso?')}</span><span>{L('I need free legal advice', 'Necesito asesoramiento legal gratuito')}</span><span>{L('Where is my nearest office?', '¿Dónde está mi oficina más cercana?')}</span></div>
     </div>
-    <div class="pfoot"><span>Aa High contrast</span><span>◐ Dark mode</span><span>⌨ Keyboard friendly</span></div>
+    <div class="pfoot"><span>{L('Aa High contrast', 'Aa Alto contraste')}</span><span>{L('◐ Dark mode', '◐ Modo oscuro')}</span><span>{L('⌨ Keyboard friendly', '⌨ Navegable con teclado')}</span></div>
   </div>
 )}
 
@@ -517,7 +517,7 @@ const area = `${line} L${px(chartPts.length - 1)},${H - 24} L${px(0)},${H - 24} 
 
   @media (max-width: 560px) {
     .road { grid-template-columns: 1fr; gap: 18px; }
-    .phone { width: min(262px, 82vw); }
+
     .clicks .row, .steps-vis .row { grid-template-columns: 1fr; gap: 6px; }
   }
 </style>
