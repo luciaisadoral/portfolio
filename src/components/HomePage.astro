@@ -21,11 +21,13 @@ const s = t(lang);
 }}>
   <section class="intro wrap">
     <img src="/photo-portrait.jpg" alt="Lucía Lemos" width="56" height="56" />
-    <h1 class="say">{s.introSentence}</h1>
-    <p class="links">
-      <a class="u" href={localize('/about', lang)}>{s.navAbout}</a>
-      {linkedin && <a class="u" href={linkedin} rel="me">LinkedIn</a>}
-      <a class="u" href={`mailto:${email}`}>{email}</a>
+    <h1 class="say">
+      <span class="role">{s.introRole} <span class="place">· Barcelona</span></span>
+      <span class="stmt">{s.introStatement}</span>
+    </h1>
+    <p class="ctas">
+      <a class="btn primary" href={localize('/about', lang)}>{s.ctaAbout}<span aria-hidden="true">→</span></a>
+      {linkedin && <a class="btn" href={linkedin} rel="me">LinkedIn<span aria-hidden="true">↗</span></a>}
     </p>
   </section>
 
@@ -40,10 +42,17 @@ const s = t(lang);
 <style>
   .intro { display: grid; justify-items: center; text-align: center; padding-block: clamp(56px, 9vw, 112px) clamp(48px, 7vw, 88px); }
   .intro img { width: 56px; height: 56px; object-fit: cover; object-position: 55% 35%; border-radius: 6px; margin-bottom: 22px; }
-  .say { font-weight: 400; font-family: var(--serif); font-size: clamp(19px, 1.8vw, 22px); line-height: 1.38; letter-spacing: -0.005em; max-width: 48ch; margin: 0; text-wrap: balance; }
-  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin: 20px 0 0; font-size: var(--fs-small); }
-  .links a { color: var(--muted); }
-  .links a:hover { color: var(--ink); }
+  .say { margin: 0; display: grid; justify-items: center; gap: 14px; font-weight: 400; }
+  .role { font-family: var(--sans); font-size: var(--fs-small); font-weight: 500; letter-spacing: .01em; color: var(--ink); }
+  .place { color: var(--muted); font-weight: 400; }
+  .stmt { font-family: var(--serif); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.25; letter-spacing: -0.015em; max-width: 34ch; text-wrap: balance; }
+  .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 28px 0 0; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 500; text-decoration: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong, #d6d6d4); transition: background-color .2s, box-shadow .2s, transform .2s; }
+  .btn span { transition: transform .2s; }
+  .btn:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+  .btn:hover span { transform: translateX(2px); }
+  .btn.primary { background: var(--ink); color: #fff; box-shadow: none; }
+  .btn.primary:hover { background: #2a2a2a; }
   .work { display: grid; gap: 20px; padding-bottom: 24px; }
   .work .eyebrow { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 20px; }
