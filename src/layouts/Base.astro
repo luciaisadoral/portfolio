@@ -71,7 +71,7 @@ const section = path.startsWith('/about') ? 'about' : 'work';
         <nav class="desk" aria-label={lang === 'en' ? 'Main' : 'Principal'}>
           <a href={home} aria-current={section === 'work' ? 'page' : undefined}>{s.navWork}</a>
           <a href={localize('/about', lang)} aria-current={section === 'about' ? 'page' : undefined}>{s.navAbout}</a>
-          <a href={`mailto:${email}`}>{s.navContact}</a>
+          <a href="#contact">{s.navContact}</a>
           <a class="lang" href={localize(path, other)} hreflang={other} lang={other} aria-label={`${s.switchShort}, ${s.switchLabel}`}>{s.switchShort}</a>
         </nav>
         <div class="mob">
@@ -85,7 +85,7 @@ const section = path.startsWith('/about') ? 'about' : 'work';
         <div class="wrap">
           <a href={home} aria-current={section === 'work' ? 'page' : undefined}>{s.navWork}</a>
           <a href={localize('/about', lang)} aria-current={section === 'about' ? 'page' : undefined}>{s.navAbout}</a>
-          <a href={`mailto:${email}`}>{s.navContact}</a>
+          <a href="#contact">{s.navContact}</a>
           {linkedin && <a href={linkedin} rel="me">LinkedIn <span aria-hidden="true">↗</span></a>}
         </div>
       </nav>
@@ -134,21 +134,53 @@ const section = path.startsWith('/about') ? 'about' : 'work';
     <main id="main"><slot /></main>
 
     <footer id="contact" class="foot">
-      <div class="wrap row">
-        <span>Lucía Lemos</span>
-        <a class="u" href={`mailto:${email}`}>{email}</a>
-        {linkedin && <a class="u" href={linkedin} rel="me">LinkedIn</a>}
-        <span>Barcelona</span>
-        <span class="note">{s.footerNote}</span>
+      <div class="wrap">
+        <div class="talk">
+          <p class="eyebrow">{s.navContact}</p>
+          <h2 class="h2">{s.contactTitle}</h2>
+          <p class="ctx">{s.contactText}</p>
+          <p class="links">
+            <button type="button" class="u fcopy" data-copy={email} data-done={lang === 'es' ? 'Copiado' : 'Copied'} aria-label={lang === 'es' ? `Copiar ${email}` : `Copy ${email}`}>
+              <span>{email}</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span class="ok" role="status" aria-live="polite"></span>
+            </button>
+            {linkedin && <a class="u lnk" href={linkedin} rel="me">LinkedIn <span aria-hidden="true">↗</span></a>}
+          </p>
+        </div>
+        <div class="row">
+          <span>© Lucía Lemos</span>
+          <span>Barcelona</span>
+          <span class="note">{s.footerNote}</span>
+        </div>
       </div>
     </footer>
     <style>
-      .foot { padding-block: 72px 40px; }
-      .row { display: flex; flex-wrap: wrap; gap: 6px 24px; color: var(--muted); font-size: 13.5px; }
-      .row a { text-decoration: none; }
-      .row a:hover { color: var(--ink); }
-      .note { flex-basis: 100%; }
+      .foot { padding-block: clamp(88px, 10vw, 136px) 40px; scroll-margin-top: 72px; }
+      .talk { padding-top: clamp(40px, 5vw, 56px); border-top: 1px solid var(--line); }
+      .talk .eyebrow { margin: 0 0 12px; }
+      .talk .h2 { margin: 0; }
+      .ctx { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
+      .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin: 24px 0 0; font-size: 16px; }
+      .fcopy { position: relative; display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 0; font: inherit; font-weight: 500; color: var(--ink); cursor: pointer; background-color: transparent; }
+      .fcopy svg { opacity: .55; transition: opacity .15s; }
+      .fcopy:hover svg { opacity: 1; }
+      .fcopy .ok { position: absolute; left: 0; top: calc(100% + 4px); color: var(--muted); font-weight: 400; font-size: 12px; white-space: nowrap; }
+      .lnk { color: var(--muted); }
+      .lnk:hover { color: var(--ink); }
+      .row { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: clamp(56px, 7vw, 88px); color: var(--muted); font-size: 13px; }
+      .note { margin-left: auto; }
+      @media (max-width: 700px) { .note { margin-left: 0; flex-basis: 100%; } }
     </style>
+    <script is:inline>
+      document.querySelectorAll('.fcopy').forEach((b) => {
+        b.addEventListener('click', async () => {
+          const ok = b.querySelector('.ok');
+          try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) { location.href = 'mailto:' + b.dataset.copy; return; }
+          ok.textContent = b.dataset.done; setTimeout(() => { ok.textContent = ''; }, 2000);
+        });
+      });
+    </script>
     <script is:inline>
       /* Scales the coded mock-ups like an image so they keep their composition on any screen.
          data-fit = design width in px. data-mode="contain" fits inside a fixed-ratio tile (cards);

@@ -40,6 +40,7 @@
 :root[data-theme='light'], :root[data-theme='dark'] { color-scheme: light; }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
 html { scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
