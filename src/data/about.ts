@@ -1,4 +1,4 @@
-export const email = 'luciaisadora.lemos@gmail.com';
+export const email = 'hola@lucialemosbadenas.com';
 /** Add the full LinkedIn profile URL here to show the link (e.g. https://www.linkedin.com/in/your-name/). */
 export const linkedin = 'https://www.linkedin.com/in/luciaisadoralemosproductdesigner/';
 
