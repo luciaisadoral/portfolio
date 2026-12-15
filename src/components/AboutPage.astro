@@ -8,7 +8,7 @@ const a = about[lang];
 const s = t(lang);
 ---
 <Base lang={lang} path="/about" title={`${s.navAbout} · Lucía Lemos`} description={a.bio[0]} ogType="profile">
-  <header class="wrap cols head">
+  <header class="wrap one head">
     <img src="/photo-portrait.jpg" alt={a.photoAlt} width="96" height="96" />
     <div class="c2">
       <h1 class="display">{a.title}</h1>
@@ -17,35 +17,37 @@ const s = t(lang);
     </div>
   </header>
 
-  <section class="wrap cols">
+  <section class="wrap one">
     <h2 class="eyebrow">{a.expTitle}</h2>
     <ol class="c2 list">
       {a.exp.map((e) => <li><span class="y">{e.y}</span><div><b>{e.r}</b><p>{e.o}</p></div></li>)}
     </ol>
   </section>
 
-  <section class="wrap cols">
+  <section class="wrap one">
     <h2 class="eyebrow">{a.howTitle}</h2>
     <ol class="c2 list">{a.how.map((h) => <li><b class="y">{h.t}</b><p>{h.d}</p></li>)}</ol>
   </section>
 
-  <section class="wrap cols">
+  <section class="wrap one">
     <h2 class="eyebrow">{a.teachTitle}</h2>
     <p class="c2">{a.teach}</p>
   </section>
 
-  <section class="wrap cols">
+  <section class="wrap one">
     <h2 class="eyebrow">{a.eduTitle}</h2>
     <ul class="c2 plain">{a.edu.map((e) => <li>{e}</li>)}</ul>
   </section>
 
-  <section class="wrap cols">
+  <section class="wrap one">
     <h2 class="eyebrow">{a.langTitle}</h2>
     <p class="c2">{a.langs}</p>
   </section>
 </Base>
 
 <style>
+  .one { display: grid; gap: 12px; }
+  .one > .c2 { max-width: 680px; }
   .head { padding-block: clamp(40px, 7vw, 88px) 0; align-items: start; }
   img { width: 88px; height: 88px; object-fit: cover; object-position: 55% 35%; border-radius: 6px; margin-bottom: 20px; }
   h1 { max-width: 18ch; margin-bottom: 24px; }
@@ -53,8 +55,9 @@ const s = t(lang);
   .links { display: flex; gap: 6px 24px; flex-wrap: wrap; margin: 8px 0 0; font-size: var(--fs-small); }
   .links a { color: var(--muted); }
   .links a:hover { color: var(--ink); }
-  section { margin-top: clamp(40px, 5vw, 64px); padding-top: clamp(20px, 2.4vw, 28px); border-top: 1px solid var(--line); font-size: var(--fs-body); }
+  section { margin-top: clamp(64px, 8vw, 104px); font-size: var(--fs-body); }
   section .eyebrow { margin-bottom: 4px; }
+  .head { gap: 0; }
   section p { margin: 0; }
   .list { list-style: none; padding: 0; margin: 0; }
   .list li { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }

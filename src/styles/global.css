@@ -57,11 +57,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 /* Type scale: one serif for display levels, Inter for everything you read or scan */
 :root {
   --fs-display: clamp(32px, 4.2vw, 48px);
-  --fs-h2: clamp(24px, 2.5vw, 30px);
+  --fs-h2: clamp(24px, 2.4vw, 30px);
   --fs-h3: 16px;
   --fs-lead: clamp(17px, 1.5vw, 19px);
   --fs-body: 16px;
-  --fs-small: 14px;
+  --fs-small: 13px;
   --fs-eyebrow: 12px;
   --col-gap: clamp(28px, 3.5vw, 48px);
 }
