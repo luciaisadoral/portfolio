@@ -62,6 +62,20 @@ const section = path.startsWith('/about') ? 'about' : 'work';
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="114677cc-ffc2-479f-984f-6e0f66940c7f" data-domains="www.lucialemosbadenas.com,lucialemosbadenas.com"></script>
+    <script is:inline>
+      /* Reading depth on case studies: one event per threshold per page view. */
+      addEventListener('DOMContentLoaded', () => {
+        const el = document.querySelector('[data-read-case]'); if (!el) return;
+        const slug = el.dataset.readCase, sent = new Set();
+        const check = () => {
+          const h = document.documentElement.scrollHeight - innerHeight;
+          const p = h > 0 ? (scrollY / h) * 100 : 100;
+          for (const t of [25, 50, 75, 100]) if (p >= t - 2 && !sent.has(t) && window.umami) { sent.add(t); umami.track('Read depth', { case: slug, depth: t }); }
+        };
+        addEventListener('scroll', check, { passive: true });
+      });
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">{lang === 'en' ? 'Skip to content' : 'Saltar al contenido'}</a>
@@ -71,11 +85,11 @@ const section = path.startsWith('/about') ? 'about' : 'work';
         <nav class="desk" aria-label={lang === 'en' ? 'Main' : 'Principal'}>
           <a href={home} aria-current={section === 'work' ? 'page' : undefined}>{s.navWork}</a>
           <a href={localize('/about', lang)} aria-current={section === 'about' ? 'page' : undefined}>{s.navAbout}</a>
-          <a href="#contact">{s.navContact}</a>
-          <a class="lang" href={localize(path, other)} hreflang={other} lang={other} aria-label={`${s.switchShort}, ${s.switchLabel}`}>{s.switchShort}</a>
+          <a href="#contact" data-umami-event="Contact nav">{s.navContact}</a>
+          <a class="lang" href={localize(path, other)} data-umami-event="Switch language" data-umami-event-to={other} hreflang={other} lang={other} aria-label={`${s.switchShort}, ${s.switchLabel}`}>{s.switchShort}</a>
         </nav>
         <div class="mob">
-          <a class="lang" href={localize(path, other)} hreflang={other} lang={other} aria-label={`${s.switchShort}, ${s.switchLabel}`}>{s.switchShort}</a>
+          <a class="lang" href={localize(path, other)} data-umami-event="Switch language" data-umami-event-to={other} hreflang={other} lang={other} aria-label={`${s.switchShort}, ${s.switchLabel}`}>{s.switchShort}</a>
           <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label={lang === 'en' ? 'Menu' : 'Menú'}>
             <span class="bars" aria-hidden="true"><i></i><i></i></span>
           </button>
@@ -85,8 +99,8 @@ const section = path.startsWith('/about') ? 'about' : 'work';
         <div class="wrap">
           <a href={home} aria-current={section === 'work' ? 'page' : undefined}>{s.navWork}</a>
           <a href={localize('/about', lang)} aria-current={section === 'about' ? 'page' : undefined}>{s.navAbout}</a>
-          <a href="#contact">{s.navContact}</a>
-          {linkedin && <a href={linkedin} rel="me">LinkedIn <span aria-hidden="true">↗</span></a>}
+          <a href="#contact" data-umami-event="Contact nav">{s.navContact}</a>
+          {linkedin && <a href={linkedin} rel="me" data-umami-event="LinkedIn" data-umami-event-from="menu">LinkedIn <span aria-hidden="true">↗</span></a>}
         </div>
       </nav>
     </header>
@@ -140,12 +154,12 @@ const section = path.startsWith('/about') ? 'about' : 'work';
           <h2 class="h2">{s.contactTitle}</h2>
           <p class="ctx">{s.contactText}</p>
           <p class="links">
-            <button type="button" class="u fcopy" data-copy={email} data-done={lang === 'es' ? 'Copiado' : 'Copied'} aria-label={lang === 'es' ? `Copiar ${email}` : `Copy ${email}`}>
+            <button type="button" class="u fcopy" data-copy={email} data-umami-event="Copy email" data-umami-event-from="footer" data-done={lang === 'es' ? 'Copiado' : 'Copied'} aria-label={lang === 'es' ? `Copiar ${email}` : `Copy ${email}`}>
               <span>{email}</span>
               <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
               <span class="ok" role="status" aria-live="polite"></span>
             </button>
-            {linkedin && <a class="u lnk" href={linkedin} rel="me">LinkedIn <span aria-hidden="true">↗</span></a>}
+            {linkedin && <a class="u lnk" href={linkedin} rel="me" data-umami-event="LinkedIn" data-umami-event-from="footer">LinkedIn <span aria-hidden="true">↗</span></a>}
           </p>
         </div>
         <div class="row">

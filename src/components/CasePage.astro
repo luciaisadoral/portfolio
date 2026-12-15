@@ -88,9 +88,10 @@ const uiW: Record<string, number> = { 'contact-before-after': 560, 'contact-hub'
 
     <nav class="wrap next" aria-label={s.nextCase}>
       <p class="eyebrow">{s.nextCase}</p>
-      <a href={localize(`/work/${n.slug}`, lang)}><span class="t">{n[lang].short}</span> <span class="c">{n[lang].cat}</span> <span aria-hidden="true">→</span></a>
+      <a href={localize(`/work/${n.slug}`, lang)} data-umami-event="Open case" data-umami-event-case={n.slug} data-umami-event-from={`next:${c.slug}`}><span class="t">{n[lang].short}</span> <span class="c">{n[lang].cat}</span> <span aria-hidden="true">→</span></a>
     </nav>
   </article>
+  <div hidden data-read-case={c.slug}></div>
 </Base>
 
 <style>

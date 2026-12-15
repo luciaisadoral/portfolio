@@ -16,12 +16,12 @@ const es = lang === 'es';
         <h1 class="display">{a.title}</h1>
         <p class="lead">{a.bio[0]}</p>
         <p class="ctas">
-          <button type="button" class="u lk strong copy" data-email={email} data-done={es ? 'Copiado' : 'Copied'} aria-label={es ? `Copiar ${email}` : `Copy ${email}`}>
+          <button type="button" class="u lk strong copy" data-email={email} data-umami-event="Copy email" data-umami-event-from="about" data-done={es ? 'Copiado' : 'Copied'} aria-label={es ? `Copiar ${email}` : `Copy ${email}`}>
             <span>{email}</span>
             <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
             <span class="ok" role="status" aria-live="polite"></span>
           </button>
-          {linkedin && <a class="u lk" href={linkedin} rel="me">LinkedIn <span aria-hidden="true">↗</span></a>}
+          {linkedin && <a class="u lk" href={linkedin} rel="me" data-umami-event="LinkedIn" data-umami-event-from="about">LinkedIn <span aria-hidden="true">↗</span></a>}
         </p>
       </div>
       <div class="bio">{a.bio.slice(1).map((p) => <p>{p}</p>)}</div>
