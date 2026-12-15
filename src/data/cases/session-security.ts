@@ -5,6 +5,7 @@ const c: CaseStudy = {
   order: 2,
   group: 'featured',
   cover: 'session-modal',
+  coverMedia: { src: 'banking/session-cover-{lang}.png', alt: 'Online banking with the session timeout modal: 50-second countdown, keep session and log out.', bleed: true },
   anonymized: true,
   en: {
     short: 'Session security',
@@ -69,7 +70,7 @@ const c: CaseStudy = {
           'The countdown is announced through a live region, focus moves into the dialog and returns afterwards, and decorative elements are hidden from screen readers.',
           'Two details closed the loop: the page title changes to “Your session will end soon”, so the warning reaches people working in another tab, and if time runs out a clear end state offers one way back in.',
         ],
-        visual: 'session-states',
+        media: [{ src: 'banking/session-states-en.png', alt: 'Browser tab titled “Your session will end soon” and the session-ended dialog.' }],
       },
       {
         k: 'Decision 2',
@@ -77,7 +78,7 @@ const c: CaseStudy = {
         p: [
           'Security needed short sessions; business users needed to finish long workflows. A capped extension rule let users stay online up to 10 times, keeping sessions bounded without forcing a re-login in the middle of a task.',
         ],
-        visual: 'session-extend',
+        media: [{ src: 'banking/session-extend-en.png', alt: 'Extension dialog showing 3 of 10 extensions used.' }],
       },
       {
         k: 'Validation',
@@ -162,7 +163,7 @@ const c: CaseStudy = {
           'La cuenta atrás se anuncia mediante una región live, el foco entra en el diálogo y vuelve después, y los elementos decorativos quedan ocultos para los lectores de pantalla.',
           'Dos detalles cerraron el círculo: el título de la página cambia a «Tu sesión se cerrará pronto», para que el aviso llegue aunque estés en otra pestaña, y si se acaba el tiempo, un estado final claro ofrece una sola vía para volver a entrar.',
         ],
-        visual: 'session-states',
+        media: [{ src: 'banking/session-states-es.png', alt: 'Pestaña del navegador titulada «Tu sesión se cerrará pronto» y el diálogo de sesión cerrada.' }],
       },
       {
         k: 'Decisión 2',
@@ -170,7 +171,7 @@ const c: CaseStudy = {
         p: [
           'Seguridad necesitaba sesiones cortas; los usuarios de empresa necesitaban terminar flujos largos. Una regla de extensión limitada permitió seguir conectado hasta 10 veces: sesiones acotadas sin obligar a volver a entrar en mitad de una tarea.',
         ],
-        visual: 'session-extend',
+        media: [{ src: 'banking/session-extend-es.png', alt: 'Diálogo de ampliación con 3 de 10 ampliaciones usadas.' }],
       },
       {
         k: 'Validación',

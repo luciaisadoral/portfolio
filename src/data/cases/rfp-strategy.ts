@@ -5,6 +5,7 @@ const c: CaseStudy = {
   order: 4,
   group: 'featured',
   cover: 'terminal',
+  coverMedia: { src: 'banking/terminal-{lang}.png', alt: 'Financial terminal home for commercial managers: alert, clients, products, sales and an AI assistant.', bleed: true },
   anonymized: true,
   en: {
     short: 'Enterprise proposals',
@@ -55,8 +56,7 @@ const c: CaseStudy = {
           { t: 'Risk before signature', d: 'A plain-language risk summary with the conditions behind it and a recommendation to review.' },
           { t: 'Accessible internal tools', d: 'Components and screens documented against WCAG 2.1, for desktop and tablet.' },
         ],
-        visual: 'contract-risk',
-        cap: 'Contract summary in the contracting flow, recreated and anonymized.',
+        media: [{ src: 'banking/contract-en.png', alt: 'Eight-step contracting flow at the contract summary, with an 8 out of 10 risk warning.', caption: 'Contract summary: risk explained before signing.' }],
       },
       {
         k: 'Proposal 2',
@@ -64,7 +64,7 @@ const c: CaseStudy = {
         p: [
           'The bank wanted to close the financial education gap and turn “boring” banking information into something people would come back to every day.',
         ],
-        visual: 'literacy-app',
+        media: [{ src: 'banking/literacy-en.png', alt: 'Wealth overview with assets, and a learning screen with a streak and short reads.' }],
         cards: [
           { t: 'Behavioural design', d: 'Gamification and AI-driven personalization to turn a static learning app into a daily habit.' },
           { t: 'Cross-generational UI', d: 'One visual system for digital natives and senior customers, built to WCAG AAA.' },
@@ -133,8 +133,7 @@ const c: CaseStudy = {
           { t: 'El riesgo antes de firmar', d: 'Un resumen de riesgo en lenguaje claro, con las condiciones que lo explican y una recomendación de revisión.' },
           { t: 'Herramientas internas accesibles', d: 'Componentes y pantallas documentados según WCAG 2.1, para escritorio y tablet.' },
         ],
-        visual: 'contract-risk',
-        cap: 'Resumen de contrato dentro del flujo de contratación, recreado y anonimizado.',
+        media: [{ src: 'banking/contract-es.png', alt: 'Flujo de contratación de ocho pasos en el resumen de contrato, con advertencia de riesgo 8 sobre 10.', caption: 'Resumen de contrato: el riesgo explicado antes de firmar.' }],
       },
       {
         k: 'Propuesta 2',
@@ -142,7 +141,7 @@ const c: CaseStudy = {
         p: [
           'El banco quería reducir la brecha de educación financiera y convertir la información bancaria “aburrida” en algo a lo que la gente quisiera volver cada día.',
         ],
-        visual: 'literacy-app',
+        media: [{ src: 'banking/literacy-es.png', alt: 'Resumen de patrimonio con activos y pantalla de aprendizaje con racha y lecturas cortas.' }],
         cards: [
           { t: 'Diseño conductual', d: 'Gamificación y personalización con IA para convertir una app de aprendizaje estática en un hábito diario.' },
           { t: 'UI intergeneracional', d: 'Un único sistema visual para nativos digitales y clientes sénior, conforme a WCAG AAA.' },

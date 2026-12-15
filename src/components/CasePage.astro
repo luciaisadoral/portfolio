@@ -11,6 +11,7 @@ const x = c[lang];
 const s = t(lang);
 const n = nextCase(c.slug);
 const path = `/work/${c.slug}`;
+const cm = c.coverMedia && { ...c.coverMedia, src: c.coverMedia.src.replace('{lang}', lang) };
 /* Screen mock-ups shrink like an image on small screens; diagrams stay fluid. */
 const uiW: Record<string, number> = { 'contact-before-after': 560, 'contact-hub': 560, 'session-states': 720, 'recovery-form': 600, terminal: 760, 'contract-risk': 760, messages: 560, appointment: 600, 'session-modal': 560, 'session-extend': 560, 'recovery-errors': 640, 'literacy-app': 560, 'oncue-phone': 460, 'justice-search': 600, 'analytics-chart': 600, 'atlas-cards': 600 };
 ---
@@ -27,8 +28,8 @@ const uiW: Record<string, number> = { 'contact-before-after': 560, 'contact-hub'
     </header>
 
     <div class="wrap">
-      {c.coverMedia
-        ? <div class="tile cover real"><Media item={c.coverMedia} eager /></div>
+      {cm
+        ? <div class="tile cover real"><Media item={cm} eager /></div>
         : <div class="tile cover" data-fit={uiW[c.cover]}><div><Visual name={c.cover} lang={lang} /></div></div>}
       {c.anonymized && <p class="note">{s.reskinned}</p>}
     </div>
@@ -61,7 +62,7 @@ const uiW: Record<string, number> = { 'contact-before-after': 560, 'contact-hub'
         </div>
         {sec.media ? sec.media.map((m) => (
           <figure class="wrap fig">
-            <div class="tile real"><Media item={m} /></div>
+            <div class:list={["tile real", { scroll: m.scroll }]}><Media item={m} /></div>
             {m.caption && <figcaption>{m.caption}</figcaption>}
           </figure>
         )) : sec.visual && (c.coverMedia || sec.visual !== c.cover) && (
@@ -104,6 +105,7 @@ const uiW: Record<string, number> = { 'contact-before-after': 560, 'contact-hub'
   .tile[data-fit] { display: block; }
   .tile[data-fit] > div { margin-inline: auto; width: fit-content; max-width: 100%; }
   .tile.real { padding: 0; }
+  @media (max-width: 640px) { .tile.scroll { display: block; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; } .tile.scroll :global(img) { width: 760px; max-width: none; } }
   .note, figcaption { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 12px 0 0; }
 
   /* At a glance: one region, four facts, then the numbers */

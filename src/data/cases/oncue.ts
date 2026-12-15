@@ -73,7 +73,7 @@ const c: CaseStudy = {
           'Sign-up with Google, Apple or email, then the step that makes OnCue work on shared accounts: connecting your own profile on each service, so recommendations and alerts are yours, not your flatmate’s.',
           'Three genres are enough to set the tone, and notifications are asked for only after the value is clear.',
         ],
-        media: [{ src: 'oncue/onboarding.png', alt: 'Six onboarding screens: welcome, create account, sync platforms with active profiles, choose genres, enable notifications and lineup ready.', caption: 'Welcome, sign-up, platform sync with profiles, genres, notifications and ready.' }],
+        media: [{ src: 'oncue/onboarding.png', alt: 'Six onboarding screens: welcome, create account, sync platforms with active profiles, choose genres, enable notifications and lineup ready.', scroll: true, caption: 'Welcome, sign-up, platform sync with profiles, genres, notifications and ready.' }],
       },
       {
         k: 'Core experience',
@@ -84,7 +84,7 @@ const c: CaseStudy = {
           { t: 'Search and follow', d: 'Trending and recommended titles, each one a tap away from being tracked.' },
           { t: 'My shows and activity', d: 'Manage alerts per show and see what just became available.' },
         ],
-        media: [{ src: 'oncue/core-screens.png', alt: 'Five screens: home with countdown, releases calendar, search and discover, my shows and activity.', caption: 'Home, calendar, search, my shows and activity. Artwork is AI-generated for the concept.' }],
+        media: [{ src: 'oncue/core-screens.png', alt: 'Five screens: home with countdown, releases calendar, search and discover, my shows and activity.', scroll: true, caption: 'Home, calendar, search, my shows and activity. Artwork is AI-generated for the concept.' }],
       },
       {
         k: 'Measurement',
@@ -170,7 +170,7 @@ const c: CaseStudy = {
           'Registro con Google, Apple o email, y después el paso que hace que OnCue funcione con cuentas compartidas: conectar tu propio perfil en cada servicio, para que las recomendaciones y los avisos sean tuyos y no de quien comparte la cuenta contigo.',
           'Tres géneros bastan para marcar el tono, y las notificaciones se piden solo cuando su valor ya está claro.',
         ],
-        media: [{ src: 'oncue/onboarding.png', alt: 'Seis pantallas de onboarding: bienvenida, crear cuenta, sincronizar plataformas con perfiles, elegir géneros, activar notificaciones y listo.', caption: 'Bienvenida, registro, sincronización con perfiles, géneros, notificaciones y listo.' }],
+        media: [{ src: 'oncue/onboarding.png', alt: 'Seis pantallas de onboarding: bienvenida, crear cuenta, sincronizar plataformas con perfiles, elegir géneros, activar notificaciones y listo.', scroll: true, caption: 'Bienvenida, registro, sincronización con perfiles, géneros, notificaciones y listo.' }],
       },
       {
         k: 'Experiencia principal',
@@ -181,7 +181,7 @@ const c: CaseStudy = {
           { t: 'Buscar y seguir', d: 'Títulos en tendencia y recomendados, cada uno a un toque de quedar seguido.' },
           { t: 'Mis series y actividad', d: 'Gestionar los avisos de cada serie y ver lo que acaba de estar disponible.' },
         ],
-        media: [{ src: 'oncue/core-screens.png', alt: 'Cinco pantallas: inicio con cuenta atrás, calendario de estrenos, buscar y descubrir, mis series y actividad.', caption: 'Inicio, calendario, búsqueda, mis series y actividad. Las ilustraciones están generadas con IA para el concepto.' }],
+        media: [{ src: 'oncue/core-screens.png', alt: 'Cinco pantallas: inicio con cuenta atrás, calendario de estrenos, buscar y descubrir, mis series y actividad.', scroll: true, caption: 'Inicio, calendario, búsqueda, mis series y actividad. Las ilustraciones están generadas con IA para el concepto.' }],
       },
       {
         k: 'Medición',

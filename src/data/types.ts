@@ -9,6 +9,10 @@ export interface MediaItem {
   /** Optional still image shown before a video loads. */
   poster?: string;
   caption?: string;
+  /** Cover only: the image is a finished composition, shown edge to edge in the card. Use {lang} in src for per-language files. */
+  bleed?: boolean;
+  /** Wide strips of screens: on phones the image keeps a readable size and scrolls sideways. */
+  scroll?: boolean;
 }
 
 export type MetaKey = 'role' | 'client' | 'year' | 'duration' | 'team' | 'platform' | 'status';

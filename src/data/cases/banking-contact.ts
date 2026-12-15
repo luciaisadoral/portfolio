@@ -5,6 +5,7 @@ const c: CaseStudy = {
   order: 1,
   group: 'featured',
   cover: 'contact-before-after',
+  coverMedia: { src: 'banking/contact-cover-{lang}.png', alt: 'Three screens of the contact experience: manager hub, a conversation with a voice note and appointment booking.', bleed: true },
   anonymized: true,
   en: {
     short: 'Contact experience',
@@ -36,6 +37,7 @@ const c: CaseStudy = {
     sections: [
       {
         k: 'Context',
+        media: [{ src: 'banking/contact-before-after-en.png', alt: 'Before: scattered contact options with no hierarchy. After: one entry point with the next action first.', caption: 'Before and after, simplified and anonymized.' }],
         h: 'Contact was busy, and customers kept getting stuck',
         p: [
           'Contact options were scattered and hidden one level deep. Messages were slow and attachments got lost in chats. Booking a branch visit took so long that many customers gave up.',
@@ -67,8 +69,7 @@ const c: CaseStudy = {
         p: [
           'Customers didn’t know which channel to use, so they jumped between them. I centralized messages, calls and appointments in one section, with recent conversations and upcoming appointments in the first scroll and self-service always visible.',
         ],
-        visual: 'contact-hub',
-        cap: 'Contact section: quick actions, the next appointment and ongoing conversations in one place.',
+        media: [{ src: 'banking/contact-hub-en.png', alt: 'Contact hub: manager, quick actions, notifications, conversations, other options and help.', caption: 'Contact hub: quick actions, the next appointment and ongoing conversations in one place.' }],
       },
       {
         k: 'Decision 2',
@@ -76,7 +77,7 @@ const c: CaseStudy = {
         p: [
           'Simple tasks were stuck in slow chats. A topic selector suggests FAQs before the message is sent, deep links take customers straight to the task, and conversations support documents and voice notes, with a documents section in each chat.',
         ],
-        visual: 'messages',
+        media: [{ src: 'banking/contact-messages-en.png', alt: 'Topic selector with FAQ suggestion, new conversation with attachment, chat with a voice note, and voice recording.', scroll: true, caption: 'Topic first, FAQ suggestion, attachments and voice notes.' }],
       },
       {
         k: 'Decision 3',
@@ -84,7 +85,13 @@ const c: CaseStudy = {
         p: [
           'The old flow took 9+ clicks and lost one in four customers. The new flow lets customers book with their own manager or any available one, choose phone, video or branch, and get confirmations and reminders.',
         ],
-        visual: 'appointment',
+        media: [{ src: 'banking/contact-appointments-en.png', alt: 'Appointment type, time slots with your manager, slots with any manager, and confirmation.', scroll: true, caption: 'Type, manager and time, confirmation. Dots mark slots with your own manager.' }],
+      },
+      {
+        k: 'Closing the loop',
+        h: 'After the appointment, a quick rating',
+        p: ['Upcoming and past appointments live in one list, and every past appointment can be rated in three short questions: were your doubts solved, was it on time, and how was the service. One honest option matters most: “the manager didn’t show up”.'],
+        media: [{ src: 'banking/contact-after-en.png', alt: 'Appointments list with next and past appointments, and the rating form.', caption: 'Appointment history and rating.' }],
       },
       {
         k: 'In the branch',
@@ -92,7 +99,7 @@ const c: CaseStudy = {
         p: [
           'I designed the in-branch flow: a kiosk with keyword highlights and accessible input, two ticket types (appointment and walk-in) and a queue screen, all in three languages.',
         ],
-        visual: 'branch',
+        media: [{ src: 'banking/contact-branch-en.png', alt: 'Branch kiosk, appointment ticket and queue screen.', caption: 'Kiosk, ticket and queue screen, in three languages.' }],
       },
       {
         k: 'Impact',
@@ -189,6 +196,7 @@ const c: CaseStudy = {
     sections: [
       {
         k: 'Contexto',
+        media: [{ src: 'banking/contact-before-after-es.png', alt: 'Antes: opciones de contacto dispersas y sin jerarquía. Después: un único punto de entrada con la siguiente acción primero.', caption: 'Antes y después, simplificado y anonimizado.' }],
         h: 'La sección de Contacto tenía mucho tráfico y los clientes se quedaban atascados',
         p: [
           'Las opciones de contacto estaban dispersas y escondidas en un segundo nivel. Los mensajes eran lentos y los adjuntos se perdían en los chats. Reservar una visita a la oficina costaba tanto que muchos clientes lo dejaban a medias.',
@@ -220,8 +228,7 @@ const c: CaseStudy = {
         p: [
           'El cliente no sabía qué canal usar y saltaba de uno a otro. Centralicé mensajes, llamadas y citas en una sola sección, con las conversaciones recientes y la próxima cita en el primer scroll y la autogestión siempre visible.',
         ],
-        visual: 'contact-hub',
-        cap: 'Sección de contacto: acciones rápidas, la próxima cita y las conversaciones abiertas en un mismo lugar.',
+        media: [{ src: 'banking/contact-hub-es.png', alt: 'Hub de contacto: gestora, acciones rápidas, notificaciones, conversaciones, otras opciones y ayuda.', caption: 'Hub de contacto: acciones rápidas, la próxima cita y las conversaciones abiertas en un mismo lugar.' }],
       },
       {
         k: 'Decisión 2',
@@ -229,7 +236,7 @@ const c: CaseStudy = {
         p: [
           'Las gestiones sencillas se atascaban en chats lentos. Un selector de tema sugiere FAQs antes de enviar el mensaje, los deep links llevan directamente a la gestión y las conversaciones admiten documentos y notas de voz, con una sección de documentos en cada chat.',
         ],
-        visual: 'messages',
+        media: [{ src: 'banking/contact-messages-es.png', alt: 'Selector de tema con sugerencia de FAQ, nueva conversación con adjunto, chat con nota de voz y grabación de voz.', scroll: true, caption: 'Primero el tema, sugerencia de FAQ, adjuntos y notas de voz.' }],
       },
       {
         k: 'Decisión 3',
@@ -237,7 +244,13 @@ const c: CaseStudy = {
         p: [
           'El flujo anterior necesitaba más de 9 clics y perdía a uno de cada cuatro clientes. El nuevo permite reservar con tu gestor o con cualquiera disponible, elegir teléfono, vídeo u oficina, y recibir confirmación y recordatorios.',
         ],
-        visual: 'appointment',
+        media: [{ src: 'banking/contact-appointments-es.png', alt: 'Tipo de cita, horarios con tu gestora, horarios con cualquier gestor y confirmación.', scroll: true, caption: 'Tipo, gestor y hora, confirmación. Los puntos marcan los huecos con tu propia gestora.' }],
+      },
+      {
+        k: 'Cerrar el círculo',
+        h: 'Después de la cita, una valoración rápida',
+        p: ['Las citas próximas y pasadas están en una sola lista, y cada cita pasada se puede valorar con tres preguntas cortas: si se resolvieron las dudas, si fue puntual y cómo fue la atención. Una opción honesta es clave: «el gestor no se presentó».'],
+        media: [{ src: 'banking/contact-after-es.png', alt: 'Lista de citas con la próxima y las anteriores, y el formulario de valoración.', caption: 'Historial de citas y valoración.' }],
       },
       {
         k: 'En la oficina',
@@ -245,7 +258,7 @@ const c: CaseStudy = {
         p: [
           'Diseñé el flujo en oficina: un quiosco con palabras clave destacadas y entrada accesible, dos tipos de ticket (cita y sin cita) y una pantalla de turnos, todo en tres idiomas.',
         ],
-        visual: 'branch',
+        media: [{ src: 'banking/contact-branch-es.png', alt: 'Quiosco de oficina, ticket de cita y pantalla de turnos.', caption: 'Quiosco, ticket y pantalla de turnos, en tres idiomas.' }],
       },
       {
         k: 'Impacto',

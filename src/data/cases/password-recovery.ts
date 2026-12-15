@@ -5,6 +5,7 @@ const c: CaseStudy = {
   order: 3,
   group: 'featured',
   cover: 'recovery-errors',
+  coverMedia: { src: 'banking/recovery-cover-{lang}.png', alt: 'A generic validation error next to a contextual error with password requirements.', bleed: true },
   anonymized: true,
   en: {
     short: 'Password recovery',
@@ -71,7 +72,6 @@ const c: CaseStudy = {
         p: [
           'Vague error codes left people in loops. I replaced them with specific, human messages that explain what went wrong and how to fix it.',
         ],
-        visual: 'recovery-errors',
       },
       {
         k: 'Decision 2',
@@ -79,7 +79,7 @@ const c: CaseStudy = {
         p: [
           'The legacy path was long and asked for information customers didn’t have with them. The new flow has three visible steps: details, set-up and confirm. It asks for the ID document and the last digits of a card, and offers an alternative for people without one.',
         ],
-        visual: 'recovery-form',
+        media: [{ src: 'banking/recovery-form-en.png', alt: 'Recovery form with a three-step stepper, ID document and the last 6 digits of a card.', caption: 'Three visible steps and an alternative for people without a card.' }],
       },
       {
         k: 'Impact',
@@ -160,7 +160,6 @@ const c: CaseStudy = {
         p: [
           'Los códigos de error vagos dejaban al cliente dando vueltas. Los sustituí por mensajes concretos y humanos que explican qué ha fallado y cómo solucionarlo.',
         ],
-        visual: 'recovery-errors',
       },
       {
         k: 'Decisión 2',
@@ -168,7 +167,7 @@ const c: CaseStudy = {
         p: [
           'El camino anterior era largo y pedía datos que el cliente no tenía a mano. El nuevo flujo tiene tres pasos visibles: datos, configurar y confirmar. Pide el documento de identidad y los últimos dígitos de una tarjeta, y ofrece una alternativa a quien no la tiene.',
         ],
-        visual: 'recovery-form',
+        media: [{ src: 'banking/recovery-form-es.png', alt: 'Formulario de recuperación con stepper de tres pasos, documento de identidad y los 6 últimos dígitos de la tarjeta.', caption: 'Tres pasos visibles y una alternativa para quien no tiene tarjeta.' }],
       },
       {
         k: 'Impacto',
