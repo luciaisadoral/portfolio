@@ -56,6 +56,16 @@ const c: CaseStudy = {
         ],
       },
       {
+        k: 'Insight',
+        h: 'The calls told us why, not just where',
+        p: [
+          'I logged a sample of recovery calls one by one: why people called, what they had tried, what the agent told them and how it ended. Then I grouped them by root cause.',
+          'Most calls came from people who couldn’t get into the app or had forgotten their password. Many were blocked by security rules they didn’t understand, and generic errors gave them no way forward, so the phone became the only option.',
+        ],
+        visual: 'call-analysis',
+        cap: 'Synthesis of the call analysis, simplified and anonymized.',
+      },
+      {
         k: 'Decision 1',
         h: 'Contextual feedback instead of generic errors',
         p: [
@@ -67,9 +77,9 @@ const c: CaseStudy = {
         k: 'Decision 2',
         h: 'A shorter path that fits what people have at hand',
         p: [
-          'The legacy path was long and asked for information customers didn’t have with them. I removed redundant steps and added alternative recovery methods that fit the customer’s context.',
+          'The legacy path was long and asked for information customers didn’t have with them. The new flow has three visible steps: details, set-up and confirm. It asks for the ID document and the last digits of a card, and offers an alternative for people without one.',
         ],
-        visual: 'recovery-steps',
+        visual: 'recovery-form',
       },
       {
         k: 'Impact',
@@ -79,6 +89,7 @@ const c: CaseStudy = {
           { v: '9 → 3', l: 'steps' },
         ],
         p: ['The clearer the flow became, the fewer support tickets it generated.'],
+        visual: 'recovery-steps',
       },
     ],
     reflection:
@@ -134,6 +145,16 @@ const c: CaseStudy = {
         ],
       },
       {
+        k: 'Insight',
+        h: 'Las llamadas nos dijeron por qué, no solo dónde',
+        p: [
+          'Registré una muestra de llamadas de recuperación una a una: por qué llamaban, qué habían intentado, qué les indicaba el gestor y cómo terminaba. Después las agrupé por causa de fondo.',
+          'La mayoría venía de personas que no podían entrar en la app o habían olvidado la contraseña. Muchas quedaban bloqueadas por reglas de seguridad que no entendían, y los errores genéricos no les daban salida, así que el teléfono era la única opción.',
+        ],
+        visual: 'call-analysis',
+        cap: 'Síntesis del análisis de llamadas, simplificada y anonimizada.',
+      },
+      {
         k: 'Decisión 1',
         h: 'Mensajes contextuales en lugar de errores genéricos',
         p: [
@@ -145,9 +166,9 @@ const c: CaseStudy = {
         k: 'Decisión 2',
         h: 'Un camino más corto, adaptado a lo que el cliente tiene a mano',
         p: [
-          'El camino anterior era largo y pedía datos que el cliente no tenía a mano. Eliminé pasos redundantes y añadí métodos alternativos de recuperación adaptados al contexto de cada cliente.',
+          'El camino anterior era largo y pedía datos que el cliente no tenía a mano. El nuevo flujo tiene tres pasos visibles: datos, configurar y confirmar. Pide el documento de identidad y los últimos dígitos de una tarjeta, y ofrece una alternativa a quien no la tiene.',
         ],
-        visual: 'recovery-steps',
+        visual: 'recovery-form',
       },
       {
         k: 'Impacto',
@@ -157,6 +178,7 @@ const c: CaseStudy = {
           { v: '9 → 3', l: 'pasos' },
         ],
         p: ['Cuanto más claro se volvía el flujo, menos incidencias de soporte generaba.'],
+        visual: 'recovery-steps',
       },
     ],
     reflection:

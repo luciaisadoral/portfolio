@@ -24,22 +24,30 @@ const area = `${line} L${px(chartPts.length - 1)},${H - 24} L${px(0)},${H - 24} 
 <figure class:list={['vis', name, { compact }]} aria-label={L('Illustrative interface', 'Interfaz ilustrativa')}>
 
 {name === 'contact-hub' && (
-  <div class="stage">
-    <div class="phone" aria-hidden="true">
+  <div class="stage two">
+    <div class="phone hub" aria-hidden="true">
       <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
       <div class="scr">
-        <div class="mgr">
-          <div class="av">MS</div>
-          <b>Marta Soler</b><small>{L('Relationship manager', 'Gestora personal')}</small><u>{L('Branch details', 'Datos de la oficina')}</u>
-        </div>
-        <div class="qa">
-          <span><i>✉</i>{L('New message', 'Nuevo mensaje')}</span><span><i>▦</i>{L('Book', 'Cita')}</span><span><i>☏</i>{L('Call', 'Llamar')}</span>
-        </div>
-        <div class="appt"><i>▦</i><div><b>{L('Mon 29 Dec · 10:30', 'Lun 29 dic · 10:30')}</b><small>{L('Meeting with Marta Soler · Branch 24', 'Reunión con Marta Soler · Oficina 24')}</small></div></div>
+        <span class="back">‹</span>
+        <div class="mgr"><div class="av ph">MS</div><b>Marta Soler</b><small>{L('Main manager', 'Gestora principal')}</small><u>▥ {L('Branch details', 'Datos de la oficina')}</u></div>
+        <div class="qa"><span><i>✉</i>{L('New conversation', 'Nueva conversación')}</span><span><i>▦</i>{L('Book appointment', 'Pedir cita')}</span><span><i>☏</i>{L('Call your manager', 'Llamar a tu gestora')}</span></div>
+        <div class="appt"><i>▦</i><div><b>{L('29 December at 10:30', '29 de diciembre a las 10:30')}</b><small>{L('Appointment with Marta Soler', 'Cita con Marta Soler')}<br />{L('Branch 24, Barcelona', 'Oficina 24, Barcelona')}</small></div></div>
         <p class="lbl">{L('Conversations', 'Conversaciones')}</p>
-        <div class="conv"><i class="y">★</i><div><b>{L('Loans', 'Préstamos')}</b><small>{L('Has your query been resolved? This conversation will close soon.', '¿Se ha resuelto tu consulta? Esta conversación se cerrará pronto.')}</small></div></div>
-        <div class="conv"><i>✉</i><div><b>{L('Cards', 'Tarjetas')}</b><small><strong>{L('5 new messages', '5 mensajes nuevos')}</strong> · {L('Now', 'Ahora')}</small></div></div>
-        <div class="help">{L('Can’t find what you need? ', '¿No encuentras lo que buscas? ')}<u>{L('Help centre', 'Centro de ayuda')}</u></div>
+        <div class="conv"><i class="y">☆</i><div><b>{L('Loans', 'Préstamos')}</b><small>{L('Has your query been resolved? The conversation will close soon.', '¿Se ha resuelto tu consulta? La conversación finalizará pronto.')}</small></div></div>
+        <div class="conv"><i class="dot">✉</i><div><b>{L('Cards', 'Tarjetas')}</b><small>{L('You have ', 'Tienes ')}<strong>{L('5 new messages', '5 mensajes nuevos')}</strong> · {L('Now', 'Ahora')}</small></div></div>
+      </div>
+    </div>
+    <div class="phone hub" aria-hidden="true">
+      <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="scr">
+        <span class="back">‹</span>
+        <div class="conv"><i>✉</i><div><b>{L('Mortgage', 'Hipoteca')}</b><small>{L('Me: thanks!', 'Yo: ¡gracias!')} · {L('25 July', '25 de julio')}</small></div></div>
+        <u class="all">{L('All conversations →', 'Todas las conversaciones →')}</u>
+        <p class="lbl">{L('Other options', 'Otras opciones')}</p>
+        <div class="opt"><div><b>{L('Appointments', 'Citas')}</b><small>{L('Review your appointment history', 'Revisa tu historial de citas')}</small></div><span>›</span></div>
+        <div class="opt"><div><b>WhatsApp</b><small>{L('Manage the service', 'Gestionar el servicio')}</small></div><span>›</span></div>
+        <p class="lbl">{L('Can’t find what you need?', '¿No encuentras lo que buscas?')}</p>
+        <div class="opt boxed"><div><b>◎ {L('Go to the help section', 'Accede a la sección de ayuda')}</b></div><span>›</span></div>
       </div>
     </div>
   </div>
@@ -161,13 +169,36 @@ const area = `${line} L${px(chartPts.length - 1)},${H - 24} L${px(0)},${H - 24} 
       <div class="bbar"><i></i><i></i><i></i><span>online-banking</span></div>
       <div class="bpage">
         <div class="ghost"><span></span><span></span><span></span><span></span></div>
-        <div class="modal">
-          <div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" /><circle class="p" cx="32" cy="32" r="28" /></svg><b>58s</b></div>
-          <b class="mt">{L('Are you still there?', '¿Sigues ahí?')}</b>
-          <p>{L('For your security, we will log you out automatically in 58 seconds.', 'Por tu seguridad, cerraremos la sesión automáticamente en 58 segundos.')}</p>
-          <div class="acts"><span class="ghostbtn">{L('Log out', 'Cerrar sesión')}</span><span class="cta">{L('Stay online', 'Seguir conectado')}</span></div>
+        <div class="modal m2">
+          <span class="x">✕</span>
+          <div class="ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" /><circle class="p" cx="32" cy="32" r="28" /></svg><b>0:50</b></div>
+          <b class="mt">{L('Keep your session active?', '¿Quieres mantener activa la sesión?')}</b>
+          <p>{L('For your security, your session will close due to inactivity.', 'Por tu seguridad, tu sesión se cerrará por inactividad.')}</p>
+          <span class="pill">{L('Keep session', 'Mantener sesión')}</span>
+          <u class="lnk">{L('Log out', 'Cerrar sesión')}</u>
         </div>
       </div>
+    </div>
+  </div>
+)}
+
+{name === 'session-states' && (
+  <div class="stage states" aria-hidden="true">
+    <div class="st1">
+      <div class="tabs">
+        <span class="tab">{L('Calendar', 'Calendario')}</span>
+        <span class="tab on"><i>◆</i>{L('Your session will end soon', 'Tu sesión se cerrará pronto')}</span>
+      </div>
+      <p class="tag"><b>{L('In another tab', 'En otra pestaña')}</b> {L('The page title changes, so the warning reaches people who are working elsewhere.', 'El título de la página cambia y el aviso llega aunque estés trabajando en otra pestaña.')}</p>
+    </div>
+    <div class="st2">
+      <div class="modal m2 sm">
+        <span class="x">✕</span>
+        <b class="mt">{L('Your session has ended due to inactivity', 'Tu sesión se ha cerrado por inactividad')}</b>
+        <p>{L('For your security, your session has closed. Please log in again.', 'Por tu seguridad, tu sesión se ha cerrado. Vuelve a iniciar sesión.')}</p>
+        <span class="pill">{L('Log in', 'Iniciar sesión')}</span>
+      </div>
+      <p class="tag"><b>{L('If time runs out', 'Si se acaba el tiempo')}</b> {L('A clear end state and one way back in, instead of a silent logout.', 'Un final claro y una sola vía para volver, en lugar de un cierre silencioso.')}</p>
     </div>
   </div>
 )}
@@ -205,7 +236,72 @@ const area = `${line} L${px(chartPts.length - 1)},${H - 24} L${px(0)},${H - 24} 
 {name === 'recovery-steps' && (
   <div class="steps-vis">
     <div class="row"><span>{L('Legacy · 9 steps', 'Anterior · 9 pasos')}</span><div class="seq">{Array.from({ length: 9 }, (_, i) => <i>{i + 1}</i>)}</div></div>
-    <div class="row"><span>{L('Redesign · 3 steps', 'Rediseño · 3 pasos')}</span><div class="seq new">{['Email', 'OTP', L('New password', 'Nueva contraseña')].map((s) => <i>{s}</i>)}</div></div>
+    <div class="row"><span>{L('Redesign · 3 steps', 'Rediseño · 3 pasos')}</span><div class="seq new">{[L('Details', 'Datos'), L('Set up', 'Configurar'), L('Confirm', 'Confirmar')].map((s) => <i>{s}</i>)}</div></div>
+  </div>
+)}
+
+{name === 'recovery-form' && (
+  <div class="stage">
+    <div class="browser wide" aria-hidden="true">
+      <div class="bbar"><i></i><i></i><i></i><span>online-banking</span></div>
+      <div class="rf">
+        <b class="rt">{L('Recover your access codes', 'Recuperar claves de acceso')}</b>
+        <div class="stepper"><span class="on"><i>1</i>{L('Details', 'Datos')}</span><span><i></i>{L('Set up', 'Configurar')}</span><span><i></i>{L('Confirm', 'Confirmar')}</span></div>
+        <div class="info">ⓘ {L('Not signed up for online banking yet? ', '¿Aún no tienes acceso a la banca digital? ')}<u>{L('Sign up', 'Date de alta')}</u></div>
+        <b class="q">{L('What is your ID document?', '¿Cuál es tu documento de identificación?')}</b>
+        <div class="fld"><span class="sel">{L('ID', 'DNI')} ⌄</span><span class="inp">12345678Z</span></div>
+        <small class="hint">{L('E.g. 12345678Z', 'Ej. 12345678Z')}</small>
+        <b class="q">{L('What are the last 6 digits of your card?', '¿Cuáles son los 6 últimos dígitos de tu tarjeta?')} <span class="i">ⓘ</span></b>
+        <div class="fld"><span class="inp short">123456</span></div>
+        <u class="alt">{L('No card?', '¿No tienes tarjeta?')}</u>
+        <div class="rfacts"><span class="pill">{L('Continue', 'Continuar')} ›</span><u>✕ {L('Cancel', 'Cancelar')}</u></div>
+      </div>
+    </div>
+  </div>
+)}
+
+{name === 'call-analysis' && (
+  <div class="calls" aria-hidden="true">
+    <div class="ccol">
+      <p class="ch">{L('Why people called', 'Por qué llamaban')}</p>
+      {[[L('Couldn’t access the app', 'No poder acceder a la app'), 9], [L('Forgotten password', 'Contraseña olvidada'), 7], [L('Access or user blocked', 'Acceso o usuario bloqueado'), 5], [L('Unrelated topics', 'Temas no relacionados'), 3]].map(([t, n]) => (
+        <div class="cbar"><span>{t}</span><i style={`--n:${n}`}></i></div>
+      ))}
+    </div>
+    <div class="ccol">
+      <p class="ch">{L('Root cause', 'Causa de fondo')}</p>
+      <div class="chips2"><span class="c1">{L('Security and process', 'Seguridad y proceso')}</span><span class="c2">{L('Security', 'Seguridad')}</span><span class="c3">{L('Device or back end', 'Dispositivo o back end')}</span><span class="c4">{L('Behaviour', 'Conducta')}</span></div>
+      <p class="ch">{L('Hypotheses', 'Hipótesis')}</p>
+      <ol class="hyp">
+        <li>{L('People don’t remember their codes and avoid typing them.', 'La gente no recuerda sus claves y evita escribirlas.')}</li>
+        <li>{L('Errors don’t explain the problem, so people call.', 'Los errores no explican el problema, así que llaman.')}</li>
+        <li>{L('Several apps and codes cause confusion.', 'Varias apps y claves generan confusión.')}</li>
+      </ol>
+    </div>
+  </div>
+)}
+
+{name === 'terminal' && (
+  <div class="stage">
+    <div class="term" aria-hidden="true">
+      <div class="thead"><b>◆ {L('FINANCIAL TERMINAL', 'TERMINAL FINANCIERO')}</b><span class="srch">⌕ {L('What are you looking for?', '¿Qué estás buscando?')}</span><span class="usr"><i>AP</i>Álvaro P. ⌄</span></div>
+      <div class="tbody">
+        <div class="alert"><div><b>{L('Missing documents', 'Faltan documentos')}</b><small>{L('Not all the documents needed to sign the product have been attached.', 'No se han adjuntado todos los documentos necesarios para la firma del producto.')}</small></div><span class="pill sm">{L('Go to process', 'Ir al proceso')}</span></div>
+        <div class="tcols">
+          <div class="tcard"><div class="th"><b>{L('Clients', 'Clientes')}</b><u>{L('See all', 'Ver todos')}</u></div>
+            {[['IG', 'Iolanda García', L('Mortgage change', 'Modificación de hipoteca')], ['ML', 'María López', L('Home insurance', 'Seguro de hogar')], ['CS', 'Carlos Sánchez', L('Personal loan', 'Préstamo personal')]].map(([i, n, d]) => <div class="cl"><i>{i}</i><div><b>{n}</b><small>{d}</small></div></div>)}
+          </div>
+          <div class="tcard"><div class="th"><b>{L('Products', 'Productos')}</b><u>{L('See all', 'Ver todos')}</u></div>
+            <small class="sub">{L('Recently signed', 'Últimos firmados')}</small>
+            {[L('Flexible consumer loan', 'Préstamo de consumo flexible'), L('Efficient mortgage', 'Hipoteca eficiente'), L('Home renovation loan', 'Préstamo hogar renovación')].map((t) => <div class="li"><span>{t}</span>›</div>)}
+          </div>
+          <div class="tcard"><div class="th"><b>{L('Sales', 'Comercial')}</b></div>
+            {[L('My clients', 'Mis clientes'), L('Client prioritizer', 'Priorizador de clientes'), L('My goals', 'Mis retos'), L('Campaign tracking', 'Seguimiento de campañas')].map((t) => <div class="li"><span>{t}</span>›</div>)}
+          </div>
+        </div>
+        <div class="assist">✦ {L('How can I help you?', '¿En qué puedo ayudarte?')}</div>
+      </div>
+    </div>
   </div>
 )}
 
@@ -515,8 +611,88 @@ const area = `${line} L${px(chartPts.length - 1)},${H - 24} L${px(0)},${H - 24} 
   .nav { margin-top: auto; display: flex; justify-content: space-between; font-size: 10px; color: #adaaaa; padding-top: 10px; border-top: 1px solid #222; }
   .nav .on { color: #ff8e80; font-weight: 700; }
 
+  /* Closer-to-real patterns (fictional brand) */
+  .m2 { border: 0; border-radius: 14px; padding: 26px 26px 20px; box-shadow: 0 24px 60px -20px rgba(20, 33, 61, .45); }
+  .m2.sm { width: 300px; }
+  .m2 .x { position: absolute; top: 12px; right: 14px; font-size: 13px; color: #4a5160; }
+  .m2 .mt { font-size: 17px; line-height: 1.3; }
+  .m2 .ring b { color: var(--bk-acc); }
+  .pill { display: inline-block; background: var(--bk-acc); color: #fff; border-radius: 999px; padding: 10px 26px; font-weight: 600; font-size: 12.5px; }
+  .pill.sm { padding: 7px 16px; font-size: 11px; }
+  .lnk { display: block; margin-top: 12px; color: var(--bk-acc); font-weight: 600; font-size: 12.5px; }
+  .states { gap: 40px; align-items: center; }
+  .states > div { display: grid; justify-items: center; }
+  .tabs { display: flex; gap: 2px; background: #2b2d33; padding: 8px 8px 0; border-radius: 10px 10px 0 0; width: 380px; font: 12px/1 var(--sans); }
+  .tab { flex: 1; color: #c9ccd3; padding: 10px 12px; border-radius: 8px 8px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tab.on { flex: 2.2; background: #3c3f46; color: #fff; }
+  .tab i { font-style: normal; color: #9b90f0; margin-right: 6px; }
+  .hub .scr { min-height: 470px; }
+  .back { font-size: 18px; line-height: 1; color: var(--bk-ink); }
+  .av.ph { width: 64px; height: 64px; background: linear-gradient(135deg, #c9c2f0, #7d70d6); font-size: 18px; }
+  .mgr small { display: block; color: #5c6479; }
+  .qa span { max-width: 70px; text-align: center; line-height: 1.25; }
+  .conv > i.dot { position: relative; }
+  .conv > i.dot::after { content: ''; position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: #d4492f; }
+  .all { color: var(--bk-acc); font-weight: 600; font-size: 11px; margin: 2px 0 6px; }
+  .opt { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 12px; padding: 11px 12px; }
+  .opt small { display: block; color: #5c6479; }
+  .opt b { font-weight: 500; }
+  .opt.boxed { border: 1.5px solid var(--bk-ink); }
+  .browser.wide { width: 560px; }
+  .rf { padding: 22px 26px 24px; display: grid; gap: 8px; text-align: left; background: #fff; }
+  .rt { font-size: 18px; }
+  .stepper { display: flex; justify-content: space-between; margin: 6px 0 4px; position: relative; font-size: 11px; color: #5c6479; }
+  .stepper::before { content: ''; position: absolute; left: 16px; right: 16px; top: 9px; height: 2px; background: linear-gradient(90deg, var(--bk-acc) 30%, #d9dce4 30%); }
+  .stepper span { position: relative; display: grid; justify-items: center; gap: 4px; }
+  .stepper i { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 2px solid #d9dce4; font-style: normal; display: grid; place-items: center; font-size: 10px; }
+  .stepper .on { color: var(--bk-acc); font-weight: 600; }
+  .stepper .on i { border-color: var(--bk-acc); }
+  .info { border: 1px solid var(--bk-acc); border-radius: 8px; padding: 9px 12px; font-size: 11.5px; color: #3d4352; }
+  .info u, .alt { color: var(--bk-acc); }
+  .q { font-size: 13px; margin-top: 6px; }
+  .q .i { color: var(--bk-acc); font-weight: 400; }
+  .fld { display: flex; gap: 8px; }
+  .fld .sel, .fld .inp { border: 1.5px solid #c9cdd8; border-radius: 8px; padding: 8px 10px; font-size: 12px; }
+  .fld .inp { width: 200px; }
+  .fld .inp.short { width: 140px; }
+  .hint { color: #5c6479; font-size: 11px; margin-left: 64px; }
+  .alt { font-size: 12px; }
+  .rfacts { display: flex; align-items: center; gap: 18px; margin-top: 8px; }
+  .rfacts u { color: var(--bk-acc); font-size: 12px; }
+  .calls { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 760px; margin-inline: auto; text-align: left; font-size: 13px; }
+  .ch { font-weight: 600; margin: 0 0 10px; }
+  .ccol .ch + .chips2 { margin-bottom: 18px; }
+  .cbar { display: grid; gap: 4px; margin-bottom: 10px; }
+  .cbar i { display: block; height: 8px; border-radius: 4px; width: calc(var(--n) * 10%); background: var(--bk-acc); opacity: calc(.4 + var(--n) * .065); }
+  .chips2 { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips2 span { padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+  .c1 { background: #f6dcd6; } .c2 { background: #f4ead0; } .c3 { background: #dfe9dc; } .c4 { background: #dde3ef; }
+  .hyp { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; color: #3d4352; }
+  .term { width: 720px; border: 10px solid #26272c; border-radius: 22px; background: #fff; overflow: hidden; font: 12px/1.4 var(--sans); color: var(--bk-ink); text-align: left; box-shadow: 0 30px 60px -36px rgba(20, 33, 61, .5); }
+  .thead { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-bottom: 1px solid #e6e8ee; }
+  .thead b { font-size: 11px; letter-spacing: .02em; white-space: nowrap; }
+  .thead b, .tcard u, .li { color: var(--bk-ink); }
+  .srch { flex: 1; color: #6b7280; }
+  .usr { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .usr i, .cl i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--bk-soft); color: var(--bk-acc); font-size: 10px; font-weight: 600; }
+  .tbody { background: var(--bk-surf); padding: 14px; display: grid; gap: 12px; position: relative; }
+  .alert { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--bk-soft); border-radius: 8px; padding: 10px 12px; }
+  .alert small { display: block; color: #4a5160; }
+  .tcols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tcard { background: #fff; border-radius: 8px; padding: 12px; display: grid; gap: 8px; align-content: start; }
+  .th { display: flex; justify-content: space-between; align-items: baseline; }
+  .th b { font-size: 14px; }
+  .tcard u { color: var(--bk-acc); font-size: 11px; }
+  .cl { display: flex; gap: 8px; align-items: center; }
+  .cl i { width: 32px; height: 32px; }
+  .cl small, .tcard .sub { display: block; color: #5c6479; }
+  .li { display: flex; justify-content: space-between; border-bottom: 1px solid #eceef3; padding-bottom: 6px; color: var(--bk-acc) !important; }
+  .li span { color: var(--bk-ink); }
+  .assist { justify-self: end; background: var(--bk-acc); color: #fff; border-radius: 8px; padding: 8px 14px; font-weight: 600; }
+
   @media (max-width: 560px) {
     .road { grid-template-columns: 1fr; gap: 18px; }
+    .calls { grid-template-columns: 1fr; gap: 20px; }
 
     .clicks .row, .steps-vis .row { grid-template-columns: 1fr; gap: 6px; }
   }

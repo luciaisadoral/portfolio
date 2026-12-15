@@ -5,6 +5,7 @@ const c: CaseStudy = {
   order: 5,
   group: 'more',
   cover: 'analytics-chart',
+  coverMedia: { src: 'stream-hatchet/channel-analytics.png', alt: 'Stream Hatchet channel page: profile header, tabs for each analysis and the viewership module with date filter and key metrics.' },
   anonymized: false,
   en: {
     short: 'Stream Hatchet',
@@ -41,7 +42,7 @@ const c: CaseStudy = {
           'Users were overwhelmed by endless scrolls and struggled to segment viewership data for their reports. I re-architected layouts into modules with tab navigation, and designed a select-and-save tool to cut a segment of a viewership graph and export it.',
         ],
         visual: 'analytics-chart',
-        cap: 'Illustrative data.',
+        cap: 'Select-and-save segment tool, recreated with illustrative data.',
       },
       {
         k: 'Pilot',
@@ -92,7 +93,7 @@ const c: CaseStudy = {
           'Los usuarios se perdían en scrolls interminables y les costaba segmentar los datos de audiencia para sus informes. Reorganicé las pantallas en módulos con navegación por pestañas y diseñé una herramienta para seleccionar un tramo del gráfico de audiencia, guardarlo y exportarlo.',
         ],
         visual: 'analytics-chart',
-        cap: 'Datos ilustrativos.',
+        cap: 'Herramienta para seleccionar y guardar un segmento, recreada con datos ilustrativos.',
       },
       {
         k: 'Piloto',

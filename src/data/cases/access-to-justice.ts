@@ -5,6 +5,7 @@ const c: CaseStudy = {
   order: 6,
   group: 'more',
   cover: 'justice-search',
+  coverMedia: { src: 'access-to-justice/portal-light.png', alt: 'Home page of the Public Ministry portal of the Province of Buenos Aires: the three ministries with one clear action each.' },
   anonymized: false,
   en: {
     short: 'Access to justice',
@@ -40,8 +41,7 @@ const c: CaseStudy = {
         p: [
           'Interviews and personas, from legal professionals to citizens needing simple guidance, showed that people got lost in dead-end navigation. I reorganized the content around problem-trigger questions and turned the search bar into a helpful starting point.',
         ],
-        visual: 'justice-search',
-        cap: 'Illustrative recreation.',
+        media: [{ src: 'access-to-justice/portal-find.png', alt: 'Portal section that answers where to go: map of judicial offices, nearest offices, on-duty offices, case tracking and search.', caption: 'Navigation written as the questions people ask: where do I go, which office is nearest, how do I follow my case.' }],
       },
       {
         k: 'Accessibility',
@@ -51,6 +51,7 @@ const c: CaseStudy = {
           'A new design system with high-contrast options, more white space and full keyboard navigation.',
           'Light and dark modes optimized for readability.',
         ],
+        media: [{ src: 'access-to-justice/portal-dark.png', alt: 'The same portal home page in dark mode.', caption: 'Dark mode, designed with the same contrast and hierarchy as the light theme.' }],
       },
     ],
     reflection:
@@ -90,8 +91,7 @@ const c: CaseStudy = {
         p: [
           'Las entrevistas y los perfiles de usuario, desde profesionales del derecho hasta personas que necesitaban una orientación sencilla, mostraron que la gente se perdía en una navegación sin salida. Reorganicé el contenido en torno a preguntas concretas y convertí el buscador en un punto de partida útil.',
         ],
-        visual: 'justice-search',
-        cap: 'Recreación ilustrativa.',
+        media: [{ src: 'access-to-justice/portal-find.png', alt: 'Sección del portal que responde adónde ir: mapa de dependencias judiciales, dependencias más cercanas, de turno, seguimiento del proceso y buscador.', caption: 'Navegación escrita como las preguntas de la gente: adónde voy, cuál me queda más cerca, cómo sigo mi caso.' }],
       },
       {
         k: 'Accesibilidad',
@@ -101,6 +101,7 @@ const c: CaseStudy = {
           'Un nuevo sistema de diseño con opciones de alto contraste, más espacio en blanco y navegación completa por teclado.',
           'Modo claro y oscuro optimizados para la lectura.',
         ],
+        media: [{ src: 'access-to-justice/portal-dark.png', alt: 'La misma portada del portal en modo oscuro.', caption: 'Modo oscuro, con el mismo contraste y la misma jerarquía que el tema claro.' }],
       },
     ],
     reflection:

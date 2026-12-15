@@ -65,10 +65,11 @@ const c: CaseStudy = {
         k: 'Decision 1',
         h: 'A countdown people notice, and can use with any assistive technology',
         p: [
-          'Standard alerts were ignored because of banner blindness. I designed a high-contrast modal with a persistent 60-second countdown and two clear options: stay online or log out securely.',
+          'Standard alerts were ignored because of banner blindness. I designed a focused modal with a visible 60-second countdown, one primary action to keep the session and a secondary link to log out.',
           'The countdown is announced through a live region, focus moves into the dialog and returns afterwards, and decorative elements are hidden from screen readers.',
+          'Two details closed the loop: the page title changes to “Your session will end soon”, so the warning reaches people working in another tab, and if time runs out a clear end state offers one way back in.',
         ],
-        visual: 'session-modal',
+        visual: 'session-states',
       },
       {
         k: 'Decision 2',
@@ -157,10 +158,11 @@ const c: CaseStudy = {
         k: 'Decisión 1',
         h: 'Una cuenta atrás que se ve y se puede usar con cualquier tecnología de apoyo',
         p: [
-          'Las alertas estándar se ignoraban por ceguera a los banners. Diseñé un modal de alto contraste con una cuenta atrás persistente de 60 segundos y dos opciones claras: seguir conectado o cerrar sesión de forma segura.',
+          'Las alertas estándar se ignoraban por ceguera a los banners. Diseñé un modal centrado con una cuenta atrás visible de 60 segundos, una acción principal para mantener la sesión y un enlace secundario para cerrarla.',
           'La cuenta atrás se anuncia mediante una región live, el foco entra en el diálogo y vuelve después, y los elementos decorativos quedan ocultos para los lectores de pantalla.',
+          'Dos detalles cerraron el círculo: el título de la página cambia a «Tu sesión se cerrará pronto», para que el aviso llegue aunque estés en otra pestaña, y si se acaba el tiempo, un estado final claro ofrece una sola vía para volver a entrar.',
         ],
-        visual: 'session-modal',
+        visual: 'session-states',
       },
       {
         k: 'Decisión 2',

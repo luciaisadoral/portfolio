@@ -4,7 +4,7 @@ const c: CaseStudy = {
   slug: 'rfp-strategy',
   order: 4,
   group: 'featured',
-  cover: 'literacy-app',
+  cover: 'terminal',
   anonymized: true,
   en: {
     short: 'Enterprise proposals',
