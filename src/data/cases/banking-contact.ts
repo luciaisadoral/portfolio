@@ -113,8 +113,12 @@ const c: CaseStudy = {
       },
       {
         k: 'Next phase',
-        h: 'AI-assisted contact, designed to keep people in control',
-        p: ['With most queries being operational, the next phase introduces an AI assistant built on three principles.'],
+        h: 'AI triage that keeps people in control',
+        p: [
+          'With most queries being operational, the next phase adds an assistant that reads the message before it reaches a manager and answers in one of five ways: an emergency path to block the card or call straight away, self-service actions that solve the request, related FAQs, a request for more detail when the message is too vague, and a warning when documents are mentioned but not attached.',
+          'The customer can always start the conversation anyway, and if they leave, the message is kept for the rest of the session.',
+        ],
+        media: [{ src: 'banking/contact-ai-en.png', alt: 'Five “Before you continue” screens: emergency, operational, FAQs only, not enough information and missing attachment.', caption: 'Five outcomes of the AI triage, always with a way to reach a person.', scroll: true }],
         cards: [
           { t: 'High confidence only', d: 'The assistant proposes an answer only when it is confident.' },
           { t: 'Always optional', d: 'Customers can always reach their relationship manager instead.' },
@@ -272,8 +276,12 @@ const c: CaseStudy = {
       },
       {
         k: 'Siguiente fase',
-        h: 'Contacto asistido por IA, diseñado para que la persona tenga el control',
-        p: ['Como la mayoría de las consultas son operativas, la siguiente fase incorpora un asistente de IA basado en tres principios.'],
+        h: 'Triaje con IA que deja el control a la persona',
+        p: [
+          'Como la mayoría de las consultas son operativas, la siguiente fase incorpora un asistente que lee el mensaje antes de que llegue al gestor y responde de una de cinco formas: una vía de emergencia para anular la tarjeta o llamar al momento, operativas que resuelven la petición, FAQs relacionadas, una petición de más detalle cuando el mensaje es demasiado vago y un aviso cuando se mencionan documentos que no se han adjuntado.',
+          'El cliente siempre puede iniciar la conversación igualmente y, si se va, el mensaje se guarda durante la sesión.',
+        ],
+        media: [{ src: 'banking/contact-ai-es.png', alt: 'Cinco pantallas «Antes de continuar»: emergencia, operativa, solo FAQs, falta información y falta el adjunto.', caption: 'Cinco respuestas del triaje con IA, siempre con una vía para llegar a una persona.', scroll: true }],
         cards: [
           { t: 'Solo con alta confianza', d: 'El asistente propone una respuesta solo cuando tiene suficiente confianza.' },
           { t: 'Siempre opcional', d: 'El cliente puede ir directamente a su gestor cuando quiera.' },
