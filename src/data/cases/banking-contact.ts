@@ -39,8 +39,7 @@ const c: CaseStudy = {
         k: 'The journey today',
         h: 'One operational question, four channels and a customer who doesn’t come back',
         p: [
-          'Ana needs a certificate of account ownership. It’s a two-minute task, but she can’t find it in the app, so she writes to her manager. A day later there is no reply. On day two she calls the contact centre and explains everything again. If they solve it there, her NPS survives. If not, she tries to book an appointment, gives up after more than nine clicks and no slots, and goes to the branch, where she waits up to 40 minutes. The certificate arrives, but her NPS doesn’t recover.',
-          'Others skip all of this and go straight to the branch. Either way, questions that should be solved digitally end up crowding the branches.',
+          'A two-minute task that can’t be found in the app turns into four channels and three days. Every jump costs NPS, and repeated across thousands of customers, it fills the branches with tasks that belong in the app.',
         ],
         media: [{ src: 'banking/contact-journey-en.png', alt: 'Journey map of an operational question: day 0 message to the manager, day 1 no reply, day 2 contact centre and failed booking, day 3 branch with up to 40 minutes of waiting. An NPS line falls at every step. Six numbered pain points are linked to design decisions A to F, and a bottom lane shows the redesigned journey solved in minutes by AI triage.', caption: 'Current journey, pain points and the decision that answers each one.', scroll: true }],
       },
@@ -228,8 +227,7 @@ const c: CaseStudy = {
         k: 'El journey de hoy',
         h: 'Una consulta operativa, cuatro canales y un cliente que no vuelve',
         p: [
-          'Ana necesita el certificado de titularidad de su cuenta. Es un trámite de dos minutos, pero no lo encuentra en la app y escribe a su gestor. Al día siguiente no hay respuesta. El segundo día llama al contact center y vuelve a explicarlo todo. Si ahí se lo resuelven, su NPS se salva. Si no, intenta pedir cita, lo deja tras más de nueve clics y sin huecos, y va a la oficina, donde espera hasta 40 minutos. El certificado llega, pero su NPS ya no se recupera.',
-          'Otros se saltan todo esto y van directamente a la oficina. En cualquier caso, consultas que deberían resolverse en digital acaban saturando las oficinas.',
+          'Un trámite de dos minutos que no se encuentra en la app se convierte en cuatro canales y tres días. Cada salto resta NPS y, multiplicado por miles de clientes, llena las oficinas de gestiones que deberían resolverse en la app.',
         ],
         media: [{ src: 'banking/contact-journey-es.png', alt: 'Mapa del journey de una consulta operativa: día 0 mensaje al gestor, día 1 sin respuesta, día 2 contact center y cita fallida, día 3 oficina con hasta 40 minutos de espera. Una línea de NPS cae en cada paso. Seis puntos de dolor numerados enlazan con las decisiones de diseño A a F, y una franja inferior muestra el journey rediseñado, resuelto en minutos con el triaje con IA.', caption: 'Journey actual, puntos de dolor y la decisión que responde a cada uno.', scroll: true }],
       },
