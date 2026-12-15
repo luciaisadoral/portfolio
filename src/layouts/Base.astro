@@ -68,23 +68,67 @@ const section = path.startsWith('/about') ? 'about' : 'work';
     <header class="top">
       <div class="wrap bar">
         <a class="brand" href={home}>Lucía Lemos</a>
-        <nav aria-label={lang === 'en' ? 'Main' : 'Principal'}>
+        <nav class="desk" aria-label={lang === 'en' ? 'Main' : 'Principal'}>
           <a href={home} aria-current={section === 'work' ? 'page' : undefined}>{s.navWork}</a>
           <a href={localize('/about', lang)} aria-current={section === 'about' ? 'page' : undefined}>{s.navAbout}</a>
           <a href={`mailto:${email}`}>{s.navContact}</a>
           <a class="lang" href={localize(path, other)} hreflang={other} lang={other} aria-label={`${s.switchShort}, ${s.switchLabel}`}>{s.switchShort}</a>
         </nav>
+        <div class="mob">
+          <a class="lang" href={localize(path, other)} hreflang={other} lang={other} aria-label={`${s.switchShort}, ${s.switchLabel}`}>{s.switchShort}</a>
+          <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label={lang === 'en' ? 'Menu' : 'Menú'}>
+            <span class="bars" aria-hidden="true"><i></i><i></i></span>
+          </button>
+        </div>
       </div>
+      <nav id="menu" class="sheet" aria-label={lang === 'en' ? 'Main' : 'Principal'} hidden>
+        <div class="wrap">
+          <a href={home} aria-current={section === 'work' ? 'page' : undefined}>{s.navWork}</a>
+          <a href={localize('/about', lang)} aria-current={section === 'about' ? 'page' : undefined}>{s.navAbout}</a>
+          <a href={`mailto:${email}`}>{s.navContact}</a>
+          {linkedin && <a href={linkedin} rel="me">LinkedIn <span aria-hidden="true">↗</span></a>}
+        </div>
+      </nav>
     </header>
+    <script is:inline>
+      (() => {
+        const btn = document.querySelector('.menu-btn'), sheet = document.getElementById('menu');
+        if (!btn || !sheet) return;
+        const set = (open) => { btn.setAttribute('aria-expanded', String(open)); sheet.hidden = !open; document.documentElement.classList.toggle('menu-open', open); };
+        btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) { set(false); btn.focus(); } });
+        sheet.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+        matchMedia('(min-width: 901px)').addEventListener('change', (m) => { if (m.matches) set(false); });
+      })();
+    </script>
     <style>
       .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); }
       .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
       .brand { font-family: var(--serif); font-size: 19px; text-decoration: none; white-space: nowrap; }
-      nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); }
-      nav a { text-decoration: none; color: var(--muted); padding-block: 12px; white-space: nowrap; transition: color .15s; }
+      nav.desk { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); }
+      nav a { text-decoration: none; color: var(--muted); white-space: nowrap; transition: color .15s; }
+      nav.desk a { padding-block: 12px; }
       nav a:hover, nav a[aria-current] { color: var(--ink); }
-      .lang { color: var(--ink) !important; }
-      @media (max-width: 400px) { .brand { font-size: 18px; } nav { gap: 14px; } nav a { font-size: 14px; } }
+      .lang { color: var(--ink) !important; text-decoration: none; }
+      .mob { display: none; align-items: center; gap: 4px; }
+      .mob .lang { padding: 12px; font-size: 15px; }
+      .menu-btn { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; padding: 0; cursor: pointer; color: var(--ink); margin-right: -10px; }
+      .bars { width: 20px; height: 10px; position: relative; display: block; }
+      .bars i { position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; border-radius: 1px; transition: transform .25s, top .25s; }
+      .bars i:first-child { top: 0; } .bars i:last-child { top: 8.5px; }
+      [aria-expanded="true"] .bars i:first-child { top: 4.25px; transform: rotate(45deg); }
+      [aria-expanded="true"] .bars i:last-child { top: 4.25px; transform: rotate(-45deg); }
+      .sheet { border-top: 1px solid var(--line); background: var(--bg); height: calc(100dvh - 64px); overflow-y: auto; }
+      .sheet .wrap { display: grid; padding-block: 12px 32px; }
+      .sheet a { font-family: var(--serif); font-size: 30px; letter-spacing: -0.015em; line-height: 1.2; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+      .sheet a[aria-current] { color: var(--muted); }
+      .sheet a span { font-family: var(--sans); font-size: 18px; color: var(--muted); }
+      :global(html.menu-open) { overflow: hidden; }
+      @media (max-width: 900px) {
+        nav.desk { display: none; }
+        .mob { display: flex; }
+      }
+      @media (min-width: 901px) { .sheet { display: none !important; } }
     </style>
 
     <main id="main"><slot /></main>
