@@ -22,7 +22,7 @@ const s = t(lang);
   <section class="intro wrap">
     <img src="/photo-portrait.jpg" alt="Lucía Lemos" width="56" height="56" />
     <h1 class="say">
-      <span class="role"><span class="dim">Lucía Lemos Badenas ·</span> {s.introRole} <span class="dim">· Barcelona</span></span>
+      <span class="role">{s.introRole} <span class="dim">· Barcelona</span></span>
       <span class="stmt">{s.introStatement}</span>
     </h1>
     <p class="ctas">
@@ -42,7 +42,7 @@ const s = t(lang);
 <style>
   .intro { display: grid; justify-items: center; text-align: center; padding-block: clamp(56px, 9vw, 112px) clamp(48px, 7vw, 88px); }
   .intro img { width: 56px; height: 56px; object-fit: cover; object-position: 55% 35%; border-radius: 6px; margin-bottom: 22px; }
-  .say { margin: 0; display: grid; justify-items: center; gap: 12px; font-weight: 400; }
+  .say { margin: 0; display: grid; justify-items: center; gap: 14px; font-weight: 400; }
   .role { font-family: var(--sans); font-size: var(--fs-small); font-weight: 500; color: var(--ink); }
   .dim { color: var(--muted); font-weight: 400; }
   .stmt { font-family: var(--serif); font-size: clamp(19px, 1.8vw, 22px); line-height: 1.38; letter-spacing: -0.005em; max-width: 48ch; text-wrap: balance; }
