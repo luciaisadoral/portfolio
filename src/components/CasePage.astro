@@ -57,6 +57,12 @@ const uiW: Record<string, number> = { 'contact-before-after': 560, 'contact-hub'
             {sec.list && <ul class="ls">{sec.list.map((li) => <li>{li}</li>)}</ul>}
             {sec.stats && <div class="mets">{sec.stats.map((m) => <div><b>{m.v}</b><span>{m.l}</span></div>)}</div>}
             {sec.steps && <ol class="steps">{sec.steps.map((st) => <li><b>{st.t}</b><span>{st.d}</span></li>)}</ol>}
+            {sec.table && (
+              <table class="tbl">
+                <thead><tr>{sec.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+                <tbody>{sec.table.rows.map((r) => <tr>{r.map((c, i) => i === 0 ? <th scope="row">{c}</th> : <td data-label={sec.table!.head[i]}>{c}</td>)}</tr>)}</tbody>
+              </table>
+            )}
             {sec.cards && <dl class="cards">{sec.cards.map((cd) => <div><dt>{cd.t}</dt><dd>{cd.d}</dd></div>)}</dl>}
           </div>
         </div>
@@ -136,6 +142,20 @@ const uiW: Record<string, number> = { 'contact-before-after': 560, 'contact-hub'
   .steps span, .cards dd { color: var(--muted); }
   .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
   .cards dd { margin: 4px 0 0; line-height: 1.6; }
+  .txt:has(.tbl) { max-width: none; }
+  .tbl { width: 100%; border-collapse: collapse; margin-top: var(--sp-group); font-size: 15px; line-height: 1.5; }
+  .tbl th, .tbl td { text-align: left; vertical-align: top; padding: 14px 16px 14px 0; border-top: 1px solid var(--line); }
+  .tbl thead th { border-top: 0; font-size: var(--fs-eyebrow); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-bottom: 10px; }
+  .tbl tbody th { font-weight: 500; width: 24%; }
+  .tbl td { color: var(--muted); }
+  .tbl td:nth-child(2) { width: 12%; }
+  @media (max-width: 720px) {
+    .tbl thead { display: none; }
+    .tbl tr { display: block; padding: 14px 0; border-top: 1px solid var(--line); }
+    .tbl th, .tbl td { display: block; border: 0; padding: 2px 0; width: auto !important; }
+    .tbl tbody th { margin-bottom: 4px; }
+    .tbl td::before { content: attr(data-label) ': '; color: var(--ink); }
+  }
   .fig { margin: clamp(40px, 5vw, 56px) auto 0; }
   .refl { font-family: var(--serif); font-size: var(--fs-h2); letter-spacing: -0.015em; line-height: 1.35; }
   .next { margin-top: var(--sp-sec); padding-top: var(--sp-group); border-top: 1px solid var(--line); display: grid; gap: 12px; }

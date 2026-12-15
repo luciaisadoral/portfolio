@@ -36,12 +36,23 @@ const c: CaseStudy = {
     ],
     sections: [
       {
-        k: 'Context',
-        media: [{ src: 'banking/contact-before-after-en.png', alt: 'Before: scattered contact options with no hierarchy. After: one entry point with the next action first.', caption: 'Before and after, simplified and anonymized.' }],
-        h: 'Contact was busy, and customers kept getting stuck',
+        k: 'The journey today',
+        h: 'One operational question, four channels and a customer who doesn’t come back',
         p: [
-          'Contact options were scattered and hidden one level deep. Messages were slow and attachments got lost in chats. Booking a branch visit took so long that many customers gave up.',
-          'Most of this traffic came from the app and most queries were simple. The cost was frustrated customers, overloaded relationship managers and a rising cost-to-serve.',
+          'Ana needs a certificate of account ownership. It’s a two-minute task, but she can’t find it in the app, so she writes to her manager. A day later there is no reply. On day two she calls the contact centre and explains everything again. If they solve it there, her NPS survives. If not, she tries to book an appointment, gives up after more than nine clicks and no slots, and goes to the branch, where she waits up to 40 minutes. The certificate arrives, but her NPS doesn’t recover.',
+          'Others skip all of this and go straight to the branch. Either way, questions that should be solved digitally end up crowding the branches.',
+        ],
+        media: [{ src: 'banking/contact-journey-en.png', alt: 'Journey map of an operational question: day 0 message to the manager, day 1 no reply, day 2 contact centre and failed booking, day 3 branch with up to 40 minutes of waiting. An NPS line falls at every step. Six numbered pain points are linked to design decisions A to F, and a bottom lane shows the redesigned journey solved in minutes by AI triage.', caption: 'Current journey, pain points and the decision that answers each one.', scroll: true }],
+      },
+      {
+        k: 'Why it matters',
+        h: 'What the customer needs, and what the business needs',
+        p: ['Job to be done: when I have an operational problem, I want to solve it from the app right away, so I don’t have to wait for a reply or go to the branch.'],
+        cards: [
+          { t: 'Lower cost-to-serve', d: 'Every hop to the phone or the branch costs more than solving it in the app.' },
+          { t: 'Free up managers', d: 'Simple operational messages take time away from advice and sales.' },
+          { t: 'Branch capacity', d: 'Digital tasks in the queue push out the visits that need a person.' },
+          { t: 'Protect NPS', d: 'Waiting more than 3 days and switching channels are what make it fall.' },
         ],
         stats: [
           { v: '>1 in 10', l: 'app users visit Contact every month' },
@@ -64,15 +75,15 @@ const c: CaseStudy = {
         ],
       },
       {
-        k: 'Decision 1',
+        k: 'Decision A · pain points 1 and 3',
         h: 'Everything in one place, next action first',
         p: [
           'Customers didn’t know which channel to use, so they jumped between them. I centralized messages, calls and appointments in one section, with recent conversations and upcoming appointments in the first scroll and self-service always visible.',
         ],
-        media: [{ src: 'banking/contact-hub-en.png', alt: 'Contact hub: manager, quick actions, notifications, conversations, other options and help.', caption: 'Contact hub: quick actions, the next appointment and ongoing conversations in one place.' }],
+        media: [{ src: 'banking/contact-before-after-en.png', alt: 'Before: scattered contact options with no hierarchy. After: one entry point with the next action first.', caption: 'Before and after, simplified and anonymized.' }, { src: 'banking/contact-hub-en.png', alt: 'Contact hub: manager, quick actions, notifications, conversations, other options and help.', caption: 'Contact hub: quick actions, the next appointment and ongoing conversations in one place.' }],
       },
       {
-        k: 'Decision 2',
+        k: 'Decision B · pain point 2',
         h: 'Messages that solve, not just collect',
         p: [
           'Simple tasks were stuck in slow chats. A topic selector suggests FAQs before the message is sent, deep links take customers straight to the task, and conversations support documents and voice notes, with a documents section in each chat.',
@@ -80,7 +91,7 @@ const c: CaseStudy = {
         media: [{ src: 'banking/contact-messages-en.png', alt: 'Topic selector with FAQ suggestion, new conversation with attachment, chat with a voice note, and voice recording.', scroll: true, caption: 'Topic first, FAQ suggestion, attachments and voice notes.' }],
       },
       {
-        k: 'Decision 3',
+        k: 'Decision C · pain point 4',
         h: 'Appointments in 4 clicks',
         p: [
           'The old flow took 9+ clicks and lost one in four customers. The new flow lets customers book with their own manager or any available one, choose phone, video or branch, and get confirmations and reminders.',
@@ -88,13 +99,7 @@ const c: CaseStudy = {
         media: [{ src: 'banking/contact-appointments-en.png', alt: 'Appointment type, time slots with your manager, slots with any manager, and confirmation.', scroll: true, caption: 'Type, manager and time, confirmation. Dots mark slots with your own manager.' }],
       },
       {
-        k: 'Closing the loop',
-        h: 'After the appointment, a quick rating',
-        p: ['Upcoming and past appointments live in one list, and every past appointment can be rated in three short questions: were your doubts solved, was it on time, and how was the service. One honest option matters most: “the manager didn’t show up”.'],
-        media: [{ src: 'banking/contact-after-en.png', alt: 'Appointments list with next and past appointments, and the rating form.', caption: 'Appointment history and rating.' }],
-      },
-      {
-        k: 'In the branch',
+        k: 'Decision D · pain point 5',
         h: 'Fewer queues for customers who arrive without an appointment',
         p: [
           'I designed the in-branch flow: a kiosk with keyword highlights and accessible input, two ticket types (appointment and walk-in) and a queue screen, all in three languages.',
@@ -102,17 +107,13 @@ const c: CaseStudy = {
         media: [{ src: 'banking/contact-branch-en.png', alt: 'Branch kiosk, appointment ticket and queue screen.', caption: 'Kiosk, ticket and queue screen, in three languages.' }],
       },
       {
-        k: 'Impact',
-        h: 'Shipping, and measuring what matters',
-        p: ['The new experience is rolling out in production, with appointment booking already down from 9+ clicks to 4. Success is tracked on three fronts.'],
-        cards: [
-          { t: 'Customers', d: 'Task completion, first-contact resolution and satisfaction.' },
-          { t: 'Operations', d: 'Fewer simple messages to managers, less channel hopping and lower cost per interaction.' },
-          { t: 'Future readiness', d: 'Share of queries solved through self-service.' },
-        ],
+        k: 'Decision E · pain point 6',
+        h: 'After the appointment, a quick rating',
+        p: ['Upcoming and past appointments live in one list, and every past appointment can be rated in three short questions: were your doubts solved, was it on time, and how was the service. One honest option matters most: “the manager didn’t show up”.'],
+        media: [{ src: 'banking/contact-after-en.png', alt: 'Appointments list with next and past appointments, and the rating form.', caption: 'Appointment history and rating.' }],
       },
       {
-        k: 'Next phase',
+        k: 'Decision F · next phase · pain point 1',
         h: 'AI triage that keeps people in control',
         p: [
           'With most queries being operational, the next phase adds an assistant that reads the message before it reaches a manager and answers in one of five ways: an emergency path to block the card or call straight away, self-service actions that solve the request, related FAQs, a request for more detail when the message is too vague, and a warning when documents are mentioned but not attached.',
@@ -123,6 +124,31 @@ const c: CaseStudy = {
           { t: 'High confidence only', d: 'The assistant proposes an answer only when it is confident.' },
           { t: 'Always optional', d: 'Customers can always reach their relationship manager instead.' },
           { t: 'Immediate escalation', d: 'Urgent cases go to a person straight away.' },
+        ],
+      },
+      {
+        k: 'From decision to KPI',
+        h: 'How each decision feeds the metrics the business tracks',
+        table: {
+          head: ['Decision', 'Pain point', 'KPI it moves', 'Business goal'],
+          rows: [
+            ['A · Everything in one place', '1, 3', 'Channel hops per query; questions solved inside Contact', 'NPS'],
+            ['B · Complete messages', '2', 'Manager reply time (SLA); first-contact resolution', 'Free up managers'],
+            ['C · 4 clicks, any manager', '4', 'Booking completion; clicks from 9+ to 4; available slots', 'Commercial capacity'],
+            ['D · Kiosk, ticket and queue', '5', 'Branch waiting time; appointments versus walk-ins', 'Branch capacity'],
+            ['E · Rating', '6', 'Satisfaction and punctuality per appointment', 'NPS'],
+            ['F · AI triage', '1', 'Share solved through self-service; operational messages to managers', 'Lower cost-to-serve'],
+          ],
+        },
+      },
+      {
+        k: 'Impact',
+        h: 'Shipping, and measuring what matters',
+        p: ['The new experience is rolling out in production, with appointment booking already down from 9+ clicks to 4. Success is tracked on three fronts.'],
+        cards: [
+          { t: 'Customers', d: 'Task completion, first-contact resolution and satisfaction.' },
+          { t: 'Operations', d: 'Fewer simple messages to managers, less channel hopping and lower cost per interaction.' },
+          { t: 'Future readiness', d: 'Share of queries solved through self-service.' },
         ],
       },
       {
@@ -199,12 +225,23 @@ const c: CaseStudy = {
     ],
     sections: [
       {
-        k: 'Contexto',
-        media: [{ src: 'banking/contact-before-after-es.png', alt: 'Antes: opciones de contacto dispersas y sin jerarquía. Después: un único punto de entrada con la siguiente acción primero.', caption: 'Antes y después, simplificado y anonimizado.' }],
-        h: 'La sección de Contacto tenía mucho tráfico y los clientes se quedaban atascados',
+        k: 'El journey de hoy',
+        h: 'Una consulta operativa, cuatro canales y un cliente que no vuelve',
         p: [
-          'Las opciones de contacto estaban dispersas y escondidas en un segundo nivel. Los mensajes eran lentos y los adjuntos se perdían en los chats. Reservar una visita a la oficina costaba tanto que muchos clientes lo dejaban a medias.',
-          'Casi todo ese tráfico llegaba desde la app y la mayoría de las consultas eran sencillas. El coste: clientes frustrados, gestores saturados y un coste de atención cada vez mayor.',
+          'Ana necesita el certificado de titularidad de su cuenta. Es un trámite de dos minutos, pero no lo encuentra en la app y escribe a su gestor. Al día siguiente no hay respuesta. El segundo día llama al contact center y vuelve a explicarlo todo. Si ahí se lo resuelven, su NPS se salva. Si no, intenta pedir cita, lo deja tras más de nueve clics y sin huecos, y va a la oficina, donde espera hasta 40 minutos. El certificado llega, pero su NPS ya no se recupera.',
+          'Otros se saltan todo esto y van directamente a la oficina. En cualquier caso, consultas que deberían resolverse en digital acaban saturando las oficinas.',
+        ],
+        media: [{ src: 'banking/contact-journey-es.png', alt: 'Mapa del journey de una consulta operativa: día 0 mensaje al gestor, día 1 sin respuesta, día 2 contact center y cita fallida, día 3 oficina con hasta 40 minutos de espera. Una línea de NPS cae en cada paso. Seis puntos de dolor numerados enlazan con las decisiones de diseño A a F, y una franja inferior muestra el journey rediseñado, resuelto en minutos con el triaje con IA.', caption: 'Journey actual, puntos de dolor y la decisión que responde a cada uno.', scroll: true }],
+      },
+      {
+        k: 'Por qué importa',
+        h: 'Lo que necesita el cliente y lo que necesita el negocio',
+        p: ['Job to be done: cuando tengo un problema operativo, quiero resolverlo desde la app en el momento, para no tener que esperar una respuesta ni ir a la oficina.'],
+        cards: [
+          { t: 'Menor coste de atención', d: 'Cada salto al teléfono o a la oficina cuesta más que resolverlo en la app.' },
+          { t: 'Liberar a los gestores', d: 'Los mensajes operativos sencillos les quitan tiempo de asesoramiento y venta.' },
+          { t: 'Capacidad de las oficinas', d: 'Los trámites digitales en la cola desplazan las visitas que sí necesitan a una persona.' },
+          { t: 'Proteger el NPS', d: 'Esperar más de 3 días y cambiar de canal es lo que lo hace caer.' },
         ],
         stats: [
           { v: '>1 de 10', l: 'usuarios de la app visitan Contacto cada mes' },
@@ -227,15 +264,15 @@ const c: CaseStudy = {
         ],
       },
       {
-        k: 'Decisión 1',
+        k: 'Decisión A · dolores 1 y 3',
         h: 'Todo en un mismo lugar, con la siguiente acción primero',
         p: [
           'El cliente no sabía qué canal usar y saltaba de uno a otro. Centralicé mensajes, llamadas y citas en una sola sección, con las conversaciones recientes y la próxima cita en el primer scroll y la autogestión siempre visible.',
         ],
-        media: [{ src: 'banking/contact-hub-es.png', alt: 'Hub de contacto: gestora, acciones rápidas, notificaciones, conversaciones, otras opciones y ayuda.', caption: 'Hub de contacto: acciones rápidas, la próxima cita y las conversaciones abiertas en un mismo lugar.' }],
+        media: [{ src: 'banking/contact-before-after-es.png', alt: 'Antes: opciones de contacto dispersas y sin jerarquía. Después: un único punto de entrada con la siguiente acción primero.', caption: 'Antes y después, simplificado y anonimizado.' }, { src: 'banking/contact-hub-es.png', alt: 'Hub de contacto: gestora, acciones rápidas, notificaciones, conversaciones, otras opciones y ayuda.', caption: 'Hub de contacto: acciones rápidas, la próxima cita y las conversaciones abiertas en un mismo lugar.' }],
       },
       {
-        k: 'Decisión 2',
+        k: 'Decisión B · dolor 2',
         h: 'Mensajes que resuelven, no que solo recogen',
         p: [
           'Las gestiones sencillas se atascaban en chats lentos. Un selector de tema sugiere FAQs antes de enviar el mensaje, los deep links llevan directamente a la gestión y las conversaciones admiten documentos y notas de voz, con una sección de documentos en cada chat.',
@@ -243,7 +280,7 @@ const c: CaseStudy = {
         media: [{ src: 'banking/contact-messages-es.png', alt: 'Selector de tema con sugerencia de FAQ, nueva conversación con adjunto, chat con nota de voz y grabación de voz.', scroll: true, caption: 'Primero el tema, sugerencia de FAQ, adjuntos y notas de voz.' }],
       },
       {
-        k: 'Decisión 3',
+        k: 'Decisión C · dolor 4',
         h: 'Citas en 4 clics',
         p: [
           'El flujo anterior necesitaba más de 9 clics y perdía a uno de cada cuatro clientes. El nuevo permite reservar con tu gestor o con cualquiera disponible, elegir teléfono, vídeo u oficina, y recibir confirmación y recordatorios.',
@@ -251,13 +288,7 @@ const c: CaseStudy = {
         media: [{ src: 'banking/contact-appointments-es.png', alt: 'Tipo de cita, horarios con tu gestora, horarios con cualquier gestor y confirmación.', scroll: true, caption: 'Tipo, gestor y hora, confirmación. Los puntos marcan los huecos con tu propia gestora.' }],
       },
       {
-        k: 'Cerrar el círculo',
-        h: 'Después de la cita, una valoración rápida',
-        p: ['Las citas próximas y pasadas están en una sola lista, y cada cita pasada se puede valorar con tres preguntas cortas: si se resolvieron las dudas, si fue puntual y cómo fue la atención. Una opción honesta es clave: «el gestor no se presentó».'],
-        media: [{ src: 'banking/contact-after-es.png', alt: 'Lista de citas con la próxima y las anteriores, y el formulario de valoración.', caption: 'Historial de citas y valoración.' }],
-      },
-      {
-        k: 'En la oficina',
+        k: 'Decisión D · dolor 5',
         h: 'Menos colas para quien llega sin cita',
         p: [
           'Diseñé el flujo en oficina: un quiosco con palabras clave destacadas y entrada accesible, dos tipos de ticket (cita y sin cita) y una pantalla de turnos, todo en tres idiomas.',
@@ -265,17 +296,13 @@ const c: CaseStudy = {
         media: [{ src: 'banking/contact-branch-es.png', alt: 'Quiosco de oficina, ticket de cita y pantalla de turnos.', caption: 'Quiosco, ticket y pantalla de turnos, en tres idiomas.' }],
       },
       {
-        k: 'Impacto',
-        h: 'En producción, midiendo lo que importa',
-        p: ['La nueva experiencia está en despliegue en producción y reservar una cita ya pasó de más de 9 clics a 4. El éxito se mide en tres frentes.'],
-        cards: [
-          { t: 'Clientes', d: 'Finalización de tareas, resolución en el primer contacto y satisfacción.' },
-          { t: 'Operación', d: 'Menos mensajes sencillos a los gestores, menos saltos entre canales y menor coste por interacción.' },
-          { t: 'Preparación para el futuro', d: 'Porcentaje de consultas resueltas por autogestión.' },
-        ],
+        k: 'Decisión E · dolor 6',
+        h: 'Después de la cita, una valoración rápida',
+        p: ['Las citas próximas y pasadas están en una sola lista, y cada cita pasada se puede valorar con tres preguntas cortas: si se resolvieron las dudas, si fue puntual y cómo fue la atención. Una opción honesta es clave: «el gestor no se presentó».'],
+        media: [{ src: 'banking/contact-after-es.png', alt: 'Lista de citas con la próxima y las anteriores, y el formulario de valoración.', caption: 'Historial de citas y valoración.' }],
       },
       {
-        k: 'Siguiente fase',
+        k: 'Decisión F · siguiente fase · dolor 1',
         h: 'Triaje con IA que deja el control a la persona',
         p: [
           'Como la mayoría de las consultas son operativas, la siguiente fase incorpora un asistente que lee el mensaje antes de que llegue al gestor y responde de una de cinco formas: una vía de emergencia para anular la tarjeta o llamar al momento, operativas que resuelven la petición, FAQs relacionadas, una petición de más detalle cuando el mensaje es demasiado vago y un aviso cuando se mencionan documentos que no se han adjuntado.',
@@ -286,6 +313,31 @@ const c: CaseStudy = {
           { t: 'Solo con alta confianza', d: 'El asistente propone una respuesta solo cuando tiene suficiente confianza.' },
           { t: 'Siempre opcional', d: 'El cliente puede ir directamente a su gestor cuando quiera.' },
           { t: 'Escalado inmediato', d: 'Los casos urgentes pasan a una persona al momento.' },
+        ],
+      },
+      {
+        k: 'De la decisión al KPI',
+        h: 'Cómo cada decisión alimenta las métricas que sigue el negocio',
+        table: {
+          head: ['Decisión', 'Dolor', 'KPI que mueve', 'Objetivo de negocio'],
+          rows: [
+            ['A · Todo en un lugar', '1, 3', 'Saltos de canal por consulta; consultas resueltas dentro de Contacto', 'NPS'],
+            ['B · Mensajes completos', '2', 'Tiempo de respuesta del gestor (SLA); resolución en el primer contacto', 'Liberar a los gestores'],
+            ['C · 4 clics, cualquier gestor', '4', 'Reservas completadas; clics de 9+ a 4; huecos disponibles', 'Capacidad comercial'],
+            ['D · Quiosco, ticket y turnos', '5', 'Tiempo de espera en oficina; citas frente a visitas sin cita', 'Capacidad de las oficinas'],
+            ['E · Valoración', '6', 'Satisfacción y puntualidad por cita', 'NPS'],
+            ['F · Triaje con IA', '1', 'Consultas resueltas por autoservicio; mensajes operativos a gestores', 'Menor coste de atención'],
+          ],
+        },
+      },
+      {
+        k: 'Impacto',
+        h: 'En producción, midiendo lo que importa',
+        p: ['La nueva experiencia está en despliegue en producción y reservar una cita ya pasó de más de 9 clics a 4. El éxito se mide en tres frentes.'],
+        cards: [
+          { t: 'Clientes', d: 'Finalización de tareas, resolución en el primer contacto y satisfacción.' },
+          { t: 'Operación', d: 'Menos mensajes sencillos a los gestores, menos saltos entre canales y menor coste por interacción.' },
+          { t: 'Preparación para el futuro', d: 'Porcentaje de consultas resueltas por autogestión.' },
         ],
       },
       {

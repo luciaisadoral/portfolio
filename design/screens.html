@@ -411,6 +411,50 @@ const aiAttach = () => phone(`<div class="body">${bt(`${userMsg(T('Here are the 
   <div class="t" style="margin:20px 0 10px">${T('How do you want to continue?', '¿Cómo quieres continuar?')}</div>
   <div class="stack">${act('clip', T('Attach documents', 'Adjuntar documentos'))}${act('send', T('Start without documents', 'Iniciar sin documentos'))}</div>`)}</div>`);
 
+
+/* ---------- Journey board ---------- */
+const journey = () => {
+  const cols = [
+    { k: T('Day 0 · App', 'Día 0 · App'), a: T('Looks for how to download the certificate. Can’t find it, so she writes to her manager.', 'Busca cómo descargar el certificado. No lo encuentra y escribe a su gestor.'), q: T('“They’ll send it today.”', '«Seguro que me lo mandan hoy.»'), y: 40, dots: [[1, T('The task is hard to find, so it becomes a message', 'La operativa no se encuentra y se convierte en mensaje')]], dec: [['A', T('Everything in one place', 'Todo en un lugar')], ['F', T('AI triage', 'Triaje con IA')]] },
+    { k: T('Day 1 · Waiting', 'Día 1 · Espera'), a: T('No reply. The message lacked the details the manager needed.', 'Sin respuesta. Al mensaje le faltaba lo que el gestor necesitaba.'), q: T('“Did anyone read it?”', '«¿Lo habrá leído?»'), y: 80, dots: [[2, T('No reply: past 3 days, NPS drops', 'Sin respuesta: pasados 3 días, el NPS cae')]], dec: [['B', T('Complete messages', 'Mensajes completos')]] },
+    { k: T('Day 2 · Contact centre', 'Día 2 · Contact center'), a: T('Calls the contact centre and explains everything again.', 'Llama al contact center y vuelve a explicarlo todo.'), q: T('“I already explained this.”', '«Esto ya lo expliqué.»'), y: 105, fork: true, dots: [[3, T('Channel hopping: she repeats her case', 'Salto de canal: repite su caso')]], dec: [['A', T('Fewer reasons to jump', 'Menos motivos para saltar')]] },
+    { k: T('Day 2 · Appointment', 'Día 2 · Cita'), a: T('Tries to book: 9+ clicks and no slots with her manager. Gives up.', 'Intenta pedir cita: más de 9 clics y sin huecos con su gestor. Lo deja.'), q: T('“I’ll just go in.”', '«Mejor voy y ya.»'), y: 150, dots: [[4, T('1 in 4 bookings abandoned', '1 de cada 4 reservas abandonadas')]], dec: [['C', T('4 clicks, any manager', '4 clics, cualquier gestor')]] },
+    { k: T('Day 3 · Branch', 'Día 3 · Oficina'), a: T('Up to 40 minutes in a queue mixed with walk-ins. Solved, but late.', 'Hasta 40 minutos de cola junto a quien llega sin cita. Resuelto, pero tarde.'), q: T('“This was a two-minute task.”', '«Esto era un trámite.»'), y: 172, dots: [[5, T('Branches crowded with digital tasks', 'Oficinas saturadas de trámites digitales')], [6, T('Nobody asks how it went', 'Nadie pregunta cómo fue')]], dec: [['D', T('Kiosk, ticket, queue', 'Quiosco, ticket, turnos')], ['E', T('Rating', 'Valoración')]] },
+  ];
+  const CW = 270, X0 = 200, W = X0 + cols.length * CW + 40;
+  const pts = cols.map((c, i) => [X0 + i * CW + CW / 2, c.y]);
+  const line = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0]},${p[1] + 20}`).join(' ');
+  const lab = (t, y, h) => `<div style="position:absolute;left:0;top:${y}px;width:170px;height:${h}px;display:flex;align-items:flex-start;padding-top:${h === 44 ? 14 : 4}px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)">${t}</div>`;
+  const R = { head: 0, act: 68, q: 176, nps: 236, pain: 476, dec: 616, end: 730 };
+  return `<div style="position:relative;width:${W}px;height:${R.end + 210}px;background:#fff;border-radius:24px;padding:0;box-shadow:0 0 0 1px rgba(20,16,40,.06),0 40px 80px -40px rgba(40,30,80,.3)"><div style="position:absolute;inset:44px 40px 40px 40px">
+    ${lab(T('Moment', 'Momento'), R.head, 44)}${lab(T('What Ana does', 'Qué hace Ana'), R.act, 120)}${lab(T('What she thinks', 'Qué piensa'), R.q, 52)}${lab(T('NPS', 'NPS'), R.nps + 6, 220)}${lab(T('Pain points', 'Puntos de dolor'), R.pain, 130)}${lab(T('Design decision', 'Decisión de diseño'), R.dec, 90)}
+    ${cols.map((c, i) => {
+      const x = 160 + i * CW;
+      return `<div style="position:absolute;left:${x}px;top:${R.head}px;width:${CW - 16}px;height:44px;border-radius:10px;display:flex;align-items:center;padding:0 14px;font-weight:650;font-size:16px;${i >= 2 ? 'background:var(--danger-bg);color:#8E2A18' : 'background:var(--bg);color:var(--ink)'}">${c.k}</div>
+      <div style="position:absolute;left:${x}px;top:${R.act}px;width:${CW - 30}px;font-size:16px;line-height:24px;color:var(--ink)">${c.a}</div>
+      <div style="position:absolute;left:${x}px;top:${R.q}px;width:${CW - 30}px;font-size:15px;line-height:22px;color:var(--ink-2);font-style:italic">${c.q}</div>
+      <div style="position:absolute;left:${x}px;top:${R.pain}px;width:${CW - 24}px;display:grid;gap:10px">${c.dots.map(([n, t]) => `<div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;width:28px;height:28px;border-radius:50%;background:var(--danger);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px">${n}</span><span style="font-size:15px;line-height:21px;padding-top:3px">${t}</span></div>`).join('')}</div>
+      <div style="position:absolute;left:${x}px;top:${R.dec}px;width:${CW - 24}px;display:grid;gap:8px">${c.dec.map(([l, t]) => `<div style="display:flex;gap:10px;align-items:center;background:var(--brand-50);border-radius:10px;padding:8px 10px"><span style="flex:none;width:26px;height:26px;border-radius:7px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px">${l}</span><span style="font-size:14px;font-weight:600;color:var(--brand-700)">${t}</span></div>`).join('')}</div>`;
+    }).join('')}
+    <svg style="position:absolute;left:-40px;top:${R.nps}px" width="${W}" height="230" viewBox="0 0 ${W} 230">
+      <line x1="200" y1="0" x2="200" y2="210" stroke="var(--line)"/><line x1="200" y1="210" x2="${W - 60}" y2="210" stroke="var(--line)"/>
+      <text x="208" y="16" font-size="12" fill="var(--ink-3)">${T('High', 'Alto')}</text><text x="208" y="202" font-size="12" fill="var(--ink-3)">${T('Low', 'Bajo')}</text>
+      <path d="${line}" fill="none" stroke="var(--danger)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M${pts[2][0]},${pts[2][1] + 20} C ${pts[2][0] + 60},${pts[2][1] + 10} ${pts[2][0] + 90},${pts[1][1] + 10} ${pts[2][0] + 130},${pts[1][1] + 5}" fill="none" stroke="var(--ok)" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round"/>
+      <text x="${pts[2][0] + 138}" y="${pts[1][1] + 10}" font-size="14" font-weight="600" fill="var(--ok)">${T('Solved here: NPS holds', 'Lo resuelven: se salva')}</text>
+      ${pts.map((p) => `<circle cx="${p[0]}" cy="${p[1] + 20}" r="7" fill="#fff" stroke="var(--danger)" stroke-width="3.5"/>`).join('')}
+      <text x="${pts[4][0] + 10}" y="${pts[4][1] - 4}" text-anchor="end" font-size="14" font-weight="600" fill="var(--danger)">${T('Solved, but it won’t recover', 'Resuelto, pero ya no se recupera')}</text>
+    </svg>
+    <div style="position:absolute;left:${160 + 3 * CW}px;top:-30px;font-size:13px;color:var(--ink-3)"></div>
+    <div style="position:absolute;left:0;right:0;top:${R.end}px;border-top:1px dashed var(--line-2);padding-top:26px;display:flex;align-items:center;gap:24px">
+      <div style="width:150px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ok)">${T('With the redesign', 'Con el rediseño')}</div>
+      <div style="flex:1;display:flex;align-items:center;gap:14px">
+        ${[[T('Day 0 · Contact', 'Día 0 · Contacto'), T('She writes her question', 'Escribe su consulta')], [T('AI triage', 'Triaje con IA'), T('Offers the “download certificate” task', 'Ofrece la operativa «descargar certificado»')], [T('Solved', 'Resuelto'), T('In minutes, without the manager or the branch', 'En minutos, sin gestor ni oficina')]].map(([t, d], i) => `${i ? `<span style="color:var(--ok)">${I('arrow')}</span>` : ''}<div style="flex:1;border-radius:12px;background:var(--ok-bg);padding:14px 16px"><div style="font-weight:650;color:var(--ok);font-size:16px">${t}</div><div style="font-size:15px;color:var(--ink-2);margin-top:2px">${d}</div></div>`).join('')}
+      </div>
+    </div>
+  </div></div>`;
+};
+
 /* ---------- Compositions ---------- */
 const C = {
   'contact-cover': `<div class="comp m1 center" style="gap:48px;padding:90px 120px">${hubTop()}${chat()}${slotsS(false)}</div>`,
@@ -428,6 +472,7 @@ const C = {
   'terminal': `<div class="comp m4 center" style="padding:70px 90px">${terminal()}</div>`,
   'contract': `<div class="comp m4 center" style="padding:70px 90px">${contract()}</div>`,
   'contact-ai': `<div class="comp m2">${withCap(aiEmergency(), T('Emergency', 'Emergencia'), T('Block the card or call, right away.', 'Anular la tarjeta o llamar, al momento.'))}${withCap(aiOperational(), T('Operational', 'Operativa'), T('Self-service actions that solve it.', 'Operativas que lo resuelven.'))}${withCap(aiFaq(), T('FAQs only', 'Solo FAQs'), T('Related answers, message kept.', 'Respuestas relacionadas, mensaje guardado.'))}${withCap(aiDisamb(), T('Not enough information', 'Falta información'), T('Ask to complete the message.', 'Pedir que complete el mensaje.'))}${withCap(aiAttach(), T('Missing attachment', 'Falta el adjunto'), T('Catch it before sending.', 'Detectarlo antes de enviar.'))}</div>`,
+  'contact-journey': `<div class="comp m1" style="padding:64px">${journey()}</div>`,
   'literacy': `<div class="comp m1" style="padding:80px 200px">${litA()}${litB()}</div>`,
 };
 document.getElementById('root').innerHTML = Object.entries(C).map(([k, v]) => `<section id="${k}" style="margin-bottom:40px;width:max-content">${v}</section>`).join('');
