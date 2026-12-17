@@ -45,7 +45,7 @@ export const about = {
     ],
     langTitle: 'Languages',
     langs: 'Spanish (native), English (advanced), Catalan (basic)',
-    photoAlt: 'Lucía Lemos',
+    photoAlt: 'Lucía Lemos Badenas',
   },
   es: {
     title: 'Diseño en el punto donde se cruzan negocio, tecnología y personas.',
@@ -89,6 +89,6 @@ export const about = {
     ],
     langTitle: 'Idiomas',
     langs: 'Español (nativo), inglés (avanzado), catalán (básico)',
-    photoAlt: 'Lucía Lemos',
+    photoAlt: 'Lucía Lemos Badenas',
   },
 };

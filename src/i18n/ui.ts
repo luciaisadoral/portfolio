@@ -3,7 +3,7 @@ export const langs: Lang[] = ['en', 'es'];
 
 export const ui = {
   en: {
-    siteTitle: 'Lucía Lemos · Senior Product Designer',
+    siteTitle: 'Lucía Lemos Badenas · Senior Product Designer',
     introRole: 'Senior Product Designer',
     introLine: 'Complex banking and public-sector products. Barcelona.',
     introSentence: 'Senior Product Designer in Barcelona. I bring clarity to complex, ambiguous problems, asking the right questions before jumping to the solution.',
@@ -57,7 +57,7 @@ export const ui = {
     home: 'Back home',
   },
   es: {
-    siteTitle: 'Lucía Lemos · Senior Product Designer',
+    siteTitle: 'Lucía Lemos Badenas · Senior Product Designer',
     introRole: 'Senior Product Designer',
     introLine: 'Productos complejos de banca y sector público. Barcelona.',
     introSentence: 'Senior Product Designer en Barcelona. Pongo claridad en problemas complejos y ambiguos, haciendo las preguntas correctas antes de saltar a la solución.',

@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import { t, localize, type Lang } from '../i18n/ui';
 import { email, linkedin } from '../data/about';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 interface Props {
   lang: Lang;
@@ -24,7 +26,9 @@ const site = Astro.site;
 const abs = (p: string) => (site ? new URL(p, site).href : p);
 const here = localize(path, lang);
 const home = localize('/', lang);
-const image = abs(ogImage ?? `/og-${lang}.png`);
+/* The version query changes whenever the image does, so WhatsApp, LinkedIn and others fetch the new one. */
+const ogV = (() => { try { return createHash('sha1').update(readFileSync(`public/og-${lang}.png`)).digest('hex').slice(0, 8); } catch { return ''; } })();
+const image = abs(ogImage ?? `/og-${lang}.png${ogV ? `?v=${ogV}` : ''}`);
 const section = path.startsWith('/about') ? 'about' : 'work';
 ---
 <!doctype html>
@@ -43,7 +47,7 @@ const section = path.startsWith('/about') ? 'about' : 'work';
     <link rel="alternate" hreflang="x-default" href={abs(enPath)} />
     {site && <link rel="sitemap" href={abs('/sitemap-index.xml')} />}
 
-    <meta property="og:site_name" content="Lucía Lemos" />
+    <meta property="og:site_name" content="Lucía Lemos Badenas" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />

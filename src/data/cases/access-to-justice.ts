@@ -13,7 +13,7 @@ const c: CaseStudy = {
     hook: 'Six years leading the team that turned an institutional website into a tool for citizens.',
     title: 'Transforming access to justice',
     subtitle: 'Six years leading product and design for the digital services of a public ministry serving a province of 16 million people.',
-    card: 'Product ownership, team leadership and plain-language, accessible design for citizens facing the justice system.',
+    card: 'Experience leadership, team coordination and plain-language, accessible design for citizens facing the justice system.',
     tags: ['GovTech', 'Accessibility', 'Leadership'],
     meta: [
       ['role', 'Lead Product Designer & Manager'],
@@ -88,7 +88,7 @@ const c: CaseStudy = {
     hook: 'Seis años liderando al equipo que convirtió una web institucional en una herramienta para la ciudadanía.',
     title: 'Transformar el acceso a la justicia',
     subtitle: 'Seis años liderando producto y diseño de los servicios digitales de un ministerio público que atiende a una provincia de 16 millones de habitantes.',
-    card: 'Product ownership, liderazgo de equipo y un diseño accesible y en lenguaje claro para la ciudadanía que se enfrenta al sistema judicial.',
+    card: 'Liderazgo de experiencia, coordinación de equipo y un diseño accesible y en lenguaje claro para la ciudadanía que se enfrenta al sistema judicial.',
     tags: ['GovTech', 'Accesibilidad', 'Liderazgo'],
     meta: [
       ['role', 'Lead Product Designer & Manager'],
