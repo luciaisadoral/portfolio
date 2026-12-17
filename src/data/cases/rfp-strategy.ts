@@ -10,6 +10,7 @@ const c: CaseStudy = {
   en: {
     short: 'Enterprise proposals',
     cat: 'Product strategy',
+    hook: 'Two winning proposals, including a 10-year design partnership.',
     title: 'Winning enterprise proposals with design strategy',
     subtitle: 'Two winning RFPs for Tier 1 banks, including a 10-year design partnership.',
     card: 'Not every impactful project ships an interface. Product vision, roadmaps and business cases that won long-term work.',
@@ -40,7 +41,7 @@ const c: CaseStudy = {
         visual: 'rfp-roadmap',
         cards: [
           { t: 'Visionary roadmap', d: 'A 10-year evolution path from legacy tools to an AI-driven, proactive workspace for commercial managers.' },
-          { t: 'Design as strategy', d: 'A business case projecting that a robust design system and AAA accessibility would reduce long-term operational costs by 30%.' },
+          { t: 'Design as strategy', d: 'A business case that projected a 30% reduction in long-term operational costs from a robust design system and AAA accessibility.' },
           { t: 'Deliverables', d: '10-year strategic roadmap, AI-integration framework and a universal design system.' },
         ],
       },
@@ -54,7 +55,7 @@ const c: CaseStudy = {
         cards: [
           { t: 'Smart categorization', d: 'Documents from earlier processes are reused and sorted by AI, and the manager can correct any of them.' },
           { t: 'Risk before signature', d: 'A plain-language risk summary with the conditions behind it and a recommendation to review.' },
-          { t: 'Accessible internal tools', d: 'Components and screens documented against WCAG 2.1, for desktop and tablet.' },
+          { t: 'Accessible internal tools', d: 'Components and screens documented against WCAG 2.1 AAA, for desktop and tablet.' },
         ],
         media: [{ src: 'banking/contract-en.png', alt: 'Eight-step contracting flow at the contract summary, with an 8 out of 10 risk warning.', caption: 'Contract summary: risk explained before signing.' }],
       },
@@ -87,6 +88,7 @@ const c: CaseStudy = {
   es: {
     short: 'Propuestas enterprise',
     cat: 'Estrategia de producto',
+    hook: 'Dos propuestas ganadas, incluida una alianza de diseño de 10 años.',
     title: 'Ganar propuestas enterprise con estrategia de diseño',
     subtitle: 'Dos RFP ganadas para bancos Tier 1, entre ellas una colaboración de diseño a 10 años.',
     card: 'No todo proyecto con impacto termina en una interfaz. Visión de producto, roadmaps y business cases que ganaron trabajo a largo plazo.',
@@ -117,7 +119,7 @@ const c: CaseStudy = {
         visual: 'rfp-roadmap',
         cards: [
           { t: 'Roadmap a largo plazo', d: 'Una evolución a 10 años desde las herramientas legacy hasta un espacio de trabajo proactivo e impulsado por IA para los gestores comerciales.' },
-          { t: 'El diseño como estrategia', d: 'Un business case que proyectaba una reducción del 30% de los costes operativos a largo plazo gracias a un sistema de diseño sólido y a la accesibilidad AAA.' },
+          { t: 'El diseño como estrategia', d: 'Un business case que proyectaba, como estimación, una reducción del 30% de los costes operativos a largo plazo gracias a un sistema de diseño sólido y a la accesibilidad AAA.' },
           { t: 'Entregables', d: 'Roadmap estratégico a 10 años, marco de integración de IA y un sistema de diseño universal.' },
         ],
       },
@@ -131,7 +133,7 @@ const c: CaseStudy = {
         cards: [
           { t: 'Categorización inteligente', d: 'Los documentos de procesos anteriores se reutilizan y la IA los ordena; el gestor puede corregir cualquiera.' },
           { t: 'El riesgo antes de firmar', d: 'Un resumen de riesgo en lenguaje claro, con las condiciones que lo explican y una recomendación de revisión.' },
-          { t: 'Herramientas internas accesibles', d: 'Componentes y pantallas documentados según WCAG 2.1, para escritorio y tablet.' },
+          { t: 'Herramientas internas accesibles', d: 'Componentes y pantallas documentados según WCAG 2.1 AAA, para escritorio y tablet.' },
         ],
         media: [{ src: 'banking/contract-es.png', alt: 'Flujo de contratación de ocho pasos en el resumen de contrato, con advertencia de riesgo 8 sobre 10.', caption: 'Resumen de contrato: el riesgo explicado antes de firmar.' }],
       },

@@ -10,6 +10,7 @@ const c: CaseStudy = {
   en: {
     short: 'Access to justice',
     cat: 'Public services',
+    hook: 'Six years leading the team that turned an institutional website into a tool for citizens.',
     title: 'Transforming access to justice',
     subtitle: 'Six years leading product and design for the digital services of a public ministry serving a province of 16 million people.',
     card: 'Product ownership, team leadership and plain-language, accessible design for citizens facing the justice system.',
@@ -18,21 +19,45 @@ const c: CaseStudy = {
       ['role', 'Lead Product Designer & Manager'],
       ['client', 'Public Ministry, Supreme Court of Buenos Aires'],
       ['year', '2016 – 2022'],
-      ['team', 'Developers, designers and communicators'],
+      ['team', 'Webmaster, back-end specialist, graphic designer and content strategist'],
       ['platform', 'Web portal and government platforms'],
     ],
     summary: {
-      problem: 'Digital services built for legal experts left out citizens facing the justice system for the first time, often in moments of distress.',
-      role: 'Lead Product Designer, Product Owner and manager of a multidisciplinary team, negotiating requirements across prosecutors, directors and many areas.',
-      decision: 'Organize the portal around the questions people actually ask, in plain language, instead of the institution’s internal structure.',
+      problem: 'The website was a showcase of the institution’s activity, written for legal experts. The people who needed it most, citizens in a judicial process or victims of a crime, couldn’t find or understand what to do.',
+      role: 'Experience lead and project coordinator of a five-person team, aligning the heads of the Attorney General’s Office, its secretariats and every area that published on the site.',
+      decision: 'Turn the site from an institutional showcase into a tool for access to justice, organized around the questions people actually ask, in plain language.',
       result: 'A fully redesigned, responsive and accessible portal, and a shift from bureaucratic tone to empathetic communication.',
     },
     sections: [
       {
-        k: 'Leadership',
-        h: 'Product owner and team lead',
+        k: 'The shift',
+        h: 'From institutional showcase to a tool for access to justice',
         p: [
-          'I led product strategy and design decisions as Product Owner, defined high-impact functionalities and managed a team of developers, designers and communicators: priorities, workloads and delivery.',
+          'The project was a full redesign, of the concept as much as the visuals. The site existed to show what the institution was doing; we set out to make it useful to the people who depend on it, and to close the gap between a justice system that speaks in technicalities and the citizens who need it.',
+          'The first step was knowing who actually came to the site, and what each of them needed.',
+        ],
+        list: [
+          'Citizens going through a judicial process for the first time.',
+          'Victims of a crime looking for where to go and what to do.',
+          'Other institutions and public bodies.',
+          'Employees of the judicial system.',
+          'Journalists covering cases and institutional news.',
+        ],
+      },
+      {
+        k: 'Leadership',
+        h: 'Leading a small team through a big change',
+        p: [
+          'I led a team of five: a webmaster, a back-end specialist, a graphic designer, a content strategist and me as experience lead and project coordinator. I set the methods and the experience strategy, cleaned up the information architecture, defined the target users and coordinated the work.',
+          'We worked in collaborative sessions to review progress, agree on the next milestones and decide the actions to take, and I met each person regularly to unblock their part of the work.',
+        ],
+      },
+      {
+        k: 'Stakeholders',
+        h: 'Bringing the institution along',
+        p: [
+          'In parallel, I ran working sessions with the heads of the Attorney General’s Office, the General Secretariat, the Criminal Policy Secretariat and every area that published on the site.',
+          'Each session had two goals: understand their needs first, then explain why the site would stop being only a window on the institution and become a source of guidance for citizens. Changing the concept inside the institution was as much a part of the job as designing the new site.',
         ],
       },
       {
@@ -60,6 +85,7 @@ const c: CaseStudy = {
   es: {
     short: 'Acceso a la justicia',
     cat: 'Servicios públicos',
+    hook: 'Seis años liderando al equipo que convirtió una web institucional en una herramienta para la ciudadanía.',
     title: 'Transformar el acceso a la justicia',
     subtitle: 'Seis años liderando producto y diseño de los servicios digitales de un ministerio público que atiende a una provincia de 16 millones de habitantes.',
     card: 'Product ownership, liderazgo de equipo y un diseño accesible y en lenguaje claro para la ciudadanía que se enfrenta al sistema judicial.',
@@ -68,21 +94,45 @@ const c: CaseStudy = {
       ['role', 'Lead Product Designer & Manager'],
       ['client', 'Ministerio Público, Suprema Corte de Buenos Aires'],
       ['year', '2016 – 2022'],
-      ['team', 'Desarrolladores, diseñadores y comunicadores'],
+      ['team', 'Webmaster, especialista back-end, diseñador gráfico y content strategist'],
       ['platform', 'Portal web y plataformas de gobierno'],
     ],
     summary: {
-      problem: 'Unos servicios digitales pensados para expertos legales dejaban fuera a la ciudadanía que se enfrentaba por primera vez al sistema judicial, a menudo en momentos difíciles.',
-      role: 'Lead Product Designer, Product Owner y responsable de un equipo multidisciplinar, negociando requisitos con fiscales, directores y numerosas áreas.',
-      decision: 'Organizar el portal según las preguntas que la gente se hace de verdad, en lenguaje claro, en lugar de la estructura interna de la institución.',
+      problem: 'La web era un escaparate de la actividad de la institución, escrito para expertos legales. Quienes más la necesitaban, personas en un proceso judicial o víctimas de un delito, no encontraban ni entendían qué hacer.',
+      role: 'Líder de experiencia y coordinadora del proyecto en un equipo de cinco personas, alineando a la cúpula de la Procuración General, sus secretarías y todas las áreas que publicaban en la web.',
+      decision: 'Convertir la web de un escaparate institucional en una herramienta de acceso a la justicia, organizada según las preguntas que la gente se hace de verdad y en lenguaje claro.',
       result: 'Un portal totalmente rediseñado, responsive y accesible, y un cambio de tono burocrático a una comunicación empática.',
     },
     sections: [
       {
-        k: 'Liderazgo',
-        h: 'Product Owner y responsable de equipo',
+        k: 'El cambio',
+        h: 'De escaparate institucional a herramienta de acceso a la justicia',
         p: [
-          'Lideré la estrategia de producto y las decisiones de diseño como Product Owner, definí las funcionalidades de mayor impacto y gestioné un equipo de desarrolladores, diseñadores y comunicadores: prioridades, cargas de trabajo y entregas.',
+          'El proyecto fue un rediseño completo, tanto del concepto como de lo visual. La web existía para mostrar lo que hacía la institución; nos propusimos que fuera útil para quienes dependen de ella y acortar la distancia entre una justicia que habla en tecnicismos y la ciudadanía que la necesita.',
+          'El primer paso fue saber quién entraba realmente en la web y qué necesitaba cada uno.',
+        ],
+        list: [
+          'Personas que atraviesan un proceso judicial por primera vez.',
+          'Víctimas de un delito que buscan adónde ir y qué hacer.',
+          'Otras instituciones y organismos públicos.',
+          'Empleados del propio Poder Judicial.',
+          'Periodistas que cubren causas y noticias institucionales.',
+        ],
+      },
+      {
+        k: 'Liderazgo',
+        h: 'Liderar un equipo pequeño en un cambio grande',
+        p: [
+          'Lideré un equipo de cinco personas: un webmaster, un especialista back-end, un diseñador gráfico, una content strategist y yo como líder de experiencia y coordinadora del proyecto. Definí las metodologías y la estrategia de experiencia, ordené la arquitectura de información, definí los usuarios objetivo y coordiné el trabajo.',
+          'Trabajábamos en sesiones colaborativas para revisar avances, acordar los siguientes hitos y decidir las acciones, y me reunía con cada persona para desbloquear su parte del trabajo.',
+        ],
+      },
+      {
+        k: 'Stakeholders',
+        h: 'Sumar a la institución al cambio',
+        p: [
+          'En paralelo, hice sesiones de trabajo con la cúpula de la Procuración General, la Secretaría General, la Secretaría de Política Criminal y todas las áreas que publicaban en la web.',
+          'Cada sesión tenía dos objetivos: primero entender sus necesidades y después explicar por qué la web dejaría de ser solo una ventana de la institución para convertirse en una fuente de orientación para la ciudadanía. Cambiar el concepto dentro de la institución fue tan parte del trabajo como diseñar la nueva web.',
         ],
       },
       {

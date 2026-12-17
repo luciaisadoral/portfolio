@@ -10,6 +10,7 @@ const c: CaseStudy = {
   en: {
     short: 'Stream Hatchet',
     cat: 'Design system',
+    hook: 'The first design system of a B2B data start-up.',
     title: 'Scaling design in a data start-up',
     subtitle: 'The first design system and clearer analytics for a B2B data platform in gaming and esports, plus a creator-matching pilot.',
     card: 'First design system, actionable dashboards and a creator-matching proof of concept for a high-growth B2B data platform.',
@@ -61,6 +62,7 @@ const c: CaseStudy = {
   es: {
     short: 'Stream Hatchet',
     cat: 'Sistema de diseño',
+    hook: 'El primer sistema de diseño de una start-up de datos B2B.',
     title: 'Escalar el diseño en una start-up de datos',
     subtitle: 'El primer sistema de diseño y una analítica más clara para una plataforma B2B de datos de gaming y esports, además de un piloto de matching con creadores.',
     card: 'Primer sistema de diseño, dashboards accionables y una prueba de concepto de matching con creadores para una plataforma B2B de datos en pleno crecimiento.',

@@ -46,6 +46,8 @@ export interface CaseText {
   short: string;
   /** Category shown next to the short name. */
   cat: string;
+  /** One-line outcome under the card on the home page. */
+  hook?: string;
   title: string;
   subtitle: string;
   card: string;

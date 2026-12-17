@@ -10,6 +10,7 @@ const c: CaseStudy = {
   en: {
     short: 'Password recovery',
     cat: 'Conversion',
+    hook: '+25% online recovery success in three months.',
     title: 'Password recovery in 3 steps instead of 9',
     subtitle: 'From a 9-step legacy flow to 3 steps, raising online recovery success by more than 25%.',
     card: 'A data-driven redesign of a high-friction flow that pushed customers to the call centre and the branch.',
@@ -98,6 +99,7 @@ const c: CaseStudy = {
   es: {
     short: 'Recuperación de contraseña',
     cat: 'Conversión',
+    hook: '+25% de recuperaciones online en tres meses.',
     title: 'Recuperar la contraseña en 3 pasos en lugar de 9',
     subtitle: 'De un flujo legacy de 9 pasos a 3, con un aumento de más del 25% en la recuperación online.',
     card: 'Un rediseño basado en datos de un flujo con mucha fricción que empujaba al cliente al call center y a la oficina.',

@@ -10,6 +10,7 @@ const c: CaseStudy = {
   en: {
     short: 'Session security',
     cat: 'Accessibility',
+    hook: 'About 4 in 10 warned users stay online, accessible on three platforms.',
     title: 'Session timeouts that don’t break the work',
     subtitle: 'An accessible session-timeout warning that works the same across three legacy banking architectures.',
     card: 'Balancing strict security with uninterrupted work: an accessible 60-second warning with controlled extensions, for millions of users.',
@@ -103,6 +104,7 @@ const c: CaseStudy = {
   es: {
     short: 'Seguridad de sesión',
     cat: 'Accesibilidad',
+    hook: 'Cerca de 4 de cada 10 usuarios avisados siguen conectados, accesible en tres plataformas.',
     title: 'Cierres de sesión que no interrumpen el trabajo',
     subtitle: 'Un aviso de fin de sesión accesible que funciona igual en tres arquitecturas bancarias legacy.',
     card: 'Seguridad estricta sin cortar el trabajo: un aviso accesible de 60 segundos con extensiones controladas, para millones de usuarios.',

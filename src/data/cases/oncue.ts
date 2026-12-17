@@ -10,13 +10,14 @@ const c: CaseStudy = {
   en: {
     short: 'OnCue',
     cat: 'Side project',
+    hook: 'A release radar concept, from research to MVP and design system.',
     title: 'OnCue: one release radar for every streaming platform',
     subtitle: 'A mobile concept for people who hear about a show, search for it, and forget when it drops.',
     card: 'A mobile concept that brings release dates from every streaming platform into one calendar, with live countdowns.',
     tags: ['Mobile', 'Concept', 'Product strategy'],
     meta: [
       ['role', 'Product Designer, end to end'],
-      ['client', 'Personal project'],
+      ['client', 'Design challenge'],
       ['year', '2024'],
       ['platform', 'iOS app concept'],
     ],
@@ -89,11 +90,11 @@ const c: CaseStudy = {
       {
         k: 'Measurement',
         h: 'What success would look like',
-        p: ['Three behaviours to validate: do people follow shows, do they turn on notifications, and do they come back before release dates? Each one has a target for the MVP.'],
-        stats: [
-          { v: '78%', l: 'target notification opt-in' },
-          { v: '8.4', l: 'target shows followed per user' },
-          { v: '62%', l: 'target weekly retention' },
+        p: ['The concept has no users yet, so success is defined as three behaviours to validate with the MVP, each with the metric that would prove it. Targets would be set against industry benchmarks once a first cohort is live.'],
+        cards: [
+          { t: 'Do people follow shows?', d: 'Shows followed per user in the first week.' },
+          { t: 'Do they want the alerts?', d: 'Notification opt-in after onboarding.' },
+          { t: 'Do they come back?', d: 'Weekly retention around release dates.' },
         ],
       },
       {
@@ -107,13 +108,14 @@ const c: CaseStudy = {
   es: {
     short: 'OnCue',
     cat: 'Proyecto personal',
+    hook: 'Un concepto de radar de estrenos, de la investigación al MVP y el sistema de diseño.',
     title: 'OnCue: un radar de estrenos para todas las plataformas',
     subtitle: 'Un concepto de app para quien oye hablar de una serie, la busca y se olvida de cuándo se estrena.',
     card: 'Un concepto de app que reúne en un calendario las fechas de estreno de todas las plataformas, con cuentas atrás en vivo.',
     tags: ['Móvil', 'Concepto', 'Estrategia de producto'],
     meta: [
       ['role', 'Product Designer, de principio a fin'],
-      ['client', 'Proyecto personal'],
+      ['client', 'Prueba de diseño'],
       ['year', '2024'],
       ['platform', 'Concepto de app iOS'],
     ],
@@ -186,11 +188,11 @@ const c: CaseStudy = {
       {
         k: 'Medición',
         h: 'Cómo sería el éxito',
-        p: ['Tres comportamientos a validar: ¿la gente sigue series?, ¿activa las notificaciones?, ¿vuelve antes de los estrenos? Cada uno tiene un objetivo para el MVP.'],
-        stats: [
-          { v: '78%', l: 'objetivo de activación de notificaciones' },
-          { v: '8,4', l: 'objetivo de series seguidas por usuario' },
-          { v: '62%', l: 'objetivo de retención semanal' },
+        p: ['El concepto aún no tiene usuarios, así que el éxito se define como tres comportamientos a validar con el MVP, cada uno con la métrica que lo demostraría. Los objetivos se fijarían con benchmarks del sector cuando haya una primera cohorte.'],
+        cards: [
+          { t: '¿La gente sigue series?', d: 'Series seguidas por usuario en la primera semana.' },
+          { t: '¿Quiere los avisos?', d: 'Activación de notificaciones tras el onboarding.' },
+          { t: '¿Vuelve?', d: 'Retención semanal en torno a los estrenos.' },
         ],
       },
       {

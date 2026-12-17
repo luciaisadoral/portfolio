@@ -10,6 +10,7 @@ const c: CaseStudy = {
   en: {
     short: 'Contact experience',
     cat: 'Service design',
+    hook: 'One entry point for every channel, and booking from 9+ clicks to 4.',
     title: 'Redesigning the contact experience for banking',
     subtitle: 'One contact entry point across app and branch, cutting appointment booking from 9+ clicks to 4.',
     card: 'A single, mobile-first contact experience that routes customers by task complexity, from messages to branch visits.',
@@ -18,13 +19,13 @@ const c: CaseStudy = {
       ['role', 'Senior Product Designer'],
       ['client', 'Tier 1 Bank'],
       ['year', '2025'],
-      ['platform', 'Mobile app and branch (kiosk, ticket, queue screen)'],
+      ['platform', 'Native mobile app and branch (kiosk, ticket, queue screen)'],
       ['status', 'Rolling out in production'],
     ],
     summary: {
       problem:
         'Contact was one of the most visited areas of the app, yet more than a quarter of conversations went unanswered for a week and one in four appointment bookings was abandoned.',
-      role: 'Senior Product Designer leading end-to-end design across app and branch, partnering with Research, Data, Content, UI and Accessibility teams and four directors.',
+      role: 'Senior Product Designer leading end-to-end design across the native mobile app and the branch, partnering with Research, Data, Content, UI and Accessibility teams and four directors.',
       decision:
         'A single contact entry point that routes customers by task complexity: messages for simple tasks, appointments for complex ones, and AI-assisted triage as the next phase.',
       result: 'Booking an appointment went from 9+ clicks to 4. The new experience is rolling out in production.',
@@ -198,6 +199,7 @@ const c: CaseStudy = {
   es: {
     short: 'Experiencia de contacto',
     cat: 'Diseño de servicio',
+    hook: 'Un único punto de contacto, y reservar cita pasa de 9+ clics a 4.',
     title: 'Rediseño de la experiencia de contacto bancaria',
     subtitle: 'Un único punto de contacto entre app y oficina que redujo la reserva de citas de más de 9 clics a 4.',
     card: 'Una experiencia de contacto única y mobile-first que dirige a cada cliente según la complejidad de su gestión, del mensaje a la visita a oficina.',
@@ -206,13 +208,13 @@ const c: CaseStudy = {
       ['role', 'Senior Product Designer'],
       ['client', 'Banco Tier 1'],
       ['year', '2025'],
-      ['platform', 'App móvil y oficina (quiosco, ticket, pantalla de turnos)'],
+      ['platform', 'App móvil nativa y oficina (quiosco, ticket, pantalla de turnos)'],
       ['status', 'En despliegue en producción'],
     ],
     summary: {
       problem:
         'Contacto era una de las secciones más visitadas de la app, pero más de una cuarta parte de las conversaciones seguía sin respuesta tras una semana y una de cada cuatro reservas de cita se abandonaba.',
-      role: 'Senior Product Designer al frente del diseño de principio a fin, en app y oficina, junto a los equipos de Research, Datos, Contenido, UI y Accesibilidad y cuatro directores.',
+      role: 'Senior Product Designer al frente del diseño de principio a fin, en la app móvil nativa y en la oficina, junto a los equipos de Research, Datos, Contenido, UI y Accesibilidad y cuatro directores.',
       decision:
         'Un único punto de contacto que dirige al cliente según la complejidad de la gestión: mensajes para lo sencillo, citas para lo complejo y triaje asistido por IA como siguiente fase.',
       result: 'Reservar una cita pasó de más de 9 clics a 4. La nueva experiencia está en despliegue en producción.',
