@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Public Ministry portal, recreated</title><style>
+@font-face{font-family:H;src:url(justice/hanken.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:H,sans-serif;background:#ccc;color:#143A5C;-webkit-font-smoothing:antialiased}
+.comp{width:1280px;padding:64px}.m1{background:#EFECF3}.m2{background:#ECEFEA}.m3{background:#F3EEE7}.m4{background:#EBEEF2}
+.win{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(20,25,40,.07),0 40px 80px -40px rgba(20,30,50,.4)}
+.th{--hd:#F7F7F7;--nav:#EDF1F5;--se:#EDEFF1;--pg:#fff;--tx:#0B4470;--bd:#1F6AA0;--wave:#0B4F82;--g:#4B7A12;--r:#B3372A;--b:#1B7799;--ln:#D5DAE0;--in:#fff}
+.dk{--hd:#262626;--nav:#333;--se:#3D3F44;--pg:#4A4B54;--tx:#fff;--bd:#B9C9DA;--wave:#8CA7C2;--g:#B7E07A;--r:#FFB3A6;--b:#9ADBF2;--ln:#6B6D78;--in:#fff}
+.hd{background:var(--hd);padding:18px 36px;height:88px}.hd img{height:52px;display:block}.th:not(.dk) .hd img{mix-blend-mode:multiply}.dk .hd img{mix-blend-mode:screen}
+.nav{background:var(--nav);color:var(--tx);display:flex;gap:34px;padding:11px 40px;font-size:16px;font-weight:500}
+.se{background:var(--se);padding:34px 40px 38px;color:var(--tx)}.se p{font-size:20px;font-weight:600;margin-bottom:14px}
+.inp{height:52px;border-radius:6px;background:var(--in);border:1.5px solid #1F6AA0;color:#4D6073;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:17px}
+.inp svg{width:24px;stroke:#0B4470;fill:none;stroke-width:2.4}
+.mins{background:var(--pg);display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;border-top:5px solid #0B4F82;position:relative}
+.mins>div{padding:40px 22px 48px;text-align:center}.mins>div+div{border-left:1px solid var(--ln)}
+.mins>div:first-child{text-align:left;padding-left:40px;color:var(--tx)}
+.mins>div+div::before{content:'';position:absolute;top:-5px;height:5px;width:var(--w,0);}
+.pg h3{font-size:22px;font-weight:700;margin-bottom:24px}.box{border:1.5px solid var(--bd);border-radius:6px;padding:13px 16px;margin-bottom:12px;font-size:15px}.box b{display:block;font-size:17px;margin-top:2px}
+.ci{width:68px;height:68px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center}.ci svg{width:40px;fill:#fff}
+.mins small{font-size:15.5px;display:block}.mins strong{font-size:24px;display:block;margin:2px 0 18px;font-weight:700}
+.cta{border-radius:6px;color:#fff;font-weight:700;font-size:17px;line-height:1.3;padding:13px 10px}
+.G{background:#4B7A12}.R{background:#A63A2E}.B{background:#1B7799}.GC{background:#379A00}.RC{background:#D23A26}.BC{background:#0D93BF}
+.wave{height:46px;display:block;width:100%}
+.wh{background:#EDEEF0;padding:38px 40px 44px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:36px;color:#0B4470}
+.wh p{font-size:16px;margin-bottom:14px}.wh .mp{display:flex;gap:16px;align-items:center}.wh .mp b{font-size:24px;line-height:1.4}.wh img{height:170px;mix-blend-mode:multiply}
+.lk{display:flex;justify-content:space-between;border-bottom:1.5px solid #1F6AA0;padding:10px 4px;font-size:16px}
+.card{background:#fff;border-radius:16px;padding:34px;box-shadow:0 0 0 1px rgba(20,25,40,.05)}
+.lab{font-family:H;font-size:17px;font-weight:600;color:#5A6572;margin-bottom:20px;display:block}
+.op{font-size:19px;padding:13px 0;border-top:1px solid #E5E8EC;color:#4D5866}.op:first-of-type{border-top:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}.cap{font-size:19px;font-weight:650;margin-bottom:16px;color:#222B36}
+.mini .hd{height:66px;padding:13px 20px}.mini .hd img{height:38px}.mini .nav{font-size:13px;gap:18px;padding:9px 22px}.mini .se{padding:24px 22px}.mini .se p{font-size:17px}.mini .mins{grid-template-columns:1fr 1fr 1fr}.mini .mins>div,.mini .mins>div:first-child{padding:28px 12px 34px;text-align:center}.mini .mins strong{font-size:20px;margin-bottom:14px}.mini .mins small{font-size:13.5px;min-height:20px}.mini .cta{font-size:14.5px;min-height:60px;display:grid;place-items:center}
+.guide{display:grid;grid-template-columns:1fr 290px;gap:40px;padding:38px 40px 46px;background:#fff}.guide h2{font-size:32px;font-weight:700;margin-bottom:8px}
+.q{border-top:1px solid #DCE2E8;padding:18px 0}.q b{font-size:20px;color:#0B4470;display:block;margin-bottom:5px}.q p{font-size:17.5px;line-height:1.5;color:#33414F}
+</style></head><body><script>
+const es=new URLSearchParams(location.search).get('lang')==='es',L=(a,b)=>es?b:a;
+const S=(id,bg,h)=>document.write(`<section id="${id}"><div class="comp ${bg}">${h}</div></section>`);
+const ppl='<svg viewBox="0 0 24 16"><circle cx="12" cy="4.4" r="3.1"/><circle cx="5" cy="5.6" r="2.3"/><circle cx="19" cy="5.6" r="2.3"/><path d="M6.8 15.5v-3.2c0-2.3 2-3.8 5.2-3.8s5.2 1.5 5.2 3.8v3.2zM1 14v-2.4C1 9.9 2.700 9 5 9c.8 0 1.300.1 1.900.3-.9.8-1.400 1.800-1.400 3V14zM23 14v-2.400C23 9.900 21.300 9 19 9c-.8 0-1.300.1-1.900.3.9.8 1.400 1.800 1.400 3V14z"/></svg>';
+const mag='<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15.500 15.500L22 22"/></svg>';
+const hd=d=>`<div class="hd"><img src="justice/logo-${d?'dark':'light'}.png"></div>`;
+const nav=a=>`<div class="nav">${a.map(x=>`<span>${x}</span>`).join('')}</div>`;
+const N=['Institucional','Información','Dependencias','Temáticas','Transparencia','De uso interno'];
+const se=`<div class="se"><p>Buen día. Esta es nuestra búsqueda rápida de información</p><div class="inp"><span>Sugerencias de búsqueda</span>${mag}</div></div>`;
+const mi=`<div><div class="ci GC">${ppl}</div><small style="color:var(--g)">Ministerio Público</small><strong style="color:var(--g)">Fiscal</strong><div class="cta G">Cómo hacer<br>tu denuncia</div></div><div><div class="ci RC">${ppl}</div><small style="color:var(--r)">Ministerio Público de la</small><strong style="color:var(--r)">Defensa</strong><div class="cta R">¿Necesitás quién<br>te defienda?</div></div><div><div class="ci BC">${ppl}</div><small style="color:var(--b)">Ministerio Público</small><strong style="color:var(--b)">Tutelar</strong><div class="cta B">Cómo funcionan las<br>asesorías y curadurías</div></div>`;
+const wh=`<div class="wh"><div><p>¿Buscás dónde dirigirte?</p><div class="mp"><b>Mapa de<br>Dependencias<br>Judiciales</b><img src="justice/map.png"></div></div><div><p>¿Buscás las dependencias más cercanas?</p>${['Accedé a nuestro <b>mapa</b>','Dependencias de <b>turno</b>','<b>Seguimiento</b> de mi proceso penal'].map(x=>`<div class="lk"><span>${x}</span><b>→</b></div>`).join('')}</div><div><p>¿Buscás una dependencia en particular?</p><div class="inp"><span>Buscar</span>${mag}</div><div class="lk" style="margin-top:12px"><span>Violencia <b>familiar y de género</b></span><b>→</b></div></div></div>`;
+S('cover','m4',`<div class="win th">${hd()}${nav(N)}${se}<div class="mins"><div class="pg"><h3>Procuración General</h3><div class="box">¿Querés saber quiénes somos?<b>Conocé a nuestras autoridades</b></div><div class="box" style="margin:0">Áreas de la Procuración General<b>Organigrama</b></div></div>${mi}</div></div>`);
+S('find','m4',`<div class="win">${wh}</div>`);
+const O=['Buenos días, ¿qué estás buscando?','Buenos días, ¿estás buscando información específica?','Buenos días. ¿Tienes alguna pregunta?','Buenos días. Queremos facilitar tu búsqueda','Buenos días. ¿Podemos facilitar tu búsqueda?','Buenos días. Aquí podemos brindarte más información','Buenos días. ¿Sobre qué tema estás buscando información?'];
+S('search','m3',`<div class="two" style="grid-template-columns:1fr 1.05fr;align-items:stretch"><div class="card"><span class="lab">${L('Options we explored','Opciones que exploramos')}</span>${O.map(o=>`<div class="op">${o}</div>`).join('')}</div><div class="card th" style="display:flex;flex-direction:column"><span class="lab">${L('The one on the portal','La que quedó en el portal')}</span><div style="margin:auto 0"><p style="font-size:34px;line-height:1.25;font-weight:700;letter-spacing:-.02em;margin-bottom:28px;color:#0B4470">Buen día. Esta es nuestra búsqueda rápida de información</p><div class="inp" style="height:62px;font-size:19px">Sugerencias de búsqueda${mag}</div></div></div></div>`);
+const Q=[['¿Qué puedo denunciar?','Cualquier tipo de delito, por ejemplo: lesiones, robos o estafas.'],['¿Dónde puedo denunciar?','En la oficina de denuncias de tu departamento judicial, de 8 a 14 hs. Siempre hay una fiscalía de turno.'],['¿Tiene algún costo?','No, la denuncia es gratuita.'],['¿Necesito un abogado?','No es obligatorio.'],['¿Cómo sé a dónde está mi denuncia?','Podés hacer el seguimiento en cualquier momento, con el número de tu proceso penal.']];
+S('guide','m2',`<div class="win th">${hd()}${nav(N)}<div class="guide"><div><h2>¿Cómo hacer una denuncia?</h2><div style="height:14px"></div>${Q.map(([a,b])=>`<div class="q"><b>${a}</b><p>${b}</p></div>`).join('')}</div><div><div class="ci GC" style="margin-bottom:12px">${ppl}</div><div style="text-align:center;color:#4B7A12;font-size:16px">Ministerio Público<b style="display:block;font-size:24px;margin-bottom:18px">Fiscal</b></div>${['Denuncias en Seguridad','Mapa de Dependencias','Seguimiento de mi proceso penal'].map(x=>`<div class="box" style="font-weight:600;font-size:16px;text-align:center">${x}</div>`).join('')}</div></div></div>`);
+const mini=d=>`<div class="win mini th ${d?'dk':''}">${hd(d)}${nav(N.slice(0,5))}${se}<div class="mins">${mi}</div><div style="height:54px;background:var(--wave)"></div></div>`;
+S('themes','m1',`<div class="two"><div><div class="cap">${L('Light','Claro')}</div>${mini(0)}</div><div><div class="cap">${L('Dark','Oscuro')}</div>${mini(1)}</div></div>`);
+</script></body></html>
