@@ -2,7 +2,7 @@ import type { CaseStudy } from '../types';
 
 const c: CaseStudy = {
   slug: 'password-recovery',
-  order: 3,
+  order: 4,
   group: 'featured',
   cover: 'recovery-errors',
   coverMedia: { src: 'banking/recovery-cover-{lang}.png', alt: 'A generic validation error next to a contextual error with password requirements.', bleed: true },

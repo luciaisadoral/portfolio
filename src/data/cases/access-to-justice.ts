@@ -2,7 +2,7 @@ import type { CaseStudy } from '../types';
 
 const c: CaseStudy = {
   slug: 'access-to-justice',
-  order: 6,
+  order: 7,
   group: 'more',
   cover: 'justice-search',
   coverMedia: { src: 'access-to-justice/cover-{lang}.png', alt: 'Home page of the Public Ministry portal: a friendly search and the three ministries, each with one clear action.', bleed: true },

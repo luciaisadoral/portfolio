@@ -2,7 +2,7 @@ import type { CaseStudy } from '../types';
 
 const c: CaseStudy = {
   slug: 'stream-hatchet',
-  order: 5,
+  order: 6,
   group: 'more',
   cover: 'analytics-chart',
   coverMedia: { src: 'stream-hatchet/cover-{lang}.png', alt: 'Channel page: context header, tabs, a viewership chart and the key metrics next to it.', bleed: true },

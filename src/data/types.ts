@@ -15,7 +15,7 @@ export interface MediaItem {
   scroll?: boolean;
 }
 
-export type MetaKey = 'role' | 'client' | 'year' | 'duration' | 'team' | 'platform' | 'status';
+export type MetaKey = 'workflow' | 'role' | 'client' | 'year' | 'duration' | 'team' | 'platform' | 'status';
 
 export interface Section {
   /** Section title. */
@@ -36,6 +36,7 @@ export interface Section {
   cap?: string;
   /** Real images or videos for this section. When present they replace the recreated visual. */
   media?: MediaItem[];
+  /** The job to be done, shown as a highlighted block. */
   quote?: string;
   /** The KPI this section moves, shown as a short line. */
   kpi?: string;

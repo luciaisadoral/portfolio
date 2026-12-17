@@ -25,7 +25,7 @@ const c: CaseStudy = {
     summary: {
       problem:
         'Contact was one of the most visited areas of the app, yet more than a quarter of conversations went unanswered for a week and one in four appointment bookings was abandoned.',
-      role: 'Senior Product Designer leading end-to-end design across the mobile app and the branch, partnering with Research, Data, Content, UI and Accessibility teams and four directors.',
+      role: 'Senior Product Designer leading end-to-end design across the mobile app and the branch, partnering with Research, Data, Content, Design System and Accessibility teams and four directors.',
       decision:
         'A single contact entry point that routes customers by task complexity: messages for simple tasks, appointments for complex ones, and AI-assisted triage as the next phase.',
       result: 'Booking an appointment went from 9+ clicks to 4. The new experience is rolling out in production.',
@@ -146,7 +146,7 @@ const c: CaseStudy = {
     summary: {
       problem:
         'Contacto era una de las secciones más visitadas de la app, pero más de una cuarta parte de las conversaciones seguía sin respuesta tras una semana y una de cada cuatro reservas de cita se abandonaba.',
-      role: 'Senior Product Designer al frente del diseño de principio a fin, en la app móvil y en la oficina, junto a los equipos de Research, Datos, Contenido, UI y Accesibilidad y cuatro directores.',
+      role: 'Senior Product Designer al frente del diseño de principio a fin, en la app móvil y en la oficina, junto a los equipos de Research, Datos, Contenido, Design System y Accesibilidad y cuatro directores.',
       decision:
         'Un único punto de contacto que dirige al cliente según la complejidad de la gestión: mensajes para lo sencillo, citas para lo complejo y triaje asistido por IA como siguiente fase.',
       result: 'Reservar una cita pasó de más de 9 clics a 4. La nueva experiencia está en despliegue en producción.',
