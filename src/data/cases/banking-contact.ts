@@ -5,7 +5,7 @@ const c: CaseStudy = {
   order: 1,
   group: 'featured',
   cover: 'contact-before-after',
-  coverMedia: { src: 'banking/contact-cover-{lang}.png', alt: 'Three screens of the contact experience: manager hub, a conversation with a voice note and appointment booking.', bleed: true },
+  coverMedia: { src: 'banking/contact-cover-{lang}.png', alt: 'Three screens of the contact experience: manager hub, a conversation with a voice note and appointment booking.', bg: '#efecf3', bleed: true },
   anonymized: true,
   en: {
     short: 'Contact experience',

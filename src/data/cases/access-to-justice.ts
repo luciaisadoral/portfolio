@@ -5,7 +5,7 @@ const c: CaseStudy = {
   order: 7,
   group: 'more',
   cover: 'justice-search',
-  coverMedia: { src: 'access-to-justice/cover-{lang}.png', alt: 'Home page of the Public Ministry portal: a friendly search and the three ministries, each with one clear action.', bleed: true },
+  coverMedia: { src: 'access-to-justice/cover-{lang}.png', alt: 'Home page of the Public Ministry portal: a friendly search and the three ministries, each with one clear action.', bg: '#ecefea', bleed: true },
   anonymized: false,
   en: {
     short: 'Access to justice',

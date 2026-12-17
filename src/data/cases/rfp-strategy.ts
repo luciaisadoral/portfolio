@@ -5,7 +5,7 @@ const c: CaseStudy = {
   order: 5,
   group: 'featured',
   cover: 'terminal',
-  coverMedia: { src: 'banking/terminal-{lang}.png', alt: 'Financial terminal home for commercial managers: alert, clients, products, sales and an AI assistant.', bleed: true },
+  coverMedia: { src: 'banking/terminal-{lang}.png', alt: 'Financial terminal home for commercial managers: alert, clients, products, sales and an AI assistant.', bg: '#ebeef2', bleed: true },
   anonymized: true,
   en: {
     short: 'Enterprise proposals',

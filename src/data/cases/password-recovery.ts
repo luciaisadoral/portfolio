@@ -5,7 +5,7 @@ const c: CaseStudy = {
   order: 4,
   group: 'featured',
   cover: 'recovery-errors',
-  coverMedia: { src: 'banking/recovery-cover-{lang}.png', alt: 'A generic validation error next to a contextual error with password requirements.', bleed: true },
+  coverMedia: { src: 'banking/recovery-cover-{lang}.png', alt: 'A generic validation error next to a contextual error with password requirements.', bg: '#f3eee7', bleed: true },
   anonymized: true,
   en: {
     short: 'Password recovery',

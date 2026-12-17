@@ -87,7 +87,7 @@ const tabs=a=>'<div class="tabs">'+a.map((t,i)=>`<span class="tab ${i?'':'on'}">
 const M=[met('Hours watched','2,481,527','hours'),met('Airtime','32:04','air'),met('Avg CCV','77,387','avg'),met('Peak CCV','131,916','peak'),met('Sessions','4','sess'),met('New followers','31,146','fol'),met('Subscriptions','8,232','subs'),met('Chat messages','904,310','chat')];
 const S=(id,bg,html)=>document.write(`<section id="${id}"><div class="comp ${bg}">${html}</div></section>`);
 
-S('sh-cover','m4',`<div class="win">${head}<span class="srch">Search a channel</span></div><div class="main">${tabs(['Detailed','Perspective','Sessions','Videos & clips','Demographics','Audience','Brands'])}
+S('sh-cover','m1',`<div class="win">${head}<span class="srch">Search a channel</span></div><div class="main">${tabs(['Detailed','Perspective','Sessions','Videos & clips','Demographics','Audience','Brands'])}
 <div class="panel"><div class="rowf"><span class="fld">3 Oct 2022 – 10 Oct 2022</span><span class="btn">Apply</span><span style="margin-left:auto" class="btn sec">Export</span></div>
 <div class="vw"><div><span class="h">Viewership</span><div style="margin-top:14px">${chart(700,330)}</div></div><div class="mets">${M.join('')}</div></div></div></div></div>`);
 

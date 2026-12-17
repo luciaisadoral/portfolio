@@ -5,7 +5,7 @@ const c: CaseStudy = {
   order: 6,
   group: 'more',
   cover: 'analytics-chart',
-  coverMedia: { src: 'stream-hatchet/cover-{lang}.png', alt: 'Channel page: context header, tabs, a viewership chart and the key metrics next to it.', bleed: true },
+  coverMedia: { src: 'stream-hatchet/cover-{lang}.png', alt: 'Channel page: context header, tabs, a viewership chart and the key metrics next to it.', bg: '#efecf3', bleed: true },
   anonymized: false,
   en: {
     short: 'Stream Hatchet',

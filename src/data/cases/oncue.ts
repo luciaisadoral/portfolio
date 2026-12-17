@@ -5,7 +5,7 @@ const c: CaseStudy = {
   order: 2,
   group: 'featured',
   cover: 'oncue-phone',
-  coverMedia: { src: 'oncue/cover.png', alt: 'OnCue: home with the countdown to the next release, calendar agenda and show page.', bleed: true },
+  coverMedia: { src: 'oncue/cover.png', alt: 'OnCue: home with the countdown to the next release, calendar agenda and show page.', bg: '#ebeef2', bleed: true },
   anonymized: false,
   en: {
     short: 'OnCue',

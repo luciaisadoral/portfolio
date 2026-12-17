@@ -5,7 +5,7 @@ const c: CaseStudy = {
   order: 3,
   group: 'featured',
   cover: 'session-modal',
-  coverMedia: { src: 'banking/session-cover-{lang}.png', alt: 'Online banking with the session timeout modal: 50-second countdown, keep session and log out.', bleed: true },
+  coverMedia: { src: 'banking/session-cover-{lang}.png', alt: 'Online banking with the session timeout modal: 50-second countdown, keep session and log out.', bg: '#ecefea', bleed: true },
   anonymized: true,
   en: {
     short: 'Session security',
