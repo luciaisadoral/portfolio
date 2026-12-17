@@ -32,6 +32,7 @@ const uiW: Record<string, number> = { 'contact-before-after': 560, 'contact-hub'
         ? <div class="tile cover real"><Media item={cm} eager /></div>
         : <div class="tile cover" data-fit={uiW[c.cover]}><div><Visual name={c.cover} lang={lang} /></div></div>}
       {c.anonymized && <p class="note">{s.reskinned}</p>}
+      {x.coverNote && <p class="note">{x.coverNote}</p>}
     </div>
 
     {x.summary && (

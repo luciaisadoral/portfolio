@@ -57,6 +57,8 @@ export interface CaseText {
   meta: [MetaKey, string][];
   summary?: { problem: string; role: string; decision: string; result: string };
   metrics?: { v: string; l: string }[];
+  /** Small note under the cover, e.g. when the interface has been recreated. */
+  coverNote?: string;
   sections: Section[];
   reflection?: string;
 }
