@@ -37,6 +37,8 @@ export interface Section {
   /** Real images or videos for this section. When present they replace the recreated visual. */
   media?: MediaItem[];
   quote?: string;
+  /** The KPI this section moves, shown as a short line. */
+  kpi?: string;
   /** A simple table: header labels and rows of cells. */
   table?: { head: string[]; rows: string[][] };
 }

@@ -54,6 +54,7 @@ const uiW: Record<string, number> = { 'contact-before-after': 560, 'contact-hub'
             {sec.k && <p class="eyebrow">{sec.k}</p>}
             <h2 class="h2">{sec.h}</h2>
             {sec.p?.map((p) => <p>{p}</p>)}
+            {sec.kpi && <p class="kpi"><span>{lang === 'es' ? 'Mueve' : 'Moves'}</span>{sec.kpi}</p>}
             {sec.list && <ul class="ls">{sec.list.map((li) => <li>{li}</li>)}</ul>}
             {sec.stats && <div class="mets">{sec.stats.map((m) => <div><b>{m.v}</b><span>{m.l}</span></div>)}</div>}
             {sec.steps && <ol class="steps">{sec.steps.map((st) => <li><b>{st.t}</b><span>{st.d}</span></li>)}</ol>}
@@ -135,6 +136,8 @@ const uiW: Record<string, number> = { 'contact-before-after': 560, 'contact-hub'
   .txt > :last-child { margin-bottom: 0; }
   .txt .mets, .txt .cards, .txt .steps, .txt .ls { margin-top: var(--sp-group); }
   .txt p + .ls { margin-top: 0; }
+  .txt .kpi { display: flex; gap: 12px; align-items: baseline; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--fs-small); color: var(--ink); }
+  .txt .kpi span { flex: none; font-size: var(--fs-eyebrow); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .ls { padding-left: 1.1em; display: grid; gap: 6px; }
   .ls li::marker { color: var(--muted); }
   .steps { padding-left: 1.4em; display: grid; gap: 16px; }
