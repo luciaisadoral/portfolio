@@ -10,7 +10,7 @@ const c: CaseStudy = {
   en: {
     short: 'Session security',
     cat: 'Accessibility',
-    hook: 'About 4 in 10 warned users stay online, accessible on three platforms.',
+    hook: 'About 4 in 10 warned users stay online, one behaviour across three architectures.',
     title: 'Session timeouts that don’t break the work',
     subtitle: 'An accessible session-timeout warning that works the same across three legacy banking architectures.',
     card: 'Balancing strict security with uninterrupted work: an accessible 60-second warning with controlled extensions, for millions of users.',
@@ -28,7 +28,7 @@ const c: CaseStudy = {
       role: 'Senior Product Designer bridging Accessibility, Security and Engineering, from logic mapping to tested UI.',
       decision:
         'One universal warning, 60 seconds before expiry, with a live countdown and up to 10 extensions: secure by default, without breaking long workflows.',
-      result: 'About 4 in 10 warned users chose to stay online, avoiding failed transactions every day. Built to WCAG AA on all three platforms.',
+      result: 'About 4 in 10 warned users chose to stay online, avoiding failed transactions every day. Built to WCAG AA and consistent across all three architectures.',
     },
     metrics: [
       { v: '~4 in 10', l: 'warned users chose to stay online' },
@@ -46,7 +46,7 @@ const c: CaseStudy = {
       },
       {
         k: 'Goal',
-        h: 'Warn every user, on every platform, before the session ends',
+        h: 'Warn every user, in every architecture, before the session ends',
         p: [
           'Design and ship a universal, accessible timeout warning that alerts users 60 seconds before expiry, removes sudden drop-offs and keeps strict security protocols intact.',
         ],
@@ -93,9 +93,9 @@ const c: CaseStudy = {
         h: 'Fewer broken transactions, less legal risk',
         stats: [
           { v: '~4 in 10', l: 'warned users actively chose to stay online' },
-          { v: 'WCAG AA', l: 'on all three platforms' },
+          { v: 'WCAG AA', l: 'across all three architectures' },
         ],
-        p: ['Each “stay online” is a transaction that no longer fails halfway through, and the accessible behaviour closed a compliance gap across all banking platforms.'],
+        p: ['Each “stay online” is a transaction that no longer fails halfway through, and the accessible behaviour closed a compliance gap across the whole web banking product.'],
       },
     ],
     reflection:
@@ -104,7 +104,7 @@ const c: CaseStudy = {
   es: {
     short: 'Seguridad de sesión',
     cat: 'Accesibilidad',
-    hook: 'Cerca de 4 de cada 10 usuarios avisados siguen conectados, accesible en tres plataformas.',
+    hook: 'Cerca de 4 de cada 10 usuarios avisados siguen conectados, un mismo comportamiento en tres arquitecturas.',
     title: 'Cierres de sesión que no interrumpen el trabajo',
     subtitle: 'Un aviso de fin de sesión accesible que funciona igual en tres arquitecturas bancarias legacy.',
     card: 'Seguridad estricta sin cortar el trabajo: un aviso accesible de 60 segundos con extensiones controladas, para millones de usuarios.',
@@ -122,7 +122,7 @@ const c: CaseStudy = {
       role: 'Senior Product Designer como puente entre Accesibilidad, Seguridad e Ingeniería, desde el mapeo de la lógica hasta la UI validada.',
       decision:
         'Un aviso universal, 60 segundos antes de que caduque la sesión, con cuenta atrás en vivo y hasta 10 extensiones: seguro por defecto, sin romper los flujos largos.',
-      result: 'Cerca de 4 de cada 10 usuarios avisados eligieron seguir conectados, evitando operaciones fallidas cada día. Accesible según WCAG AA en las tres plataformas.',
+      result: 'Cerca de 4 de cada 10 usuarios avisados eligieron seguir conectados, evitando operaciones fallidas cada día. Accesible según WCAG AA y coherente en las tres arquitecturas.',
     },
     metrics: [
       { v: '~4 de 10', l: 'usuarios avisados eligieron seguir conectados' },
@@ -140,7 +140,7 @@ const c: CaseStudy = {
       },
       {
         k: 'Objetivo',
-        h: 'Avisar a todos los usuarios, en todas las plataformas, antes de que acabe la sesión',
+        h: 'Avisar a todos los usuarios, en todas las arquitecturas, antes de que acabe la sesión',
         p: [
           'Diseñar y lanzar un aviso de fin de sesión universal y accesible que alerte 60 segundos antes, elimine los abandonos repentinos y mantenga intactos los protocolos de seguridad.',
         ],
@@ -187,9 +187,9 @@ const c: CaseStudy = {
         h: 'Menos operaciones rotas, menos riesgo legal',
         stats: [
           { v: '~4 de 10', l: 'usuarios avisados eligieron seguir conectados' },
-          { v: 'WCAG AA', l: 'en las tres plataformas' },
+          { v: 'WCAG AA', l: 'en las tres arquitecturas' },
         ],
-        p: ['Cada “seguir conectado” es una operación que ya no falla a mitad de camino, y el comportamiento accesible cerró una brecha de cumplimiento en todas las plataformas del banco.'],
+        p: ['Cada “seguir conectado” es una operación que ya no falla a mitad de camino, y el comportamiento accesible cerró una brecha de cumplimiento en toda la banca online.'],
       },
     ],
     reflection:
