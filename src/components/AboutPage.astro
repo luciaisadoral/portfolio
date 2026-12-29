@@ -55,7 +55,7 @@ const es = lang === 'es';
     <div class="block trio">
       <section>
         <h2 class="eyebrow">{a.teachTitle}</h2>
-        <p class="small">{a.teach.split('{link}')[0]}<a class="tl" href={a.teachUrl} data-umami-event="UB talk">{a.teachLink}&nbsp;<span aria-hidden="true">↗</span></a>{a.teach.split('{link}')[1]}</p>
+        <p class="small">{a.teach.split('{link}')[0]}<a class="tl" href={a.teachUrl} target="_blank" rel="noopener" data-umami-event="UB talk">{a.teachLink}&nbsp;<span aria-hidden="true">↗</span></a>{a.teach.split('{link}')[1]}</p>
       </section>
       <section>
         <h2 class="eyebrow">{a.eduTitle}</h2>
