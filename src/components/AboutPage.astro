@@ -55,7 +55,7 @@ const es = lang === 'es';
     <div class="block trio">
       <section>
         <h2 class="eyebrow">{a.teachTitle}</h2>
-        <p class="small">{a.teach}</p>
+        <p class="small">{a.teach.split('{link}')[0]}<a class="tl" href={a.teachUrl} data-umami-event="UB talk">{a.teachLink}&nbsp;<span aria-hidden="true">↗</span></a>{a.teach.split('{link}')[1]}</p>
       </section>
       <section>
         <h2 class="eyebrow">{a.eduTitle}</h2>
@@ -89,6 +89,8 @@ const es = lang === 'es';
   .lk { color: var(--muted); }
   .lk.strong { color: var(--ink); font-weight: 500; }
   .lk:hover { color: var(--ink); }
+  .tl { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--muted); }
+  .tl:hover { text-decoration-color: var(--ink); }
   .copy { position: relative; display: inline-flex; align-items: center; gap: 6px; border: 0; padding: 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; font: inherit; cursor: pointer; }
   .copy svg { opacity: .55; transition: opacity .15s; }
   .copy:hover svg { opacity: 1; }

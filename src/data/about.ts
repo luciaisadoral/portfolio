@@ -25,7 +25,9 @@ export const about = {
       { y: '2016 – 2022', r: 'UX Designer & Content Creator, leading the project', o: 'Public Ministry, Supreme Court of Buenos Aires', h: 'Experience lead and coordinator of a five-person team: turned an institutional website into a tool for access to justice, aligning every area of a complex public institution.' },
     ],
     teachTitle: 'Teaching',
-    teach: 'Guest lecturer at the University of Barcelona, Faculty of Information (December 2025): a masterclass on discovery and AI-assisted prototyping that turned into a live lesson in validating, listening and pivoting.',
+    teachUrl: 'https://fima.ub.edu/noticies/2025/12/01/xerrada-professional-sobre-ux-apps-comunicacio-xarxa/',
+    teachLink: 'the University of Barcelona, Faculty of Information',
+    teach: 'Guest lecturer at {link} (December 2025): a masterclass on discovery and AI-assisted prototyping that turned into a live lesson in validating, listening and pivoting.',
     skillsTitle: 'Skills',
     skills: [
       { t: 'Product strategy', i: ['Discovery', 'Problem framing', 'Jobs-to-be-Done', 'Prioritization', 'MVP definition'] },
@@ -69,7 +71,9 @@ export const about = {
       { y: '2016 – 2022', r: 'UX Designer & Content Creator, líder del proyecto', o: 'Ministerio Público, Suprema Corte de Buenos Aires', h: 'Líder de experiencia y coordinadora de un equipo de cinco personas: convertí una web institucional en una herramienta de acceso a la justicia, alineando a todas las áreas de una institución pública compleja.' },
     ],
     teachTitle: 'Docencia',
-    teach: 'Ponente invitada en la Facultad de Información de la Universidad de Barcelona (diciembre de 2025): una masterclass sobre discovery y prototipado con IA que se convirtió en una lección en directo sobre validar, escuchar y cambiar de rumbo.',
+    teachUrl: 'https://fima.ub.edu/noticies/2025/12/01/xerrada-professional-sobre-ux-apps-comunicacio-xarxa/',
+    teachLink: 'la Facultad de Información de la Universidad de Barcelona',
+    teach: 'Ponente invitada en {link} (diciembre de 2025): una masterclass sobre discovery y prototipado con IA que se convirtió en una lección en directo sobre validar, escuchar y cambiar de rumbo.',
     skillsTitle: 'Skills',
     skills: [
       { t: 'Estrategia de producto', i: ['Discovery', 'Definición del problema', 'Jobs-to-be-Done', 'Priorización', 'Definición de MVP'] },
